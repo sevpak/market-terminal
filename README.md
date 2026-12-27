@@ -87,7 +87,7 @@ There's more in [how it works, in detail](docs/how-it-works.md).
 These come from a [study of about 7.4 million trades](docs/analysis/stock-economy-pattern-analysis.md) from September 2026.
 
 - **Two kinds of bot are most of the noise.** They basically flip coins, and in the week I measured they caused 88.8% of all price movement from trades.
-- **The stocks barely move together.** The average correlation between any two was 0.009, so spreading your money around doesn't work the way it does in real life.
+- **The stocks barely move together.** The average correlation between any two was 0.009. There's no "the market is up today" like in real life, and what one stock does tells you nothing about the next.
 - **Price impact was simple, until it changed.** In September, buying 1% of a company moved its price about 1%. By late December most of the biggest trades were moving it about 1.6 to 2.6 times that. The health page is what flagged it. It's the `impact.law_slope` breach in the screenshot above.
 
 ## Built with
