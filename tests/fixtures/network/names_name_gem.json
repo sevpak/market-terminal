@@ -1,0 +1,11 @@
+{
+  "name": "gem",
+  "display": "gem.elix",
+  "valid": true,
+  "status": "protected",
+  "priceElix": 100000,
+  "protectedFor": {
+    "kind": "token",
+    "label": "$GEM"
+  }
+}

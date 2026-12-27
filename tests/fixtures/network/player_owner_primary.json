@@ -1,0 +1,329 @@
+{
+  "player": {
+    "name": "owner",
+    "elixBalance": 290000000,
+    "primaryName": "owner.elix"
+  },
+  "portfolioElix": 330000000,
+  "holdings": [
+    {
+      "ticker": "DIH",
+      "name": "DIH COIN",
+      "balance": 106819067.20564772,
+      "price": 0.22040640263043537,
+      "valueElix": 20171655.910185654
+    },
+    {
+      "ticker": "ORBIT",
+      "name": "Orbit Coin",
+      "balance": 3881183.01023767,
+      "price": 3.897902777947555,
+      "valueElix": 14311107.926399702
+    },
+    {
+      "ticker": "BANK",
+      "name": "Central Bank",
+      "balance": 941181.06148482,
+      "price": 1.5763543993101776,
+      "valueElix": 1465382.0966233355
+    },
+    {
+      "ticker": "SCOOB",
+      "name": "SCOOB",
+      "balance": 250000,
+      "price": 1.1642785304577237,
+      "valueElix": 274106.318672673
+    },
+    {
+      "ticker": "SHOP",
+      "name": "SOPHIE",
+      "balance": 69545.27396961,
+      "price": 3.033890803101876,
+      "valueElix": 152554.95835017157
+    },
+    {
+      "ticker": "MGIRI",
+      "name": "Maison GIRI",
+      "balance": 4059912.03403329,
+      "price": 0.019142209727224104,
+      "valueElix": 73371.40341367076
+    },
+    {
+      "ticker": "LPZ",
+      "name": "Loop",
+      "balance": 567572.38528746,
+      "price": 0.0645152120961706,
+      "valueElix": 36375.804648649
+    },
+    {
+      "ticker": "HOUS",
+      "name": "House Holdings",
+      "balance": 100000,
+      "price": 0.3622365381318681,
+      "valueElix": 35729.017160008065
+    },
+    {
+      "ticker": "MILF",
+      "name": "We love milfs",
+      "balance": 9000,
+      "price": 6.109912416018892,
+      "valueElix": 32280.26188872622
+    },
+    {
+      "ticker": "LAMAR",
+      "name": "Lamar & Co",
+      "balance": 1000,
+      "price": 19.05566598653006,
+      "valueElix": 18782.365069600597
+    },
+    {
+      "ticker": "DC",
+      "name": "DarkCoin",
+      "balance": 10000000,
+      "price": 0.001723459315967919,
+      "valueElix": 16999.352898473528
+    },
+    {
+      "ticker": "GLSS",
+      "name": "Gloss",
+      "balance": 800500,
+      "price": 0.018942020185610604,
+      "valueElix": 15023.693937115162
+    },
+    {
+      "ticker": "DMD",
+      "name": "Diamond Hands",
+      "balance": 300000,
+      "price": 0.043116452883114255,
+      "valueElix": 12883.451913584728
+    },
+    {
+      "ticker": "TAXES",
+      "name": "Transparency Tax Token",
+      "balance": 1000000000,
+      "price": 6.444034641832e-06,
+      "valueElix": 6435.4246073721615
+    },
+    {
+      "ticker": "SKUNK",
+      "name": "SkunkWerx",
+      "balance": 15000,
+      "price": 0.3310276366712471,
+      "valueElix": 4772.582685174482
+    },
+    {
+      "ticker": "BLUBBER",
+      "name": "FSH",
+      "balance": 2000,
+      "price": 1.5804853796132554,
+      "valueElix": 3152.615211024199
+    },
+    {
+      "ticker": "GEE",
+      "name": "Gee Coin",
+      "balance": 100000,
+      "price": 0.0239126926552134,
+      "valueElix": 2388.6573862124947
+    },
+    {
+      "ticker": "QRP",
+      "name": "QUANTUM READY PROTOCOL",
+      "balance": 100,
+      "price": 19.585140867799787,
+      "valueElix": 1954.6455532670486
+    },
+    {
+      "ticker": "SOLES",
+      "name": "SolesCoin",
+      "balance": 5951.67366211,
+      "price": 0.19899467388167294,
+      "valueElix": 1152.9457724456706
+    },
+    {
+      "ticker": "CHAD",
+      "name": "CHAD",
+      "balance": 2000000000,
+      "price": 4.57106304944e-07,
+      "valueElix": 910.300547176228
+    }
+  ],
+  "trades": [
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "BALLS",
+      "tokenAmount": 2747068.07414401,
+      "elixAmount": 26409.82479131,
+      "price": 0.006503854202996968,
+      "at": "2026-12-16T22:10:21.666Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "BBC",
+      "tokenAmount": 1594079.0864571,
+      "elixAmount": 71763.88260533,
+      "price": 0.04473987870210878,
+      "at": "2026-12-16T22:10:10.446Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "COIN",
+      "tokenAmount": 35900503.08641975,
+      "elixAmount": 693996.07427851,
+      "price": 0.019,
+      "at": "2026-12-16T22:09:52.705Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "FRANCIS",
+      "tokenAmount": 15000000,
+      "elixAmount": 1626249.95097786,
+      "price": 0.11540442838697694,
+      "at": "2026-12-16T22:09:39.191Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "SWIFT",
+      "tokenAmount": 5362641925.38777,
+      "elixAmount": 280747.12662105,
+      "price": 5.2852155238039e-05,
+      "at": "2026-12-16T22:09:07.116Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "HLX",
+      "tokenAmount": 3000000,
+      "elixAmount": 135526.18214733,
+      "price": 0.04481834177138913,
+      "at": "2026-12-16T22:08:44.904Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "GOON",
+      "tokenAmount": 18144322183.641968,
+      "elixAmount": 92800.78593409,
+      "price": 5.063037504196e-06,
+      "at": "2026-12-16T22:08:10.659Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "HBC",
+      "tokenAmount": 72466.42081481,
+      "elixAmount": 137166.63776041,
+      "price": 1.9214566730175344,
+      "at": "2026-12-16T22:07:56.493Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "TIMTIMTI",
+      "tokenAmount": 2000000,
+      "elixAmount": 92751.96284895,
+      "price": 0.045753054492250755,
+      "at": "2026-12-16T22:07:43.562Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "ACE",
+      "tokenAmount": 6268142.0120729,
+      "elixAmount": 271906.47903298,
+      "price": 0.04062116682829001,
+      "at": "2026-12-16T22:07:30.187Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "ZERO",
+      "tokenAmount": 43415.57969871,
+      "elixAmount": 471838.19518927,
+      "price": 10.489591782023354,
+      "at": "2026-12-16T22:07:15.555Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "AGE",
+      "tokenAmount": 7820913.87891693,
+      "elixAmount": 372999.27049758,
+      "price": 0.043320302472234326,
+      "at": "2026-12-16T22:07:00.578Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "BLOB",
+      "tokenAmount": 1000000,
+      "elixAmount": 1097.63219207,
+      "price": 0.001130155618940139,
+      "at": "2026-12-16T22:06:39.604Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "BBLC",
+      "tokenAmount": 35716218058.56481,
+      "elixAmount": 404722.72179373,
+      "price": 1.1036679942274e-05,
+      "at": "2026-12-16T22:06:20.997Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "FOOT",
+      "tokenAmount": 34920302.89351852,
+      "elixAmount": 673247.18928545,
+      "price": 0.01977731494821875,
+      "at": "2026-12-16T22:06:07.951Z"
+    },
+    {
+      "trader": "owner",
+      "anonymous": false,
+      "buyback": false,
+      "side": "sell",
+      "ticker": "DMS",
+      "tokenAmount": 1100000.25195714,
+      "elixAmount": 1820290.00459337,
+      "price": 1.646657116273586,
+      "at": "2026-12-16T22:04:36.613Z"
+    }
+  ],
+  "hasPrivate": false
+}

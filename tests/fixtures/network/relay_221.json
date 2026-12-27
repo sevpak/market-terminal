@@ -1,0 +1,42 @@
+{
+  "id": 221,
+  "q": -2,
+  "r": -2,
+  "ring": 1,
+  "near": "names",
+  "state": "held",
+  "owner": "owner.elix",
+  "price": null,
+  "earn7d": 1209.12928319,
+  "worst": 157787.95452388,
+  "weeks": [
+    null,
+    null,
+    null,
+    157787.95452388
+  ],
+  "rank": 41,
+  "estimated": true,
+  "days": [
+    {
+      "day": "2026-12-17",
+      "alloc": 157787.95452388
+    }
+  ],
+  "byHub7d": {
+    "exchange": 403.71057581,
+    "names": 157375.27507368,
+    "vitrine": 8.96887438
+  },
+  "sales": [
+    {
+      "at": "2026-12-17T02:31:56.047Z",
+      "kind": "claimed",
+      "price": 227900,
+      "by": "owner.elix"
+    }
+  ],
+  "rankLine": "#41 of 256 by earnings · near names.elix",
+  "acquiredAt": "2026-12-17T02:31:56.047Z",
+  "lastSaleElix": 227900
+}

@@ -1,0 +1,248 @@
+{
+  "total": 70,
+  "page": 1,
+  "perPage": 24,
+  "sort": "new",
+  "listings": [
+    {
+      "id": "7dd80690-235f-417e-a84c-5aacc3ccdd09",
+      "name": "war",
+      "display": "war.elix",
+      "priceElix": 10000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-17T20:35:44.263Z",
+      "createdAt": "2026-12-18T00:20:37.243Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "cd32ea20-d9ee-47c0-8281-2c13766cf416",
+      "name": "supreme",
+      "display": "supreme.elix",
+      "priceElix": 10000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-16T21:01:21.028Z",
+      "createdAt": "2026-12-18T00:20:23.423Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "4c2a88cb-3cc9-4d70-9f82-b86793a1c159",
+      "name": "rugger",
+      "display": "rugger.elix",
+      "priceElix": 10000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-16T21:18:28.494Z",
+      "createdAt": "2026-12-18T00:20:08.677Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "a4c8eea3-f770-4eb2-9821-2ab72f9efde5",
+      "name": "president",
+      "display": "president.elix",
+      "priceElix": 25000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-17T05:15:34.423Z",
+      "createdAt": "2026-12-18T00:19:43.391Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "28973d6e-59c5-4fb1-b6c4-00df36afb437",
+      "name": "mrbeast",
+      "display": "mrbeast.elix",
+      "priceElix": 15000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-16T21:10:59.826Z",
+      "createdAt": "2026-12-18T00:18:59.755Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "afa01fe6-d974-429c-8202-27babadd19fb",
+      "name": "alt",
+      "display": "alt.elix",
+      "priceElix": 40000000,
+      "seller": "up.elix",
+      "expiresAt": "2027-12-17T08:15:37.409Z",
+      "createdAt": "2026-12-18T00:18:27.052Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "ac6e6823-b0af-4f6b-8784-3b31180bd06e",
+      "name": "max",
+      "display": "max.elix",
+      "priceElix": 30000000,
+      "seller": "up.elix",
+      "expiresAt": "2027-12-17T05:54:00.511Z",
+      "createdAt": "2026-12-18T00:17:04.353Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "9b2754f9-4053-44fa-9b1f-312dc3868c25",
+      "name": "goated",
+      "display": "goated.elix",
+      "priceElix": 15000000,
+      "seller": "up.elix",
+      "expiresAt": "2027-12-17T07:49:07.260Z",
+      "createdAt": "2026-12-18T00:16:31.415Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "77995f8a-7e88-49a6-9895-741ad78ef0bf",
+      "name": "hate",
+      "display": "hate.elix",
+      "priceElix": 15000000,
+      "seller": "up.elix",
+      "expiresAt": "2027-12-17T06:09:55.753Z",
+      "createdAt": "2026-12-18T00:16:19.324Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "58ddeffd-74db-4002-ba81-e4b2dd770fc6",
+      "name": "jefferyepsteindidntkillhimself",
+      "display": "jefferyepsteindidntkillhimself.elix",
+      "priceElix": 28000000,
+      "seller": "htbx.elix",
+      "expiresAt": "2027-12-18T00:15:15.067Z",
+      "createdAt": "2026-12-18T00:16:06.403Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "9673d627-f95a-41ad-83bc-8174cdffdfd3",
+      "name": "no",
+      "display": "no.elix",
+      "priceElix": 80000000,
+      "seller": "up.elix",
+      "expiresAt": "2027-12-17T06:01:31.700Z",
+      "createdAt": "2026-12-18T00:15:57.765Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "052664f7-051f-4eb4-84d2-536c15de0123",
+      "name": "own",
+      "display": "own.elix",
+      "priceElix": 40000000,
+      "seller": "up.elix",
+      "expiresAt": "2027-12-17T06:10:33.208Z",
+      "createdAt": "2026-12-18T00:15:42.258Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "e0f9b8d9-10d2-4b1a-a4db-3814fcf0bde5",
+      "name": "meow",
+      "display": "meow.elix",
+      "priceElix": 10000000,
+      "seller": "up.elix",
+      "expiresAt": "2027-12-17T07:50:30.071Z",
+      "createdAt": "2026-12-18T00:15:30.584Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "4cb215a5-d143-4414-9082-f064fd6b20ef",
+      "name": "samaltman",
+      "display": "samaltman.elix",
+      "priceElix": 500000,
+      "seller": "htbx.elix",
+      "expiresAt": "2027-12-18T00:14:20.545Z",
+      "createdAt": "2026-12-18T00:14:41.621Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "8387df1f-3a01-4a11-ab4b-d4e91c0ce3b6",
+      "name": "hq",
+      "display": "hq.elix",
+      "priceElix": 10000000,
+      "seller": "booter.elix",
+      "expiresAt": "2027-12-17T15:12:47.386Z",
+      "createdAt": "2026-12-17T20:50:17.860Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "c5c505ed-8147-464c-92aa-b02f7dfa4c70",
+      "name": "shark",
+      "display": "shark.elix",
+      "priceElix": 10000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-17T05:03:27.572Z",
+      "createdAt": "2026-12-17T19:56:34.678Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "c0b36ec2-a01e-4251-9f99-3ef21bb6a141",
+      "name": "mostwanted",
+      "display": "mostwanted.elix",
+      "priceElix": 10000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-16T23:27:36.332Z",
+      "createdAt": "2026-12-17T19:56:15.297Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "d5619d53-3f7c-4450-94b2-021bfd5dffcf",
+      "name": "cristianoronald",
+      "display": "cristianoronald.elix",
+      "priceElix": 20000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-16T20:47:42.436Z",
+      "createdAt": "2026-12-17T19:55:38.833Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "c0edb61b-9b42-48de-b2d9-463422a3cb41",
+      "name": "scammersclub",
+      "display": "scammersclub.elix",
+      "priceElix": 10000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-16T21:04:49.465Z",
+      "createdAt": "2026-12-17T19:52:26.075Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "0d087acc-a089-4105-86d9-2510123ae9cc",
+      "name": "atlasgem47",
+      "display": "atlasgem47.elix",
+      "priceElix": 20000000,
+      "seller": "001.elix",
+      "expiresAt": "2027-12-17T02:02:08.293Z",
+      "createdAt": "2026-12-17T16:05:49.834Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "6278689a-ba7d-46ad-8991-ef051aa2aeb3",
+      "name": "777",
+      "display": "777.elix",
+      "priceElix": 20000000,
+      "seller": "001.elix",
+      "expiresAt": "2027-12-17T03:00:41.423Z",
+      "createdAt": "2026-12-17T16:05:32.578Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "4f400cb7-151e-4d86-8100-b4de97ef4fc1",
+      "name": "atlasgem",
+      "display": "atlasgem.elix",
+      "priceElix": 20000000,
+      "seller": "001.elix",
+      "expiresAt": "2028-12-16T02:02:04.195Z",
+      "createdAt": "2026-12-17T16:05:07.370Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "ac37bba5-f22a-4e5a-bb14-6a4c253727b2",
+      "name": "2026",
+      "display": "2026.elix",
+      "priceElix": 20000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-16T20:45:27.843Z",
+      "createdAt": "2026-12-17T09:16:18.370Z",
+      "lastSaleElix": null
+    },
+    {
+      "id": "6b9214c9-83a2-461f-b3ea-e07e28a6824f",
+      "name": "cr7",
+      "display": "cr7.elix",
+      "priceElix": 30000000,
+      "seller": "secretservice.elix",
+      "expiresAt": "2027-12-17T06:54:20.912Z",
+      "createdAt": "2026-12-17T09:15:39.689Z",
+      "lastSaleElix": null
+    }
+  ]
+}

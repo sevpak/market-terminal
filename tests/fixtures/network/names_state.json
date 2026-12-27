@@ -1,0 +1,18 @@
+{
+  "elixPriceCash": 29.20867558,
+  "registry": "names.elix",
+  "paused": false,
+  "pricesElix": {
+    "1": 2000000,
+    "2": 500000,
+    "3": 100000,
+    "4": 20000,
+    "5+": 2500
+  },
+  "termDays": 365,
+  "graceDays": 30,
+  "maxYearsAhead": 3,
+  "maxNamesPerAccount": 1000,
+  "resaleFeeBps": 300,
+  "headStartEndsAt": "2026-12-30T10:23:04.674Z"
+}

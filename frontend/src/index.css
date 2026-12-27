@@ -1,0 +1,844 @@
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/archivo-latin-var.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/manrope-latin-var.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-700-latin.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Mirrors tailwind.config.js's fontFamily stacks so plain CSS rules
+       below can reference the same three faces without repeating them. */
+    --font-display: Archivo, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: Manrope, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* One easing curve for the whole instrument: settled, no overshoot. */
+    --ease: cubic-bezier(.22, .7, .28, 1);
+
+    /* The active room's accent. Layout sets this per-mode on the wrapper
+       around Header/main/Footer (NOT on `.room` -- the header is a
+       sibling of `<main>` and would otherwise never see it); this root
+       value is the fallback for anything rendered outside that wrapper,
+       e.g. the loading intro, which sets its own. */
+    --mode-accent: var(--accent-obsidian);
+
+    /* Direction: the approved mockup. Ground ramp is the approved
+       mockup's four steps (--void/--ink/--slab/--vein) converted to HSL:
+       a bluer-violet near-black, not the old 200-hue blue-grey. -600 is
+       the single extrapolated rung (the mockup has four steps, prod needs
+       five for --border/--chart-grid), placed on prod's own +6L/-3S ramp
+       spacing. See the internal design notes.
+       §3.3. Committed dark, on purpose: an instrument read in a dim room. */
+    --obsidian-950: 228 33% 3%;
+    --obsidian-900: 227 31% 6%;
+    --obsidian-800: 226 29% 9%;
+    --obsidian-700: 224 27% 16%;
+    --obsidian-600: 223 24% 22%;
+
+    /* Hue 137, color-picked from a solid swatch the user supplied. First
+       pass at this read the swatch PNG's raw RGB straight through PIL and
+       got hsl(123 43% 57%) -- wrong, because macOS screenshots carry an
+       embedded Display P3 ICC profile (confirmed via
+       `img.info['icc_profile']` + `ImageCms.getProfileDescription`), and
+       CSS hsl()/rgb() is always interpreted as sRGB by the browser. Raw
+       P3 numbers read as if they were sRGB gave a visibly washed-out,
+       wrong-hue green. The fix: `ImageCms.profileToProfile()` the pixel
+       through the embedded profile into sRGB *before* sampling -- that
+       gave RGB 48/196/90 -> hsl(137 61% 48%). Any future swatch color-pick
+       from a macOS screenshot needs this same profile-aware conversion,
+       not a plain `getpixel()` read. Lightness then bumped 48% -> 54% at
+       the user's request ("same hue and tone, just a tad brighter") --
+       hue/saturation untouched, only l moved. -300/-700 keep the same
+       relative saturation/lightness deltas the previous hue-104 version
+       used (300: s-7/l+13, 700: s-22/l-35 off the 500 base), just
+       retargeted to this hue/lightness -- not a re-tune from scratch.
+       This *is* the lime now, not a second green living alongside it --
+       every other "palette" reference in this file, theme.ts, and the few
+       places that hardcode this as a literal hsl() (Framer Motion color
+       props can't animate a var(), so
+       trade-feed.tsx/feed.tsx/date-range-filter.tsx/mui-theme.ts keep
+       literal copies -- grep for "137 65% 55%" to find them all) must move
+       together if this ever changes again.
+
+       Superseded 2026-08-24: the shipped value is now the approved mockup's exact triplet, 137 65% 55% (hue unchanged from the color-pick
+       above; s +4, l +1). Red moved with it to 4 65% 57%. Both are literal
+       copies in several files -- grep for "137 65% 55%" before changing
+       either, and *also* grep the URL-encoded form ("137 65%25 55%25"):
+       index.html's favicon data-URI hides its copy from a plain-text
+       search and was missed by exactly that for a whole migration. */
+    --palette-300: 137 54% 67%;
+    --palette-500: 137 65% 55%;
+    --palette-700: 137 39% 19%;
+
+    --forest-500: 94 45% 33%;
+    --haze-400: 225 15% 58%;
+
+    /* The mockup distinguishes two dim text levels; prod only had one.
+       --dust-500 is the dimmer of the two: eyebrows, table `th`, stat
+       keys, timestamps, axis labels. --haze-400 stays the brighter muted
+       body text. 51% lightness is the floor for WCAG AA (4.5:1) on
+       --background; do not dim it further. */
+    --dust-500: 226 14% 51%;
+
+    /* Stock Terminal's own accent -- deliberately NOT part of the
+       momentum system (green/red heatmapGlow stays exactly as-is
+       everywhere, including on stock price deltas). Used only for this
+       mode's own chrome: the header nav link's active state and the
+       stock heatmap's sector labels. A nod to classic amber-on-black
+       trading terminals -- this site is literally called "Terminal". */
+    --ember-500: 32 96% 57%;
+
+    /* Admin mode's own accent (issue #226), now the approved mockup's exact
+       violet. The old "same s/l as --palette-500, only the hue differs"
+       formula no longer holds: the mockup gives each mode accent its own
+       s/l, and mode accents are no longer derived from momentum green.
+       Same three-step 300/500/700 shape as green (lighter tint / base /
+       darker shade) since admin panels reuse that whole scale, with the
+       300/700 keeping green's relative deltas (s-7/l+13, s-22/l-35). */
+    --violet-300: 266 77% 79%;
+    --violet-500: 266 84% 66%;
+    --violet-700: 266 62% 31%;
+
+    /* Gem Market's own accent, the approved mockup's exact azure. Hue 202
+       sits clearly apart from violet (266) on the wheel so the two modes
+       never read as near-duplicates. Also a
+       deliberate nod to Sapphire, one of the three gem types, matching
+       this file's existing convention of thematically-named tokens. */
+    --azure-500: 202 92% 60%;
+
+    /* Owner mode's own accent -- Admin's tab row already splits into
+       Admin/Owner sub-groups (#494); this promotes that split into its own
+       top-level nav-pill mode, mirroring Stocks/Gems/Secret (docs/frontend-design-notes.md: "a
+       new mode needs an accent token and a ModeDef, nothing more"). Warm
+       gold reads as "highest privilege" without colliding with ember's
+       stock-terminal orange or the heatmap's momentum red. */
+    --gold-500: 48 78% 58%;
+
+    /* Secret Access mode's own accent -- deliberately off-white/desaturated
+       rather than vivid like ember/violet/azure, at the owner's explicit
+       request. The one accent the approved mockup does not specify, so it is
+       carried over unchanged. */
+    --pearl-500: 45 20% 88%;
+
+    /* Obsidian mode's own chrome accent -- deliberately NOT momentum
+       green (--palette-500, 137 65% 55%). The mockup runs a hotter, more
+       saturated green on mode chrome than on the chart's momentum line,
+       and both appear on the same page on purpose. */
+    --accent-obsidian: 142 84% 55%;
+
+    --parchment-100: 228 38% 95%;
+
+    /* shadcn semantic roles, mapped onto the material tokens above */
+    --background: var(--obsidian-950);
+    --foreground: var(--parchment-100);
+    --card: var(--obsidian-800);
+    --card-foreground: var(--parchment-100);
+    --popover: var(--obsidian-800);
+    --popover-foreground: var(--parchment-100);
+    --primary: var(--palette-500);
+    --primary-foreground: var(--obsidian-950);
+    --secondary: var(--obsidian-700);
+    --secondary-foreground: var(--parchment-100);
+    --muted: var(--obsidian-700);
+    --muted-foreground: var(--haze-400);
+    --accent: var(--obsidian-700);
+    --accent-foreground: var(--palette-300);
+    --destructive: var(--haze-400);
+    --destructive-foreground: var(--parchment-100);
+    --border: var(--obsidian-600);
+    --input: var(--obsidian-700);
+    --ring: var(--palette-500);
+
+    --chart-1: var(--palette-500);
+    --chart-2: var(--forest-500);
+    --chart-3: var(--haze-400);
+    --chart-4: var(--palette-300);
+    --chart-5: var(--forest-500);
+
+    /* Bklit chart primitives read these directly (not run through Tailwind's
+       <alpha-value> pipeline), so each one must be a complete, valid CSS
+       color on its own -- not a bare "H S% L%" triplet. */
+    --chart-background: hsl(var(--obsidian-800));
+    --chart-foreground: hsl(var(--parchment-100));
+    --chart-foreground-muted: hsl(var(--haze-400));
+    --chart-label: hsl(var(--dust-500));
+    --chart-line-primary: hsl(var(--palette-500));
+    --chart-line-secondary: hsl(var(--forest-500));
+    --chart-crosshair: hsl(var(--palette-500) / 0.35);
+    --chart-grid: hsl(220 26% 62% / 0.09);
+    --chart-indicator-color: hsl(var(--palette-500));
+    --chart-indicator-secondary-color: hsl(var(--forest-500));
+    --chart-marker-background: hsl(var(--obsidian-800));
+    --chart-marker-border: hsl(var(--palette-500));
+    --chart-marker-foreground: hsl(var(--parchment-100));
+    --chart-marker-badge-background: hsl(var(--obsidian-700));
+    --chart-marker-badge-foreground: hsl(var(--palette-300));
+    --chart-segment-background: hsl(var(--palette-500) / 0.12);
+    --chart-segment-line: hsl(var(--palette-500));
+    --chart-brush-border: hsl(var(--obsidian-600));
+    --chart-tooltip-background: hsl(var(--obsidian-900) / 0.9);
+    --chart-tooltip-foreground: hsl(var(--parchment-100));
+    --chart-tooltip-muted: hsl(var(--haze-400));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--mode-accent));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* #126: off-screen until keyboard focus, then a standalone 10px button
+     over the header's top-left corner (above its z-10). */
+  .skip-link {
+    position: fixed;
+    left: 16px;
+    top: 12px;
+    z-index: 60;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid hsl(var(--mode-accent) / 0.5);
+    background: hsl(var(--obsidian-900));
+    color: hsl(var(--parchment-100));
+    font-size: 13px;
+    font-weight: 500;
+    transform: translateY(calc(-100% - 24px));
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* The mockup's three shared type classes. Everything else uses Tailwind
+     arbitrary values inline; these three exist because the mockup itself
+     factored them out and several components share them verbatim. */
+  /* The refined pass (2026-10): headings are set lighter and in sentence
+     case -- the figures carry the weight, not the titles. */
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .h-panel {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: hsl(var(--dust-500));
+  }
+
+  /* Hairline between a panel's head and its body -- a plain neutral rule;
+     the accent lives on selection and focus, not on structure. */
+  .rule {
+    height: 1px;
+    margin: 0 0 18px;
+    background: hsl(220 30% 72% / .14);
+  }
+
+  /* Panel tables. Scoped to `.panel-table` rather than bare th/td so this
+     never reaches a chart's own internal markup (off-limits per spec §9). */
+  /* `thead th` (two elements) beats the single-class Tailwind utilities
+     SortableTh carries, which would otherwise win on layer order. */
+  .panel-table thead th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: hsl(var(--dust-500));
+    text-align: right;
+    padding: 0 12px 12px;
+    border-bottom: 1px solid hsl(var(--obsidian-700));
+    white-space: nowrap;
+  }
+  .panel-table thead th:first-child {
+    text-align: left;
+    padding-left: 10px;
+  }
+  .panel-table td {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-align: right;
+    padding: 13px 12px;
+    border-bottom: 1px solid hsl(220 26% 62% / .07);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .panel-table td:first-child {
+    text-align: left;
+    white-space: normal;
+  }
+  /* The hover rail. */
+  .panel-table tbody tr {
+    transition: background .25s, box-shadow .25s;
+  }
+  .panel-table tbody tr:hover {
+    background: hsl(var(--mode-accent) / .06);
+    box-shadow: inset 2px 0 0 hsl(var(--mode-accent) / .8);
+  }
+  /* Admin → Renames link lists: one shared column set, so Old name / Linked to
+     line up across every section; one stacked card per link below sm. */
+  .link-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px 16px;
+  }
+  @media (min-width: 640px) {
+    .link-grid {
+      grid-template-columns: minmax(0, 15rem) 1.25rem minmax(0, 1fr) 11rem 6.5rem 14rem;
+      align-items: start;
+    }
+  }
+  .link-head {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .link-head {
+      display: grid;
+      padding: 0 10px 12px;
+      border-bottom: 1px solid hsl(var(--obsidian-700));
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: hsl(var(--dust-500));
+    }
+  }
+  .link-row {
+    padding: 14px 10px;
+    border-bottom: 1px solid hsl(220 26% 62% / .07);
+    transition: background .25s, box-shadow .25s;
+  }
+  .link-row:last-child {
+    border-bottom: 0;
+  }
+  .link-row:hover {
+    background: hsl(var(--mode-accent) / .06);
+    box-shadow: inset 2px 0 0 hsl(var(--mode-accent) / .8);
+  }
+  .tk-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .tk-cell .tk {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 13.5px;
+    letter-spacing: 0;
+  }
+  .tk-cell .nm {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 11.5px;
+    color: hsl(var(--dust-500));
+  }
+
+  /* Stat strip under a chart. */
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 18px;
+    border-top: 1px solid hsl(var(--obsidian-700));
+    padding-top: 14px;
+  }
+  .strip > div {
+    flex: 1;
+    min-width: 90px;
+    padding-right: 14px;
+  }
+  .strip .k {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: hsl(var(--dust-500));
+  }
+  /* Breadth strip reads as a compact centered group, not a full-width
+     fill -- unlike other .strip users its cells shouldn't stretch. */
+  .strip--center {
+    justify-content: center;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .strip--center > div {
+    flex: 0 1 auto;
+    text-align: center;
+  }
+  .strip .v {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 5px;
+  }
+
+  /* Chart chrome -- surrounding type only, never chart internals. */
+  .chart-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: hsl(var(--dust-500));
+  }
+  .chart-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .chart-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: hsl(var(--dust-500));
+  }
+  /* Per-series swatch. The mockup colours each one individually, so it is an
+     explicit <i> child rather than a ::before painted in currentColor --
+     the label text stays dust while the swatch takes the series colour. */
+  .chart-key i {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 1px;
+  }
+
+  /* Timeframe pills. */
+  .tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid hsl(220 26% 62% / .12);
+    border-radius: 10px;
+    background: transparent;
+  }
+  .tab {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: 7px 13px;
+    border-radius: 7px;
+    color: hsl(var(--dust-500));
+    transition: color .2s, background .3s var(--ease), transform .3s var(--ease);
+  }
+  .tab:hover {
+    color: hsl(var(--parchment-100));
+    background: hsl(var(--parchment-100) / .04);
+    transform: translateY(-1px);
+  }
+  .tab[aria-selected='true'] {
+    color: hsl(var(--parchment-100));
+    background: hsl(var(--parchment-100) / .08);
+  }
+
+  /* Section heads, lifted above their panels. */
+  .section {
+    margin-top: 96px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  /* Title plus its inline companion (a live dot, a mark) inside a head. */
+  .section-head .lead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-note {
+    font-size: 13px;
+    color: hsl(var(--haze-400));
+    max-width: 42ch;
+  }
+
+  /* Scrollbar-less overflow container -- used by the mobile-width fallback
+     on the header's pill nav, where a visible scrollbar would break the
+     "floating pill" look. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* True glass: translucent fill + backdrop blur + an inset highlight edge
+     that reads as a lit bevel, not just a border.
+     `DITHER_NOISE_LOW_ALPHA_URL` in theme.ts stays exported (other
+     callers use it) -- .glass carries no dither of its own. */
+  /* The refined pass (2026-10): the accent bleed is gone and the fill is
+     a quiet two-step slab -- glass is now scarce (the focal chart, the
+     header vessel, popovers, a few cards), so it no longer needs to shout.
+     Most panels are ruled sections instead (see Panel's `surface`). */
+  .glass {
+    position: relative;
+    background:
+      linear-gradient(180deg, hsl(220 60% 92% / .035), transparent 40%),
+      linear-gradient(180deg, hsl(226 30% 13% / .78), hsl(227 31% 7% / .78));
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid hsl(220 30% 72% / .11);
+    border-radius: 20px;
+    box-shadow:
+      0 30px 60px -34px #000,
+      inset 0 1px 0 hsl(220 60% 92% / .06);
+    overflow: hidden;
+  }
+  /* Elevated variant of .glass, for overlays that need to read as MORE
+     lifted than an ordinary glass panel -- currently just the Feed page's
+     timeframe range calendar (date-range-filter.tsx). Same layers as
+     .glass with the fill alphas lowered -- a floating overlay reads better more see-through than a resting panel.
+     Must always be combined with .glass (per docs/frontend-design-notes.md): .glass supplies
+     the blur, this only re-tunes fill and lift. */
+  .glass-popover {
+    background:
+      linear-gradient(180deg, hsl(220 60% 92% / .05), transparent 40%),
+      linear-gradient(180deg, hsl(226 30% 13% / .62), hsl(227 31% 7% / .66));
+    box-shadow:
+      0 30px 70px -34px #000,
+      inset 0 1px 0 hsl(220 60% 92% / .16),
+      inset 0 0 0 1px hsl(220 40% 60% / .06);
+  }
+
+  /* The day grid and weekday-letter row already come out at 12px (MUI's
+     own default `caption`/day sizing) -- close enough to the rest of the
+     page's body text (13px) not to need an override. The month/year header
+     label and the year-grid's own buttons don't share that default (both
+     16px, MUI's `body1` size) and visibly towered over the day grid right
+     next to them, reported live as "the text in the whole calendar ...
+     seems bigger than the rest of the text on the page". `mui-theme.ts`'s
+     `typography.fontSize` is a global MUI scaling knob (affects every
+     variant's rem calculation app-wide within this theme, including ones
+     that already looked right), so this targets just the two oversized
+     classes directly instead. */
+  .glass-popover .MuiPickersCalendarHeader-label,
+  .glass-popover .MuiYearCalendar-button {
+    font-size: 13px;
+  }
+  .glass-hover {
+    transition: transform .34s var(--ease), box-shadow .34s var(--ease), z-index .34s step-end;
+  }
+  .glass-hover:hover {
+    /* z-index lift retained: it fixes a real paint-order bug (#29) where
+       a hovered card's shadow painted under a neighbour. */
+    z-index: 10;
+    transform: translateY(-2px);
+    box-shadow:
+      0 26px 50px -30px #000,
+      inset 0 1px 0 hsl(220 60% 92% / .08);
+  }
+
+  /* Thin corner-tick framing, an instrument-panel nod distinct from
+     InstrumentHero's watermark corner ticks (that one frames a hero's
+     price digits against an oversized background word; this one has
+     neither). Testing mode only so far (Signal Tracking cards) --
+     hardcoded to pearl-500 rather than --mode-accent since this card
+     type doesn't exist outside that one mode. */
+  .corner-ticks {
+    position: relative;
+  }
+  .corner-ticks::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: .35;
+    background:
+      linear-gradient(hsl(var(--pearl-500)), hsl(var(--pearl-500))) 0 0 / 1px 14px no-repeat,
+      linear-gradient(hsl(var(--pearl-500)), hsl(var(--pearl-500))) 0 0 / 14px 1px no-repeat,
+      linear-gradient(hsl(var(--pearl-500)), hsl(var(--pearl-500))) 100% 0 / 1px 14px no-repeat,
+      linear-gradient(hsl(var(--pearl-500)), hsl(var(--pearl-500))) 100% 0 / 14px 1px no-repeat;
+  }
+
+  /* Cursor-reactive sheen: a soft highlight that follows the pointer inside
+     any glass surface -- light catching glass as you move, not a static
+     decoration. The --mx/--my custom properties are set by a single
+     delegated pointermove listener in Layout; this utility only owns the
+     paint. Opacity-gated on :hover so it costs nothing until touched.
+     Deliberately kept through the redesign rework: a static mockup cannot
+     express pointer reactivity, so its absence there is not a decision
+     against it. Invisible at rest; layers over the new fill. */
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* Same dither as everywhere else this kind of soft radial appears (the
+       hero glow, .glass's own base fill) -- noise's own alpha baked low so
+       it doesn't opacify this translucent layer, blended overlay on top of
+       the sheen gradient underneath. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch' result='noise'/%3E%3CfeColorMatrix in='noise' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0.09 0.09 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), hsl(0 0% 100% / 0.04), transparent 65%);
+    background-blend-mode: overlay, normal;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .glass:hover::before {
+    opacity: 0.6;
+  }
+
+  /* Heatmap "just updated" flash -- a brief ring that fades out, layered
+     as a separate overlay div rather than animating the tile's own
+     box-shadow/filter (see market-heatmap.tsx for why). The global
+     prefers-reduced-motion rule below already collapses this animation's
+     duration to near-zero, so no separate guard is needed here. The 700ms
+     below is kept in sync by hand with PULSE_DURATION_MS in
+     market-heatmap.tsx, which uses it to know when to stop rendering this
+     overlay -- if it drifted shorter than the CSS duration the overlay
+     would vanish mid-animation; longer just means a harmless extra frame
+     with the animation already finished. */
+  @keyframes heatmap-pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 hsl(0 0% 100% / 0.9);
+      opacity: 1;
+    }
+    100% {
+      box-shadow: 0 0 0 10px hsl(0 0% 100% / 0);
+      opacity: 0;
+    }
+  }
+  .heatmap-pulse-ring {
+    border-radius: inherit;
+    animation: heatmap-pulse-ring 700ms ease-out;
+  }
+
+  /* Mobile search pill's open/close crossfade (entity-search.tsx) -- once
+     the pill's expanded width and the switcher's own width read as "the
+     same size, same place" (header.tsx), animating a *width grow* out
+     from the collapsed circle no longer made sense on top of that; the
+     nav pill fading away to reveal an already-full-size search pill
+     underneath reads as one dissolving into the other instead (and in
+     reverse, the collapsed icon fading back in beside nav on close).
+     Every actual transition (open->closed or closed->open) wants the
+     exact same 0->1 fade -- it's a fresh appearance at a new position
+     either way, the pill jumps there instantly and then fades in, never
+     the reverse. But a plain CSS *transition* can't play that: both
+     resting states already read `opacity: 1`, so there's no value
+     change for a transition to animate between. Only a class-driven
+     `@keyframes` replays on demand -- and only if the class name itself
+     changes between renders, which is why there are two, functionally
+     identical, differently-named copies: toggling which one is applied
+     each time `open` flips is what makes the browser treat it as a new
+     animation to run rather than a no-op re-application of the same
+     class it already saw. */
+  @keyframes search-pill-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes search-pill-fade-in-alt {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .search-pill-fade-in {
+    animation: search-pill-fade-in 300ms ease-out;
+  }
+  .search-pill-fade-in-alt {
+    animation: search-pill-fade-in-alt 300ms ease-out;
+  }
+
+  /* Underline that draws in on hover, replacing the browser-default
+     instant underline on entity links (player/token references). */
+  .entity-link {
+    position: relative;
+  }
+  .entity-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .entity-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* The page's ambient ground. The refined pass (2026-10): one soft,
+     neutral overhead light instead of the old five-radial, four-hue field
+     and its 72px rule grid -- the room stays dark and quiet so the figures
+     are the brightest thing on it. Per-mode tint still comes from
+     `--mode-accent` on the room (see .room-field). */
+  .instrument-field {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(80% 55% at 50% -12%, hsl(228 38% 95% / .05), transparent 70%);
+  }
+
+  /* The room: per-mode ambient layer, tinted by --mode-accent, which
+     Layout sets from the active mode's accentVar. */
+  .room {
+    position: relative;
+  }
+  .room-field {
+    position: absolute;
+    inset: -120px -40% 40%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(46% 40% at 74% 22%, hsl(var(--mode-accent) / .06), transparent 62%),
+      radial-gradient(38% 34% at 18% 8%, hsl(var(--mode-accent) / .035), transparent 66%);
+    /* Both gradients are still opaque where this box's own top edge falls
+       (their centres sit at 22%/8% of the height, well inside their radii),
+       so without a mask the element clips them dead and paints a hard,
+       full-viewport-width horizontal seam across the header -- right
+       through the logo, since -120px above <main> lands there. Fade the
+       bleed region instead: the tint is at full strength by the time it
+       reaches the room. */
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 140px);
+    mask-image: linear-gradient(180deg, transparent, #000 140px);
+  }
+  .room-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* (The `.logo-switcher-hint` breathing chevron lived here. It taught the
+     press-and-hold mode gesture, which Task 15 replaced with the mockup's
+     visible `.modes` pill row -- a row of labelled buttons needs no hint.) */
+
+  /* Landing's auto-scrolling spec strip. The DOM holds the list twice, so
+     translating exactly -50% lands copy 2 where copy 1 started and the loop
+     is seamless. The reduced-motion case is handled in landing.tsx (render
+     one copy, drop this class) rather than here: the global reduce block at
+     the bottom of this file only clamps animation-duration, which would
+     snap the strip straight to its -50% end state and park it there with
+     the duplicate copy visibly offset. */
+  @keyframes tape-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .tape-marquee {
+    animation: tape-marquee 42s linear infinite;
+  }
+  .tape-marquee-wrap:hover .tape-marquee {
+    animation-play-state: paused;
+  }
+
+  /* The one looping animation on the page: the feed's live dot. */
+  @keyframes breathe {
+    0%, 100% { opacity: .45; }
+    50% { opacity: 1; }
+  }
+  .live-dot i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: hsl(var(--mode-accent));
+    box-shadow: 0 0 8px 1px hsl(var(--mode-accent) / .5);
+    animation: breathe 4.2s ease-in-out infinite;
+  }
+
+  /* The mockup's `arrive` keyframe (newest feed row fades/slides in from a
+     tinted background) is NOT implemented in CSS: every feed row is a
+     Framer `motion.div` that already animates exactly those three
+     properties via `initial`/`animate` and also carries `layout`. A CSS
+     animation overrides inline styles and writes `transform` against a
+     layout-animated element -- the hazard docs/frontend-design-notes.md's frontend rules call
+     out -- so the Framer mechanism is the single owner of feed arrival.
+     See components/panels/trade-feed.tsx. */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

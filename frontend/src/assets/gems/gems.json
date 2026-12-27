@@ -1,0 +1,248 @@
+{
+ "Diamond|D": {
+  "file": "diamond-d.png",
+  "rgb": "#b2b2b2",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|E": {
+  "file": "diamond-e.png",
+  "rgb": "#b5b6b6",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|F": {
+  "file": "diamond-f.png",
+  "rgb": "#b0b0b0",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|G": {
+  "file": "diamond-g.png",
+  "rgb": "#afafb0",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|H": {
+  "file": "diamond-h.png",
+  "rgb": "#aeafaf",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|I": {
+  "file": "diamond-i.png",
+  "rgb": "#adadad",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|J": {
+  "file": "diamond-j.png",
+  "rgb": "#b4b1a8",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|K": {
+  "file": "diamond-k.png",
+  "rgb": "#b4aea0",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Yellow": {
+  "file": "diamond-yellow.png",
+  "rgb": "#b0ad3c",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Orange": {
+  "file": "diamond-orange.png",
+  "rgb": "#b5863b",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Green": {
+  "file": "diamond-green.png",
+  "rgb": "#74a08f",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Pink": {
+  "file": "diamond-pink.png",
+  "rgb": "#b67398",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Purple": {
+  "file": "diamond-purple.png",
+  "rgb": "#863bb1",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Blue": {
+  "file": "diamond-blue.png",
+  "rgb": "#3b60ae",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Red": {
+  "file": "diamond-red.png",
+  "rgb": "#b33c3c",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Midnight Blue": {
+  "file": "diamond-midnightblue.png",
+  "rgb": "#1f2f77",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Violet-Red": {
+  "file": "diamond-violetred.png",
+  "rgb": "#921a59",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Diamond|Chameleon": {
+  "file": "diamond-chameleon.png",
+  "rgb": "#63913e",
+  "w": 1.0,
+  "h": 1.0
+ },
+ "Sapphire|Electric Blue": {
+  "file": "sapphire-electricblue.png",
+  "rgb": "#1f77d2",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Royal Blue": {
+  "file": "sapphire-royalblue.png",
+  "rgb": "#31438f",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Cornflower Blue": {
+  "file": "sapphire-cornflowerblue.png",
+  "rgb": "#4b77c0",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Deep Blue": {
+  "file": "sapphire-deepblue.png",
+  "rgb": "#264fa9",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Violet Blue": {
+  "file": "sapphire-violetblue.png",
+  "rgb": "#684eb0",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Teal Blue": {
+  "file": "sapphire-tealblue.png",
+  "rgb": "#30758e",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Light Blue": {
+  "file": "sapphire-lightblue.png",
+  "rgb": "#75a4cc",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Royal Purple": {
+  "file": "sapphire-royalpurple.png",
+  "rgb": "#6c39af",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Purple": {
+  "file": "sapphire-purple.png",
+  "rgb": "#9857c0",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Padparadscha": {
+  "file": "sapphire-padparadscha.png",
+  "rgb": "#d2977a",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Hot Pink": {
+  "file": "sapphire-hotpink.png",
+  "rgb": "#d6659a",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Pink": {
+  "file": "sapphire-pink.png",
+  "rgb": "#d6659a",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Yellow": {
+  "file": "sapphire-yellow.png",
+  "rgb": "#d1c85d",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Sapphire|Green": {
+  "file": "sapphire-green.png",
+  "rgb": "#51a982",
+  "w": 1.0,
+  "h": 0.74
+ },
+ "Emerald|Colombian Blue": {
+  "file": "emerald-colombianblue.png",
+  "rgb": "#15695b",
+  "w": 0.819,
+  "h": 1.0
+ },
+ "Emerald|Vivid Green": {
+  "file": "emerald-vividgreen.png",
+  "rgb": "#159337",
+  "w": 0.819,
+  "h": 1.0
+ },
+ "Emerald|Deep Green": {
+  "file": "emerald-deepgreen.png",
+  "rgb": "#15552d",
+  "w": 0.819,
+  "h": 1.0
+ },
+ "Emerald|Forest Green": {
+  "file": "emerald-forestgreen.png",
+  "rgb": "#1e472b",
+  "w": 0.819,
+  "h": 1.0
+ },
+ "Emerald|Medium Green": {
+  "file": "emerald-mediumgreen.png",
+  "rgb": "#12763d",
+  "w": 0.819,
+  "h": 1.0
+ },
+ "Emerald|Bluish Green": {
+  "file": "emerald-bluishgreen.png",
+  "rgb": "#126b5e",
+  "w": 0.819,
+  "h": 1.0
+ },
+ "Emerald|Yellowish Green": {
+  "file": "emerald-yellowishgreen.png",
+  "rgb": "#527929",
+  "w": 0.819,
+  "h": 1.0
+ },
+ "Emerald|Mint Green": {
+  "file": "emerald-mintgreen.png",
+  "rgb": "#349b63",
+  "w": 0.819,
+  "h": 1.0
+ },
+ "Emerald|Light Green": {
+  "file": "emerald-lightgreen.png",
+  "rgb": "#3f8951",
+  "w": 0.819,
+  "h": 1.0
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "flag": "on",
+  "open": true,
+  "paused": false,
+  "shareBps": 2000,
+  "cap": 3,
+  "resaleFeeBps": 300,
+  "priceWeeks": 52,
+  "avgDays": 28,
+  "minAskElix": 100,
+  "maxAskElix": 999999900,
+  "holdMs": 300000,
+  "elixPriceCash": 29.20867558,
+  "nextPayoutAt": "2026-12-19T00:00:00.000Z",
+  "serverTime": "2026-12-18T00:49:51.812Z"
+}

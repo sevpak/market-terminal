@@ -1,0 +1,22 @@
+{
+  "name": "owner",
+  "display": "owner.elix",
+  "valid": true,
+  "status": "active",
+  "priceElix": 20000,
+  "owner": "owner.elix",
+  "mine": false,
+  "expiresAt": "2027-12-16T21:43:32.432Z",
+  "registeredAt": "2026-12-16T21:43:32.397Z",
+  "lastSaleElix": null,
+  "listing": null,
+  "history": [
+    {
+      "kind": "registered",
+      "at": "2026-12-16T21:43:32.397Z",
+      "priceElix": 20000,
+      "actor": "owner.elix",
+      "counterparty": null
+    }
+  ]
+}

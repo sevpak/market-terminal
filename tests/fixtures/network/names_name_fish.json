@@ -1,0 +1,36 @@
+{
+  "name": "fish",
+  "display": "fish.elix",
+  "valid": true,
+  "status": "active",
+  "priceElix": 20000,
+  "owner": "unsealed.elix",
+  "mine": false,
+  "expiresAt": "2027-12-17T02:28:55.138Z",
+  "registeredAt": "2026-12-17T02:28:55.110Z",
+  "lastSaleElix": 5000000,
+  "listing": null,
+  "history": [
+    {
+      "kind": "sold",
+      "at": "2026-12-17T02:35:40.753Z",
+      "priceElix": 5000000,
+      "actor": "randomnumber.elix",
+      "counterparty": "unsealed.elix"
+    },
+    {
+      "kind": "listed",
+      "at": "2026-12-17T02:35:31.446Z",
+      "priceElix": 5000000,
+      "actor": "randomnumber.elix",
+      "counterparty": null
+    },
+    {
+      "kind": "registered",
+      "at": "2026-12-17T02:28:55.110Z",
+      "priceElix": 20000,
+      "actor": "randomnumber.elix",
+      "counterparty": null
+    }
+  ]
+}

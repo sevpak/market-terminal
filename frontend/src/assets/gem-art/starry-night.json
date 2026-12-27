@@ -1,0 +1,1014 @@
+{
+ "name": "Starry Night",
+ "metal": "obsidian",
+ "finish": "polished",
+ "engraving": "none",
+ "shape": {
+  "type": "rectangle",
+  "width": 140.0,
+  "height": 110.0,
+  "cornerRadius": 0
+ },
+ "gems": [
+  {
+   "x": 43.3,
+   "y": 64.5,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 57.3,
+   "y": 64.5,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 71.7,
+   "y": 64.5,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 85.7,
+   "y": 64.5,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 100.0,
+   "y": 64.5,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 114.3,
+   "y": 64.5,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 128.3,
+   "y": 64.5,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 142.7,
+   "y": 64.5,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 156.7,
+   "y": 64.5,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 46.7,
+   "y": 76.8,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 61.0,
+   "y": 76.8,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 75.0,
+   "y": 76.8,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 89.3,
+   "y": 76.8,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 103.7,
+   "y": 76.8,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 117.7,
+   "y": 76.8,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 132.0,
+   "y": 76.8,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 146.0,
+   "y": 76.8,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 160.3,
+   "y": 76.8,
+   "type": "Diamond",
+   "color": "Yellow",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 43.3,
+   "y": 89.2,
+   "type": "Sapphire",
+   "color": "Cornflower Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 57.3,
+   "y": 89.2,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 71.7,
+   "y": 89.2,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 85.7,
+   "y": 89.2,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 100.0,
+   "y": 89.2,
+   "type": "Sapphire",
+   "color": "Cornflower Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 114.3,
+   "y": 89.2,
+   "type": "Sapphire",
+   "color": "Cornflower Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 128.3,
+   "y": 89.2,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 142.7,
+   "y": 89.2,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 156.7,
+   "y": 89.2,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 46.7,
+   "y": 101.5,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 61.0,
+   "y": 101.5,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 75.0,
+   "y": 101.5,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 89.3,
+   "y": 101.5,
+   "type": "Sapphire",
+   "color": "Cornflower Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 103.7,
+   "y": 101.5,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 117.7,
+   "y": 101.5,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 132.0,
+   "y": 101.5,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 146.0,
+   "y": 101.5,
+   "type": "Sapphire",
+   "color": "Cornflower Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 160.3,
+   "y": 101.5,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 43.3,
+   "y": 113.5,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 57.5,
+   "y": 113.5,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 71.7,
+   "y": 113.5,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 85.7,
+   "y": 113.5,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 100.0,
+   "y": 113.5,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 114.3,
+   "y": 113.5,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 128.3,
+   "y": 113.5,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 142.7,
+   "y": 113.5,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 156.7,
+   "y": 113.5,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 46.7,
+   "y": 125.8,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 60.8,
+   "y": 125.8,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 75.0,
+   "y": 125.8,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 89.3,
+   "y": 125.8,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 103.7,
+   "y": 125.8,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 117.7,
+   "y": 125.8,
+   "type": "Sapphire",
+   "color": "Teal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 132.0,
+   "y": 125.8,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 146.0,
+   "y": 125.8,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 160.3,
+   "y": 125.8,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 43.3,
+   "y": 138.2,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 57.5,
+   "y": 138.2,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 71.5,
+   "y": 138.2,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 85.7,
+   "y": 138.2,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 100.0,
+   "y": 138.2,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 114.3,
+   "y": 138.2,
+   "type": "Sapphire",
+   "color": "Royal Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 128.3,
+   "y": 138.2,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 142.7,
+   "y": 138.2,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 156.8,
+   "y": 138.2,
+   "type": "Emerald",
+   "color": "Colombian Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 46.8,
+   "y": 150.5,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 60.8,
+   "y": 150.5,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 75.2,
+   "y": 150.5,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 89.5,
+   "y": 150.5,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 103.5,
+   "y": 150.5,
+   "type": "Emerald",
+   "color": "Colombian Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 117.8,
+   "y": 150.5,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 132.0,
+   "y": 150.5,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 146.0,
+   "y": 150.5,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 160.3,
+   "y": 150.5,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    2.55,
+    3.45
+   ]
+  },
+  {
+   "x": 35.5,
+   "y": 122.0,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 35.5,
+   "y": 97.0,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 35.5,
+   "y": 81.3,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 112.5,
+   "y": 119.0,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 35.5,
+   "y": 106.3,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 164.5,
+   "y": 64.7,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 45.8,
+   "y": 58.0,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 98.2,
+   "y": 119.7,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 79.2,
+   "y": 56.7,
+   "type": "Sapphire",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 80.2,
+   "y": 115.0,
+   "type": "Diamond",
+   "color": "E",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 47.5,
+   "y": 106.3,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.42,
+    0.57
+   ]
+  },
+  {
+   "x": 79.5,
+   "y": 107.0,
+   "type": "Diamond",
+   "color": "E",
+   "carat": [
+    0.42,
+    0.57
+   ]
+  },
+  {
+   "x": 81.2,
+   "y": 94.7,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 35.5,
+   "y": 72.0,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 63.5,
+   "y": 71.3,
+   "type": "Diamond",
+   "color": "Chameleon",
+   "carat": [
+    0.42,
+    0.57
+   ]
+  },
+  {
+   "x": 151.2,
+   "y": 68.7,
+   "type": "Diamond",
+   "color": "Yellow",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 63.8,
+   "y": 82.7,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 75.2,
+   "y": 83.7,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 34.8,
+   "y": 90.0,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.42,
+    0.57
+   ]
+  },
+  {
+   "x": 161.3,
+   "y": 113.5,
+   "type": "Emerald",
+   "color": "Forest Green",
+   "carat": [
+    0.26,
+    0.34
+   ]
+  },
+  {
+   "x": 151.2,
+   "y": 105.3,
+   "type": "Diamond",
+   "color": "I",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 164.5,
+   "y": 95.3,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 164.5,
+   "y": 88.3,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 104.5,
+   "y": 58.0,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 151.2,
+   "y": 95.0,
+   "type": "Diamond",
+   "color": "Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "x": 39.8,
+   "y": 119.3,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.42,
+    0.57
+   ]
+  },
+  {
+   "x": 165.2,
+   "y": 71.3,
+   "type": "Diamond",
+   "color": "Green",
+   "carat": [
+    0.42,
+    0.57
+   ]
+  },
+  {
+   "x": 60.5,
+   "y": 58.0,
+   "type": "Diamond",
+   "color": "Midnight Blue",
+   "carat": [
+    0.68,
+    0.92
+   ]
+  }
+ ]
+}

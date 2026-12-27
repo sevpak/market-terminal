@@ -1,0 +1,15 @@
+{
+  "volume24hElix": 5000000,
+  "sales24h": 1,
+  "volume7dElix": 5000000,
+  "sales7d": 1,
+  "listed": 70,
+  "floorElix": 500000,
+  "avgByLength": [
+    {
+      "len": 4,
+      "avgElix": 5000000,
+      "sales": 1
+    }
+  ]
+}

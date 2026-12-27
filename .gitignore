@@ -1,0 +1,17 @@
+data.db
+data.db-wal
+data.db-shm
+stock_snap.db
+*_snap.db
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.pytest_cache/
+captures/
+venv/
+
+.worktrees/
+venv/
+node_modules/
+frontend/dist/

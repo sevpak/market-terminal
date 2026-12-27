@@ -1,0 +1,5160 @@
+{
+  "at": "2026-12-18T00:49:52.490Z",
+  "hubs": [
+    {
+      "key": "exchange",
+      "label": "exchange",
+      "q": 0,
+      "r": 0,
+      "fees7d": 402090.15766637,
+      "earn7d": 283551.2393511
+    },
+    {
+      "key": "names",
+      "label": "names.elix",
+      "q": -1,
+      "r": -4,
+      "fees7d": 47757500,
+      "earn7d": null
+    },
+    {
+      "key": "vitrine",
+      "label": "vitrine.elix",
+      "q": 5,
+      "r": -2,
+      "fees7d": 31500,
+      "earn7d": null
+    }
+  ],
+  "estimateBasis": "estimate",
+  "relays": [
+    {
+      "id": 1,
+      "q": 5,
+      "r": -7,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "aito.elix",
+      "price": null,
+      "earn7d": 388.04904925,
+      "worst": 21464.89468588,
+      "weeks": [
+        null,
+        null,
+        null,
+        21464.89468588
+      ],
+      "rank": 137,
+      "estimated": true
+    },
+    {
+      "id": 2,
+      "q": 0,
+      "r": 7,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 4535.05697699,
+      "weeks": [
+        null,
+        null,
+        null,
+        4535.05697699
+      ],
+      "rank": 167,
+      "estimated": true
+    },
+    {
+      "id": 3,
+      "q": 3,
+      "r": -8,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 35421.17847651,
+      "weeks": [
+        null,
+        null,
+        null,
+        35421.17847651
+      ],
+      "rank": 168,
+      "estimated": true
+    },
+    {
+      "id": 4,
+      "q": -6,
+      "r": 5,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "louisvouitton.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 9749.09621622,
+      "weeks": [
+        null,
+        null,
+        null,
+        9749.09621622
+      ],
+      "rank": 107,
+      "estimated": true
+    },
+    {
+      "id": 5,
+      "q": 4,
+      "r": 4,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 16500,
+      "earn7d": 316.42456211,
+      "worst": 4680.38932411,
+      "weeks": [
+        null,
+        null,
+        null,
+        4680.38932411
+      ],
+      "rank": 161,
+      "estimated": true
+    },
+    {
+      "id": 6,
+      "q": -2,
+      "r": 5,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_00806ccada",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 8292.89746195,
+      "weeks": [
+        null,
+        null,
+        null,
+        8292.89746195
+      ],
+      "rank": 61,
+      "estimated": true
+    },
+    {
+      "id": 7,
+      "q": -2,
+      "r": 2,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "ass.elix",
+      "price": null,
+      "earn7d": 3241.1004082,
+      "worst": 19727.13203922,
+      "weeks": [
+        null,
+        null,
+        null,
+        19727.13203922
+      ],
+      "rank": 13,
+      "estimated": true
+    },
+    {
+      "id": 8,
+      "q": 1,
+      "r": -2,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "corona.elix",
+      "price": null,
+      "earn7d": 4102.99965471,
+      "worst": 47774.10505227,
+      "weeks": [
+        null,
+        null,
+        null,
+        47774.10505227
+      ],
+      "rank": 7,
+      "estimated": true
+    },
+    {
+      "id": 9,
+      "q": -1,
+      "r": 5,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_c5e5d7c130",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 7485.11837238,
+      "weeks": [
+        null,
+        null,
+        null,
+        7485.11837238
+      ],
+      "rank": 72,
+      "estimated": true
+    },
+    {
+      "id": 10,
+      "q": -6,
+      "r": 4,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "mrsea.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 12076.90528056,
+      "weeks": [
+        null,
+        null,
+        null,
+        12076.90528056
+      ],
+      "rank": 95,
+      "estimated": true
+    },
+    {
+      "id": 11,
+      "q": 1,
+      "r": 1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "001.elix",
+      "price": null,
+      "earn7d": 4102.99965471,
+      "worst": 16286.43279438,
+      "weeks": [
+        null,
+        null,
+        null,
+        16286.43279438
+      ],
+      "rank": 8,
+      "estimated": true
+    },
+    {
+      "id": 12,
+      "q": 2,
+      "r": -3,
+      "ring": 0,
+      "near": "exchange",
+      "state": "listed",
+      "owner": "n_6776e4d15e",
+      "price": 50000000,
+      "earn7d": 1988.16572014,
+      "worst": 43703.44176712,
+      "weeks": [
+        null,
+        null,
+        null,
+        43703.44176712
+      ],
+      "rank": 19,
+      "estimated": true,
+      "listingId": "b8404608-ac51-4c4b-bfca-03795d8b6728"
+    },
+    {
+      "id": 13,
+      "q": 3,
+      "r": 3,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "up.elix",
+      "price": null,
+      "earn7d": 555.79106077,
+      "worst": 6519.95379979,
+      "weeks": [
+        null,
+        null,
+        null,
+        6519.95379979
+      ],
+      "rank": 89,
+      "estimated": true
+    },
+    {
+      "id": 14,
+      "q": 0,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 12400,
+      "earn7d": 238.24727919,
+      "worst": 3836.67575623,
+      "weeks": [
+        null,
+        null,
+        null,
+        3836.67575623
+      ],
+      "rank": 233,
+      "estimated": true
+    },
+    {
+      "id": 15,
+      "q": -1,
+      "r": -3,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "unsealed.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 336553.0906321,
+      "weeks": [
+        null,
+        null,
+        null,
+        336553.0906321
+      ],
+      "rank": 43,
+      "estimated": true
+    },
+    {
+      "id": 16,
+      "q": 9,
+      "r": -7,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "gravitythatbinds.elix",
+      "price": null,
+      "earn7d": 227.6991985,
+      "worst": 7516.21461687,
+      "weeks": [
+        null,
+        null,
+        null,
+        7516.21461687
+      ],
+      "rank": 239,
+      "estimated": true
+    },
+    {
+      "id": 17,
+      "q": 0,
+      "r": -5,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "unsealed.elix",
+      "price": null,
+      "earn7d": 598.94186484,
+      "worst": 336377.4667792,
+      "weeks": [
+        null,
+        null,
+        null,
+        336377.4667792
+      ],
+      "rank": 83,
+      "estimated": true
+    },
+    {
+      "id": 18,
+      "q": 1,
+      "r": -6,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "ibuydomains.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 124487.48931596,
+      "weeks": [
+        null,
+        null,
+        null,
+        124487.48931596
+      ],
+      "rank": 108,
+      "estimated": true
+    },
+    {
+      "id": 19,
+      "q": -8,
+      "r": 7,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 6404.32216171,
+      "weeks": [
+        null,
+        null,
+        null,
+        6404.32216171
+      ],
+      "rank": 197,
+      "estimated": true
+    },
+    {
+      "id": 20,
+      "q": 7,
+      "r": -7,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 12019.03500318,
+      "weeks": [
+        null,
+        null,
+        null,
+        12019.03500318
+      ],
+      "rank": 169,
+      "estimated": true
+    },
+    {
+      "id": 21,
+      "q": 4,
+      "r": -9,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 23064.2426486,
+      "weeks": [
+        null,
+        null,
+        null,
+        23064.2426486
+      ],
+      "rank": 209,
+      "estimated": true
+    },
+    {
+      "id": 22,
+      "q": -1,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 4183.1137303,
+      "weeks": [
+        null,
+        null,
+        null,
+        4183.1137303
+      ],
+      "rank": 198,
+      "estimated": true
+    },
+    {
+      "id": 23,
+      "q": -5,
+      "r": 5,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "barbaracohen.elix",
+      "price": null,
+      "earn7d": 598.94186484,
+      "worst": 9787.71039706,
+      "weeks": [
+        null,
+        null,
+        null,
+        9787.71039706
+      ],
+      "rank": 84,
+      "estimated": true
+    },
+    {
+      "id": 24,
+      "q": 3,
+      "r": 4,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_b4da67b023",
+      "price": null,
+      "earn7d": 408.60229508,
+      "worst": 5400.21096537,
+      "weeks": [
+        null,
+        null,
+        null,
+        5400.21096537
+      ],
+      "rank": 125,
+      "estimated": true
+    },
+    {
+      "id": 25,
+      "q": -3,
+      "r": 4,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_6bef2816ba",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 11599.51130334,
+      "weeks": [
+        null,
+        null,
+        null,
+        11599.51130334
+      ],
+      "rank": 44,
+      "estimated": true
+    },
+    {
+      "id": 26,
+      "q": 0,
+      "r": 2,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "ass.elix",
+      "price": null,
+      "earn7d": 3241.1004082,
+      "worst": 14626.22771471,
+      "weeks": [
+        null,
+        null,
+        null,
+        14626.22771471
+      ],
+      "rank": 14,
+      "estimated": true
+    },
+    {
+      "id": 27,
+      "q": -5,
+      "r": 2,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_7c6c1418d5",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 20843.2956455,
+      "weeks": [
+        null,
+        null,
+        null,
+        20843.2956455
+      ],
+      "rank": 62,
+      "estimated": true
+    },
+    {
+      "id": 28,
+      "q": 3,
+      "r": -9,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 27283.40352921,
+      "weeks": [
+        null,
+        null,
+        null,
+        27283.40352921
+      ],
+      "rank": 221,
+      "estimated": true
+    },
+    {
+      "id": 29,
+      "q": 7,
+      "r": -1,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 6228.77224331,
+      "weeks": [
+        null,
+        null,
+        null,
+        6228.77224331
+      ],
+      "rank": 149,
+      "estimated": true
+    },
+    {
+      "id": 30,
+      "q": -9,
+      "r": 4,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 9224.66002384,
+      "weeks": [
+        null,
+        null,
+        null,
+        9224.66002384
+      ],
+      "rank": 210,
+      "estimated": true
+    },
+    {
+      "id": 31,
+      "q": 6,
+      "r": -4,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "listed",
+      "owner": "bossman800.elix",
+      "price": 279000,
+      "earn7d": 536.46630723,
+      "worst": 12190.723848,
+      "weeks": [
+        null,
+        null,
+        null,
+        12190.723848
+      ],
+      "rank": 96,
+      "estimated": true,
+      "listingId": "0dca911f-7750-49bf-a737-0cc6500a2d39"
+    },
+    {
+      "id": 32,
+      "q": 3,
+      "r": 2,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_00806ccada",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 8005.33424035,
+      "weeks": [
+        null,
+        null,
+        null,
+        8005.33424035
+      ],
+      "rank": 63,
+      "estimated": true
+    },
+    {
+      "id": 33,
+      "q": 2,
+      "r": 5,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "vienna.elix",
+      "price": null,
+      "earn7d": 388.04904925,
+      "worst": 5166.81333045,
+      "weeks": [
+        null,
+        null,
+        null,
+        5166.81333045
+      ],
+      "rank": 138,
+      "estimated": true
+    },
+    {
+      "id": 34,
+      "q": -6,
+      "r": 1,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "louisvouitton.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 23139.86914729,
+      "weeks": [
+        null,
+        null,
+        null,
+        23139.86914729
+      ],
+      "rank": 109,
+      "estimated": true
+    },
+    {
+      "id": 35,
+      "q": -1,
+      "r": -1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "001.elix",
+      "price": null,
+      "earn7d": 4102.99965471,
+      "worst": 62016.31863899,
+      "weeks": [
+        null,
+        null,
+        null,
+        62016.31863899
+      ],
+      "rank": 9,
+      "estimated": true
+    },
+    {
+      "id": 36,
+      "q": -3,
+      "r": 5,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_5330e85e53",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 9002.09027072,
+      "weeks": [
+        null,
+        null,
+        null,
+        9002.09027072
+      ],
+      "rank": 64,
+      "estimated": true
+    },
+    {
+      "id": 37,
+      "q": 7,
+      "r": 2,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 4069.73030746,
+      "weeks": [
+        null,
+        null,
+        null,
+        4069.73030746
+      ],
+      "rank": 240,
+      "estimated": true
+    },
+    {
+      "id": 38,
+      "q": 6,
+      "r": -6,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_b4da67b023",
+      "price": null,
+      "earn7d": 419.71752969,
+      "worst": 15056.63878621,
+      "weeks": [
+        null,
+        null,
+        null,
+        15056.63878621
+      ],
+      "rank": 119,
+      "estimated": true
+    },
+    {
+      "id": 39,
+      "q": 2,
+      "r": 2,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_6b31899069",
+      "price": null,
+      "earn7d": 1209.12928319,
+      "worst": 9717.71338325,
+      "weeks": [
+        null,
+        null,
+        null,
+        9717.71338325
+      ],
+      "rank": 37,
+      "estimated": true
+    },
+    {
+      "id": 40,
+      "q": 7,
+      "r": 1,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 4672.46081102,
+      "weeks": [
+        null,
+        null,
+        null,
+        4672.46081102
+      ],
+      "rank": 199,
+      "estimated": true
+    },
+    {
+      "id": 41,
+      "q": -7,
+      "r": 5,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 20200,
+      "earn7d": 388.04904925,
+      "worst": 9415.19954635,
+      "weeks": [
+        null,
+        null,
+        null,
+        9415.19954635
+      ],
+      "rank": 139,
+      "estimated": true
+    },
+    {
+      "id": 42,
+      "q": -6,
+      "r": 0,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "n_b4da67b023",
+      "price": null,
+      "earn7d": 419.71752969,
+      "worst": 27340.46104041,
+      "weeks": [
+        null,
+        null,
+        null,
+        27340.46104041
+      ],
+      "rank": 120,
+      "estimated": true
+    },
+    {
+      "id": 43,
+      "q": 5,
+      "r": -8,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 20692.44979255,
+      "weeks": [
+        null,
+        null,
+        null,
+        20692.44979255
+      ],
+      "rank": 170,
+      "estimated": true
+    },
+    {
+      "id": 44,
+      "q": 5,
+      "r": 2,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 20200,
+      "earn7d": 388.04904925,
+      "worst": 5597.48033792,
+      "weeks": [
+        null,
+        null,
+        null,
+        5597.48033792
+      ],
+      "rank": 140,
+      "estimated": true
+    },
+    {
+      "id": 45,
+      "q": 2,
+      "r": -9,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 30030.22269333,
+      "weeks": [
+        null,
+        null,
+        null,
+        30030.22269333
+      ],
+      "rank": 241,
+      "estimated": true
+    },
+    {
+      "id": 46,
+      "q": 5,
+      "r": -9,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 18725.53706236,
+      "weeks": [
+        null,
+        null,
+        null,
+        18725.53706236
+      ],
+      "rank": 211,
+      "estimated": true
+    },
+    {
+      "id": 47,
+      "q": 4,
+      "r": -8,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "aito.elix",
+      "price": null,
+      "earn7d": 316.42456211,
+      "worst": 27311.87042115,
+      "weeks": [
+        null,
+        null,
+        null,
+        27311.87042115
+      ],
+      "rank": 162,
+      "estimated": true
+    },
+    {
+      "id": 48,
+      "q": 2,
+      "r": -6,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "17.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 76449.32231588,
+      "weeks": [
+        null,
+        null,
+        null,
+        76449.32231588
+      ],
+      "rank": 97,
+      "estimated": true
+    },
+    {
+      "id": 49,
+      "q": -8,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 12400,
+      "earn7d": 238.24727919,
+      "worst": 5474.45488444,
+      "weeks": [
+        null,
+        null,
+        null,
+        5474.45488444
+      ],
+      "rank": 234,
+      "estimated": true
+    },
+    {
+      "id": 50,
+      "q": 4,
+      "r": -7,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "htbx.elix",
+      "price": null,
+      "earn7d": 408.60229508,
+      "worst": 30099.08007034,
+      "weeks": [
+        null,
+        null,
+        null,
+        30099.08007034
+      ],
+      "rank": 126,
+      "estimated": true
+    },
+    {
+      "id": 51,
+      "q": 0,
+      "r": -7,
+      "ring": 2,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 76367.80218644,
+      "weeks": [
+        null,
+        null,
+        null,
+        76367.80218644
+      ],
+      "rank": 171,
+      "estimated": true
+    },
+    {
+      "id": 52,
+      "q": 0,
+      "r": -1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "gravity.elix",
+      "price": null,
+      "earn7d": 8764.39657218,
+      "worst": 45954.00233912,
+      "weeks": [
+        null,
+        null,
+        null,
+        45954.00233912
+      ],
+      "rank": 1,
+      "estimated": true
+    },
+    {
+      "id": 53,
+      "q": -4,
+      "r": 4,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "pepe.elix",
+      "price": null,
+      "earn7d": 920.56142546,
+      "worst": 12207.28488353,
+      "weeks": [
+        null,
+        null,
+        null,
+        12207.28488353
+      ],
+      "rank": 55,
+      "estimated": true
+    },
+    {
+      "id": 54,
+      "q": 9,
+      "r": -3,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 5408.45514055,
+      "weeks": [
+        null,
+        null,
+        null,
+        5408.45514055
+      ],
+      "rank": 222,
+      "estimated": true
+    },
+    {
+      "id": 55,
+      "q": -9,
+      "r": 3,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 10329.45159128,
+      "weeks": [
+        null,
+        null,
+        null,
+        10329.45159128
+      ],
+      "rank": 223,
+      "estimated": true
+    },
+    {
+      "id": 56,
+      "q": -1,
+      "r": -8,
+      "ring": 3,
+      "near": "names",
+      "state": "listed",
+      "owner": "corona.elix",
+      "price": 30000,
+      "earn7d": 209.17713608,
+      "worst": 35383.1378646,
+      "weeks": [
+        null,
+        null,
+        null,
+        35383.1378646
+      ],
+      "rank": 251,
+      "estimated": true,
+      "listingId": "9ec46fa8-4def-4790-82cb-dca6694a5506"
+    },
+    {
+      "id": 57,
+      "q": -7,
+      "r": 2,
+      "ring": 2,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 20200,
+      "earn7d": 388.04904925,
+      "worst": 16232.27082796,
+      "weeks": [
+        null,
+        null,
+        null,
+        16232.27082796
+      ],
+      "rank": 141,
+      "estimated": true
+    },
+    {
+      "id": 58,
+      "q": 7,
+      "r": 0,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 5386.76827562,
+      "weeks": [
+        null,
+        null,
+        null,
+        5386.76827562
+      ],
+      "rank": 172,
+      "estimated": true
+    },
+    {
+      "id": 59,
+      "q": -9,
+      "r": 6,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 7065.7896248,
+      "weeks": [
+        null,
+        null,
+        null,
+        7065.7896248
+      ],
+      "rank": 224,
+      "estimated": true
+    },
+    {
+      "id": 60,
+      "q": 1,
+      "r": -4,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "ibuydomains.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 124706.02700274,
+      "weeks": [
+        null,
+        null,
+        null,
+        124706.02700274
+      ],
+      "rank": 45,
+      "estimated": true
+    },
+    {
+      "id": 61,
+      "q": 8,
+      "r": -7,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 9393.34250549,
+      "weeks": [
+        null,
+        null,
+        null,
+        9393.34250549
+      ],
+      "rank": 200,
+      "estimated": true
+    },
+    {
+      "id": 62,
+      "q": 1,
+      "r": -5,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "owner.elix",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 157623.83207371,
+      "weeks": [
+        null,
+        null,
+        null,
+        157623.83207371
+      ],
+      "rank": 73,
+      "estimated": true
+    },
+    {
+      "id": 63,
+      "q": 0,
+      "r": -3,
+      "ring": 0,
+      "near": "names",
+      "state": "held",
+      "owner": "tomninja.elix",
+      "price": null,
+      "earn7d": 1580.77213929,
+      "worst": 157917.12368438,
+      "weeks": [
+        null,
+        null,
+        null,
+        157917.12368438
+      ],
+      "rank": 31,
+      "estimated": true
+    },
+    {
+      "id": 64,
+      "q": -1,
+      "r": 0,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "seedani.elix",
+      "price": null,
+      "earn7d": 8764.39657218,
+      "worst": 38251.01466717,
+      "weeks": [
+        null,
+        null,
+        null,
+        38251.01466717
+      ],
+      "rank": 2,
+      "estimated": true
+    },
+    {
+      "id": 65,
+      "q": -9,
+      "r": 7,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 6132.50844144,
+      "weeks": [
+        null,
+        null,
+        null,
+        6132.50844144
+      ],
+      "rank": 242,
+      "estimated": true
+    },
+    {
+      "id": 66,
+      "q": -1,
+      "r": -5,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "randomnumber.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 336337.71877687,
+      "weeks": [
+        null,
+        null,
+        null,
+        336337.71877687
+      ],
+      "rank": 110,
+      "estimated": true
+    },
+    {
+      "id": 67,
+      "q": 0,
+      "r": 4,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "blaze.elix",
+      "price": null,
+      "earn7d": 920.56142546,
+      "worst": 8344.64376998,
+      "weeks": [
+        null,
+        null,
+        null,
+        8344.64376998
+      ],
+      "rank": 56,
+      "estimated": true
+    },
+    {
+      "id": 68,
+      "q": 3,
+      "r": -2,
+      "ring": 0,
+      "near": "vitrine",
+      "state": "listed",
+      "owner": "owner.elix",
+      "price": 75000,
+      "earn7d": 1988.16572014,
+      "worst": 21334.3534286,
+      "weeks": [
+        null,
+        null,
+        null,
+        21334.3534286
+      ],
+      "rank": 20,
+      "estimated": true,
+      "listingId": "d2a94e8c-00e9-403c-8329-684bfef39f5b"
+    },
+    {
+      "id": 69,
+      "q": 8,
+      "r": 0,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 12400,
+      "earn7d": 238.24727919,
+      "worst": 4526.43695976,
+      "weeks": [
+        null,
+        null,
+        null,
+        4526.43695976
+      ],
+      "rank": 235,
+      "estimated": true
+    },
+    {
+      "id": 70,
+      "q": -4,
+      "r": 0,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "blaze.elix",
+      "price": null,
+      "earn7d": 920.56142546,
+      "worst": 43321.13743664,
+      "weeks": [
+        null,
+        null,
+        null,
+        43321.13743664
+      ],
+      "rank": 57,
+      "estimated": true
+    },
+    {
+      "id": 71,
+      "q": -6,
+      "r": -3,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 27280.15368794,
+      "weeks": [
+        null,
+        null,
+        null,
+        27280.15368794
+      ],
+      "rank": 225,
+      "estimated": true
+    },
+    {
+      "id": 72,
+      "q": 7,
+      "r": -5,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 20200,
+      "earn7d": 388.04904925,
+      "worst": 10432.78898125,
+      "weeks": [
+        null,
+        null,
+        null,
+        10432.78898125
+      ],
+      "rank": 142,
+      "estimated": true
+    },
+    {
+      "id": 73,
+      "q": 0,
+      "r": 3,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "tomninja.elix",
+      "price": null,
+      "earn7d": 1580.77213929,
+      "worst": 10790.83745362,
+      "weeks": [
+        null,
+        null,
+        null,
+        10790.83745362
+      ],
+      "rank": 32,
+      "estimated": true
+    },
+    {
+      "id": 74,
+      "q": -3,
+      "r": 1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_6776e4d15e",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 30621.39013729,
+      "weeks": [
+        null,
+        null,
+        null,
+        30621.39013729
+      ],
+      "rank": 21,
+      "estimated": true
+    },
+    {
+      "id": 75,
+      "q": 9,
+      "r": -6,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 7089.41744525,
+      "weeks": [
+        null,
+        null,
+        null,
+        7089.41744525
+      ],
+      "rank": 226,
+      "estimated": true
+    },
+    {
+      "id": 76,
+      "q": 4,
+      "r": -5,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_c5e5d7c130",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 27465.19341613,
+      "weeks": [
+        null,
+        null,
+        null,
+        27465.19341613
+      ],
+      "rank": 74,
+      "estimated": true
+    },
+    {
+      "id": 77,
+      "q": -7,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 5534.05338225,
+      "weeks": [
+        null,
+        null,
+        null,
+        5534.05338225
+      ],
+      "rank": 201,
+      "estimated": true
+    },
+    {
+      "id": 78,
+      "q": 6,
+      "r": -2,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "randomnumber.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 9166.29971118,
+      "weeks": [
+        null,
+        null,
+        null,
+        9166.29971118
+      ],
+      "rank": 98,
+      "estimated": true
+    },
+    {
+      "id": 79,
+      "q": 8,
+      "r": -8,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 12400,
+      "earn7d": 238.24727919,
+      "worst": 9677.76097224,
+      "weeks": [
+        null,
+        null,
+        null,
+        9677.76097224
+      ],
+      "rank": 236,
+      "estimated": true
+    },
+    {
+      "id": 80,
+      "q": -3,
+      "r": 7,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "htbx.elix",
+      "price": null,
+      "earn7d": 408.60229508,
+      "worst": 5845.96956334,
+      "weeks": [
+        null,
+        null,
+        null,
+        5845.96956334
+      ],
+      "rank": 127,
+      "estimated": true
+    },
+    {
+      "id": 81,
+      "q": -5,
+      "r": -3,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 43114.70876818,
+      "weeks": [
+        null,
+        null,
+        null,
+        43114.70876818
+      ],
+      "rank": 173,
+      "estimated": true
+    },
+    {
+      "id": 82,
+      "q": -4,
+      "r": -4,
+      "ring": 2,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 16500,
+      "earn7d": 316.42456211,
+      "worst": 60742.2859029,
+      "weeks": [
+        null,
+        null,
+        null,
+        60742.2859029
+      ],
+      "rank": 163,
+      "estimated": true
+    },
+    {
+      "id": 83,
+      "q": 8,
+      "r": -4,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 16500,
+      "earn7d": 316.42456211,
+      "worst": 7401.34057386,
+      "weeks": [
+        null,
+        null,
+        null,
+        7401.34057386
+      ],
+      "rank": 164,
+      "estimated": true
+    },
+    {
+      "id": 84,
+      "q": -8,
+      "r": 2,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 13624.53851481,
+      "weeks": [
+        null,
+        null,
+        null,
+        13624.53851481
+      ],
+      "rank": 185,
+      "estimated": true
+    },
+    {
+      "id": 85,
+      "q": 8,
+      "r": -2,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 5846.85738516,
+      "weeks": [
+        null,
+        null,
+        null,
+        5846.85738516
+      ],
+      "rank": 186,
+      "estimated": true
+    },
+    {
+      "id": 86,
+      "q": -7,
+      "r": -2,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 20655.89120717,
+      "weeks": [
+        null,
+        null,
+        null,
+        20655.89120717
+      ],
+      "rank": 243,
+      "estimated": true
+    },
+    {
+      "id": 87,
+      "q": 5,
+      "r": -5,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "akh.elix",
+      "price": null,
+      "earn7d": 598.94186484,
+      "worst": 18878.85983102,
+      "weeks": [
+        null,
+        null,
+        null,
+        18878.85983102
+      ],
+      "rank": 85,
+      "estimated": true
+    },
+    {
+      "id": 88,
+      "q": 8,
+      "r": -1,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 5147.05119488,
+      "weeks": [
+        null,
+        null,
+        null,
+        5147.05119488
+      ],
+      "rank": 202,
+      "estimated": true
+    },
+    {
+      "id": 89,
+      "q": -5,
+      "r": -2,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "olympusreserve.elix",
+      "price": null,
+      "earn7d": 388.04904925,
+      "worst": 46511.53875748,
+      "weeks": [
+        null,
+        null,
+        null,
+        46511.53875748
+      ],
+      "rank": 143,
+      "estimated": true
+    },
+    {
+      "id": 90,
+      "q": -5,
+      "r": 3,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_00806ccada",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 15939.00100779,
+      "weeks": [
+        null,
+        null,
+        null,
+        15939.00100779
+      ],
+      "rank": 65,
+      "estimated": true
+    },
+    {
+      "id": 91,
+      "q": 2,
+      "r": -8,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 43111.8284019,
+      "weeks": [
+        null,
+        null,
+        null,
+        43111.8284019
+      ],
+      "rank": 187,
+      "estimated": true
+    },
+    {
+      "id": 92,
+      "q": -2,
+      "r": -5,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "mrsea.elix",
+      "price": null,
+      "earn7d": 388.04904925,
+      "worst": 157510.43441639,
+      "weeks": [
+        null,
+        null,
+        null,
+        157510.43441639
+      ],
+      "rank": 144,
+      "estimated": true
+    },
+    {
+      "id": 93,
+      "q": 5,
+      "r": -1,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "randomnumber.elix",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 9771.82402209,
+      "weeks": [
+        null,
+        null,
+        null,
+        9771.82402209
+      ],
+      "rank": 75,
+      "estimated": true
+    },
+    {
+      "id": 94,
+      "q": -7,
+      "r": 1,
+      "ring": 2,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 18754.66764281,
+      "weeks": [
+        null,
+        null,
+        null,
+        18754.66764281
+      ],
+      "rank": 150,
+      "estimated": true
+    },
+    {
+      "id": 95,
+      "q": 1,
+      "r": 6,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 4870.33935143,
+      "weeks": [
+        null,
+        null,
+        null,
+        4870.33935143
+      ],
+      "rank": 151,
+      "estimated": true
+    },
+    {
+      "id": 96,
+      "q": 1,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_b1aec75c42",
+      "price": null,
+      "earn7d": 209.17713608,
+      "worst": 3501.1898918,
+      "weeks": [
+        null,
+        null,
+        null,
+        3501.1898918
+      ],
+      "rank": 252,
+      "estimated": true
+    },
+    {
+      "id": 97,
+      "q": -2,
+      "r": 0,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "scb.elix",
+      "price": null,
+      "earn7d": 3241.1004082,
+      "worst": 44100.56968577,
+      "weeks": [
+        null,
+        null,
+        null,
+        44100.56968577
+      ],
+      "rank": 15,
+      "estimated": true
+    },
+    {
+      "id": 98,
+      "q": -3,
+      "r": -1,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "n_6bef2816ba",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 76640.48365772,
+      "weeks": [
+        null,
+        null,
+        null,
+        76640.48365772
+      ],
+      "rank": 46,
+      "estimated": true
+    },
+    {
+      "id": 99,
+      "q": 6,
+      "r": -3,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "hacking.elix",
+      "price": null,
+      "earn7d": 555.79106077,
+      "worst": 10684.80301566,
+      "weeks": [
+        null,
+        null,
+        null,
+        10684.80301566
+      ],
+      "rank": 90,
+      "estimated": true
+    },
+    {
+      "id": 100,
+      "q": 6,
+      "r": 3,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "aito.elix",
+      "price": null,
+      "earn7d": 241.98386118,
+      "worst": 4099.95713461,
+      "weeks": [
+        null,
+        null,
+        null,
+        4099.95713461
+      ],
+      "rank": 227,
+      "estimated": true
+    },
+    {
+      "id": 101,
+      "q": -8,
+      "r": 6,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 7520.75884075,
+      "weeks": [
+        null,
+        null,
+        null,
+        7520.75884075
+      ],
+      "rank": 188,
+      "estimated": true
+    },
+    {
+      "id": 102,
+      "q": 5,
+      "r": -6,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_19db95035a",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 20765.60993574,
+      "weeks": [
+        null,
+        null,
+        null,
+        20765.60993574
+      ],
+      "rank": 111,
+      "estimated": true
+    },
+    {
+      "id": 103,
+      "q": 3,
+      "r": 1,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "lamar.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 10014.0182313,
+      "weeks": [
+        null,
+        null,
+        null,
+        10014.0182313
+      ],
+      "rank": 47,
+      "estimated": true
+    },
+    {
+      "id": 104,
+      "q": -3,
+      "r": -2,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "n_7c6c1418d5",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 124583.72747499,
+      "weeks": [
+        null,
+        null,
+        null,
+        124583.72747499
+      ],
+      "rank": 66,
+      "estimated": true
+    },
+    {
+      "id": 105,
+      "q": -5,
+      "r": -1,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "d3vid.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 43174.2520145,
+      "weeks": [
+        null,
+        null,
+        null,
+        43174.2520145
+      ],
+      "rank": 112,
+      "estimated": true
+    },
+    {
+      "id": 106,
+      "q": -4,
+      "r": 6,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "bossman800.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 7604.84855532,
+      "weeks": [
+        null,
+        null,
+        null,
+        7604.84855532
+      ],
+      "rank": 99,
+      "estimated": true
+    },
+    {
+      "id": 107,
+      "q": 4,
+      "r": 5,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 3993.15636229,
+      "weeks": [
+        null,
+        null,
+        null,
+        3993.15636229
+      ],
+      "rank": 212,
+      "estimated": true
+    },
+    {
+      "id": 108,
+      "q": -2,
+      "r": 4,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_b1aec75c42",
+      "price": null,
+      "earn7d": 1209.12928319,
+      "worst": 10659.62510739,
+      "weeks": [
+        null,
+        null,
+        null,
+        10659.62510739
+      ],
+      "rank": 38,
+      "estimated": true
+    },
+    {
+      "id": 109,
+      "q": -5,
+      "r": 4,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_c5e5d7c130",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 12379.38035125,
+      "weeks": [
+        null,
+        null,
+        null,
+        12379.38035125
+      ],
+      "rank": 76,
+      "estimated": true
+    },
+    {
+      "id": 110,
+      "q": -8,
+      "r": 0,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 12400,
+      "earn7d": 238.24727919,
+      "worst": 15754.97908118,
+      "weeks": [
+        null,
+        null,
+        null,
+        15754.97908118
+      ],
+      "rank": 237,
+      "estimated": true
+    },
+    {
+      "id": 111,
+      "q": 7,
+      "r": -6,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 11369.37617246,
+      "weeks": [
+        null,
+        null,
+        null,
+        11369.37617246
+      ],
+      "rank": 152,
+      "estimated": true
+    },
+    {
+      "id": 112,
+      "q": 7,
+      "r": -3,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "17.elix",
+      "price": null,
+      "earn7d": 408.60229508,
+      "worst": 8278.33844871,
+      "weeks": [
+        null,
+        null,
+        null,
+        8278.33844871
+      ],
+      "rank": 128,
+      "estimated": true
+    },
+    {
+      "id": 113,
+      "q": 0,
+      "r": -2,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "rosanante.elix",
+      "price": null,
+      "earn7d": 3241.1004082,
+      "worst": 77357.86577949,
+      "weeks": [
+        null,
+        null,
+        null,
+        77357.86577949
+      ],
+      "rank": 16,
+      "estimated": true
+    },
+    {
+      "id": 114,
+      "q": 0,
+      "r": 5,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "up.elix",
+      "price": null,
+      "earn7d": 598.94186484,
+      "worst": 6660.57106044,
+      "weeks": [
+        null,
+        null,
+        null,
+        6660.57106044
+      ],
+      "rank": 86,
+      "estimated": true
+    },
+    {
+      "id": 115,
+      "q": 5,
+      "r": 0,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "mrsea.elix",
+      "price": null,
+      "earn7d": 598.94186484,
+      "worst": 8003.38968456,
+      "weeks": [
+        null,
+        null,
+        null,
+        8003.38968456
+      ],
+      "rank": 87,
+      "estimated": true
+    },
+    {
+      "id": 116,
+      "q": 2,
+      "r": 0,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "vitzy.elix",
+      "price": null,
+      "earn7d": 3241.1004082,
+      "worst": 16812.07655499,
+      "weeks": [
+        null,
+        null,
+        null,
+        16812.07655499
+      ],
+      "rank": 17,
+      "estimated": true
+    },
+    {
+      "id": 117,
+      "q": 3,
+      "r": 0,
+      "ring": 0,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "0bsidian.elix",
+      "price": null,
+      "earn7d": 1580.77213929,
+      "worst": 12758.37622977,
+      "weeks": [
+        null,
+        null,
+        null,
+        12758.37622977
+      ],
+      "rank": 33,
+      "estimated": true
+    },
+    {
+      "id": 118,
+      "q": 1,
+      "r": 2,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "sambro.elix",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 11907.12770784,
+      "weeks": [
+        null,
+        null,
+        null,
+        11907.12770784
+      ],
+      "rank": 22,
+      "estimated": true
+    },
+    {
+      "id": 119,
+      "q": 8,
+      "r": -3,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "barbaracohen.elix",
+      "price": null,
+      "earn7d": 310.06560786,
+      "worst": 6610.4040495,
+      "weeks": [
+        null,
+        null,
+        null,
+        6610.4040495
+      ],
+      "rank": 174,
+      "estimated": true
+    },
+    {
+      "id": 120,
+      "q": 7,
+      "r": -4,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 227900,
+      "earn7d": 408.60229508,
+      "worst": 9368.42618676,
+      "weeks": [
+        null,
+        null,
+        null,
+        9368.42618676
+      ],
+      "rank": 129,
+      "estimated": true
+    },
+    {
+      "id": 121,
+      "q": -4,
+      "r": 9,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 4322.07877615,
+      "weeks": [
+        null,
+        null,
+        null,
+        4322.07877615
+      ],
+      "rank": 213,
+      "estimated": true
+    },
+    {
+      "id": 122,
+      "q": 4,
+      "r": -4,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_d09476e11d",
+      "price": null,
+      "earn7d": 920.56142546,
+      "worst": 23337.97585719,
+      "weeks": [
+        null,
+        null,
+        null,
+        23337.97585719
+      ],
+      "rank": 58,
+      "estimated": true
+    },
+    {
+      "id": 123,
+      "q": -6,
+      "r": -1,
+      "ring": 2,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 30070.31600938,
+      "weeks": [
+        null,
+        null,
+        null,
+        30070.31600938
+      ],
+      "rank": 153,
+      "estimated": true
+    },
+    {
+      "id": 124,
+      "q": -2,
+      "r": -7,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 43087.28059375,
+      "weeks": [
+        null,
+        null,
+        null,
+        43087.28059375
+      ],
+      "rank": 244,
+      "estimated": true
+    },
+    {
+      "id": 125,
+      "q": -3,
+      "r": 0,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_115ec8cb64",
+      "price": null,
+      "earn7d": 1580.77213929,
+      "worst": 46913.80117324,
+      "weeks": [
+        null,
+        null,
+        null,
+        46913.80117324
+      ],
+      "rank": 34,
+      "estimated": true
+    },
+    {
+      "id": 126,
+      "q": -2,
+      "r": 9,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 3832.02298517,
+      "weeks": [
+        null,
+        null,
+        null,
+        3832.02298517
+      ],
+      "rank": 245,
+      "estimated": true
+    },
+    {
+      "id": 127,
+      "q": -2,
+      "r": 6,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "booter.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 6636.21344044,
+      "weeks": [
+        null,
+        null,
+        null,
+        6636.21344044
+      ],
+      "rank": 100,
+      "estimated": true
+    },
+    {
+      "id": 128,
+      "q": 2,
+      "r": 6,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 4340.97493451,
+      "weeks": [
+        null,
+        null,
+        null,
+        4340.97493451
+      ],
+      "rank": 189,
+      "estimated": true
+    },
+    {
+      "id": 129,
+      "q": -5,
+      "r": 9,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 4511.70896855,
+      "weeks": [
+        null,
+        null,
+        null,
+        4511.70896855
+      ],
+      "rank": 214,
+      "estimated": true
+    },
+    {
+      "id": 130,
+      "q": 8,
+      "r": 1,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_b1aec75c42",
+      "price": null,
+      "earn7d": 209.17713608,
+      "worst": 3985.46434151,
+      "weeks": [
+        null,
+        null,
+        null,
+        3985.46434151
+      ],
+      "rank": 253,
+      "estimated": true
+    },
+    {
+      "id": 131,
+      "q": 4,
+      "r": 2,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "booter.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 6660.92002678,
+      "weeks": [
+        null,
+        null,
+        null,
+        6660.92002678
+      ],
+      "rank": 101,
+      "estimated": true
+    },
+    {
+      "id": 132,
+      "q": -4,
+      "r": 2,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "delta.elix",
+      "price": null,
+      "earn7d": 1209.12928319,
+      "worst": 21728.94275939,
+      "weeks": [
+        null,
+        null,
+        null,
+        21728.94275939
+      ],
+      "rank": 39,
+      "estimated": true
+    },
+    {
+      "id": 133,
+      "q": 4,
+      "r": -2,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "gravity.elix",
+      "price": null,
+      "earn7d": 1209.12928319,
+      "worst": 15541.29515483,
+      "weeks": [
+        null,
+        null,
+        null,
+        15541.29515483
+      ],
+      "rank": 40,
+      "estimated": true
+    },
+    {
+      "id": 134,
+      "q": -6,
+      "r": 3,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_647b021a18",
+      "price": null,
+      "earn7d": 555.79106077,
+      "worst": 15074.50220096,
+      "weeks": [
+        null,
+        null,
+        null,
+        15074.50220096
+      ],
+      "rank": 91,
+      "estimated": true
+    },
+    {
+      "id": 135,
+      "q": -8,
+      "r": 4,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 16500,
+      "earn7d": 316.42456211,
+      "worst": 10354.85868333,
+      "weeks": [
+        null,
+        null,
+        null,
+        10354.85868333
+      ],
+      "rank": 165,
+      "estimated": true
+    },
+    {
+      "id": 136,
+      "q": 0,
+      "r": -6,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "a.elix",
+      "price": null,
+      "earn7d": 419.71752969,
+      "worst": 157522.63884424,
+      "weeks": [
+        null,
+        null,
+        null,
+        157522.63884424
+      ],
+      "rank": 121,
+      "estimated": true
+    },
+    {
+      "id": 137,
+      "q": 5,
+      "r": 3,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 4752.93354809,
+      "weeks": [
+        null,
+        null,
+        null,
+        4752.93354809
+      ],
+      "rank": 175,
+      "estimated": true
+    },
+    {
+      "id": 138,
+      "q": -6,
+      "r": -2,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 30049.90693401,
+      "weeks": [
+        null,
+        null,
+        null,
+        30049.90693401
+      ],
+      "rank": 190,
+      "estimated": true
+    },
+    {
+      "id": 139,
+      "q": 6,
+      "r": -8,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 15784.10308964,
+      "weeks": [
+        null,
+        null,
+        null,
+        15784.10308964
+      ],
+      "rank": 191,
+      "estimated": true
+    },
+    {
+      "id": 140,
+      "q": -7,
+      "r": 3,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 21200,
+      "earn7d": 408.60229508,
+      "worst": 13664.05463923,
+      "weeks": [
+        null,
+        null,
+        null,
+        13664.05463923
+      ],
+      "rank": 130,
+      "estimated": true
+    },
+    {
+      "id": 141,
+      "q": 9,
+      "r": -2,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 4846.11901086,
+      "weeks": [
+        null,
+        null,
+        null,
+        4846.11901086
+      ],
+      "rank": 246,
+      "estimated": true
+    },
+    {
+      "id": 142,
+      "q": 9,
+      "r": -4,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 5991.69211415,
+      "weeks": [
+        null,
+        null,
+        null,
+        5991.69211415
+      ],
+      "rank": 215,
+      "estimated": true
+    },
+    {
+      "id": 143,
+      "q": 4,
+      "r": -6,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "booter.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 30148.22955293,
+      "weeks": [
+        null,
+        null,
+        null,
+        30148.22955293
+      ],
+      "rank": 102,
+      "estimated": true
+    },
+    {
+      "id": 144,
+      "q": -6,
+      "r": 6,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "eye.elix",
+      "price": null,
+      "earn7d": 419.71752969,
+      "worst": 7956.12702325,
+      "weeks": [
+        null,
+        null,
+        null,
+        7956.12702325
+      ],
+      "rank": 122,
+      "estimated": true
+    },
+    {
+      "id": 145,
+      "q": -3,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 4852.25740683,
+      "weeks": [
+        null,
+        null,
+        null,
+        4852.25740683
+      ],
+      "rank": 176,
+      "estimated": true
+    },
+    {
+      "id": 146,
+      "q": 3,
+      "r": -3,
+      "ring": 0,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_115ec8cb64",
+      "price": null,
+      "earn7d": 1580.77213929,
+      "worst": 27781.32812739,
+      "weeks": [
+        null,
+        null,
+        null,
+        27781.32812739
+      ],
+      "rank": 35,
+      "estimated": true
+    },
+    {
+      "id": 147,
+      "q": 1,
+      "r": 4,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "secretservice.elix",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 7234.25022253,
+      "weeks": [
+        null,
+        null,
+        null,
+        7234.25022253
+      ],
+      "rank": 77,
+      "estimated": true
+    },
+    {
+      "id": 148,
+      "q": 6,
+      "r": -5,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_19db95035a",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 13743.27061282,
+      "weeks": [
+        null,
+        null,
+        null,
+        13743.27061282
+      ],
+      "rank": 113,
+      "estimated": true
+    },
+    {
+      "id": 149,
+      "q": 3,
+      "r": -1,
+      "ring": 0,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "theta.elix",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 16454.91311305,
+      "weeks": [
+        null,
+        null,
+        null,
+        16454.91311305
+      ],
+      "rank": 23,
+      "estimated": true
+    },
+    {
+      "id": 150,
+      "q": -9,
+      "r": 2,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 11295.55277002,
+      "weeks": [
+        null,
+        null,
+        null,
+        11295.55277002
+      ],
+      "rank": 247,
+      "estimated": true
+    },
+    {
+      "id": 151,
+      "q": 1,
+      "r": -1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "rosanante.elix",
+      "price": null,
+      "earn7d": 8764.39657218,
+      "worst": 32907.33883868,
+      "weeks": [
+        null,
+        null,
+        null,
+        32907.33883868
+      ],
+      "rank": 3,
+      "estimated": true
+    },
+    {
+      "id": 152,
+      "q": -5,
+      "r": 6,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_19db95035a",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 7877.12516709,
+      "weeks": [
+        null,
+        null,
+        null,
+        7877.12516709
+      ],
+      "rank": 114,
+      "estimated": true
+    },
+    {
+      "id": 153,
+      "q": 2,
+      "r": -2,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_6776e4d15e",
+      "price": null,
+      "earn7d": 3241.1004082,
+      "worst": 31076.4828122,
+      "weeks": [
+        null,
+        null,
+        null,
+        31076.4828122
+      ],
+      "rank": 18,
+      "estimated": true
+    },
+    {
+      "id": 154,
+      "q": 7,
+      "r": -8,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 12241.53366441,
+      "weeks": [
+        null,
+        null,
+        null,
+        12241.53366441
+      ],
+      "rank": 203,
+      "estimated": true
+    },
+    {
+      "id": 155,
+      "q": 0,
+      "r": 1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "001.elix",
+      "price": null,
+      "earn7d": 8764.39657218,
+      "worst": 21582.04599255,
+      "weeks": [
+        null,
+        null,
+        null,
+        21582.04599255
+      ],
+      "rank": 4,
+      "estimated": true
+    },
+    {
+      "id": 156,
+      "q": -6,
+      "r": 2,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "d3vid.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 18817.03511696,
+      "weeks": [
+        null,
+        null,
+        null,
+        18817.03511696
+      ],
+      "rank": 103,
+      "estimated": true
+    },
+    {
+      "id": 157,
+      "q": -7,
+      "r": 6,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 7831.3393364,
+      "weeks": [
+        null,
+        null,
+        null,
+        7831.3393364
+      ],
+      "rank": 154,
+      "estimated": true
+    },
+    {
+      "id": 158,
+      "q": -8,
+      "r": 5,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 8840.68446952,
+      "weeks": [
+        null,
+        null,
+        null,
+        8840.68446952
+      ],
+      "rank": 177,
+      "estimated": true
+    },
+    {
+      "id": 159,
+      "q": 1,
+      "r": -3,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "sambro.elix",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 76942.71387154,
+      "weeks": [
+        null,
+        null,
+        null,
+        76942.71387154
+      ],
+      "rank": 24,
+      "estimated": true
+    },
+    {
+      "id": 160,
+      "q": 2,
+      "r": 3,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "universe.elix",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 7702.96373486,
+      "weeks": [
+        null,
+        null,
+        null,
+        7702.96373486
+      ],
+      "rank": 67,
+      "estimated": true
+    },
+    {
+      "id": 161,
+      "q": -2,
+      "r": 7,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 20200,
+      "earn7d": 388.04904925,
+      "worst": 5431.37729209,
+      "weeks": [
+        null,
+        null,
+        null,
+        5431.37729209
+      ],
+      "rank": 145,
+      "estimated": true
+    },
+    {
+      "id": 162,
+      "q": 4,
+      "r": -1,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "theta.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 12520.81196649,
+      "weeks": [
+        null,
+        null,
+        null,
+        12520.81196649
+      ],
+      "rank": 48,
+      "estimated": true
+    },
+    {
+      "id": 163,
+      "q": -3,
+      "r": -3,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "seedani.elix",
+      "price": null,
+      "earn7d": 555.79106077,
+      "worst": 157566.89617818,
+      "weeks": [
+        null,
+        null,
+        null,
+        157566.89617818
+      ],
+      "rank": 92,
+      "estimated": true
+    },
+    {
+      "id": 164,
+      "q": -4,
+      "r": 5,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "secretservice.elix",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 9524.89380982,
+      "weeks": [
+        null,
+        null,
+        null,
+        9524.89380982
+      ],
+      "rank": 78,
+      "estimated": true
+    },
+    {
+      "id": 165,
+      "q": 0,
+      "r": 6,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "vienna.elix",
+      "price": null,
+      "earn7d": 419.71752969,
+      "worst": 5444.33344294,
+      "weeks": [
+        null,
+        null,
+        null,
+        5444.33344294
+      ],
+      "rank": 123,
+      "estimated": true
+    },
+    {
+      "id": 166,
+      "q": -4,
+      "r": 1,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_6bef2816ba",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 30329.97343508,
+      "weeks": [
+        null,
+        null,
+        null,
+        30329.97343508
+      ],
+      "rank": 49,
+      "estimated": true
+    },
+    {
+      "id": 167,
+      "q": -3,
+      "r": 2,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "sambro.elix",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 21249.75504167,
+      "weeks": [
+        null,
+        null,
+        null,
+        21249.75504167
+      ],
+      "rank": 25,
+      "estimated": true
+    },
+    {
+      "id": 168,
+      "q": 2,
+      "r": -5,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "universe.elix",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 76535.16033913,
+      "weeks": [
+        null,
+        null,
+        null,
+        76535.16033913
+      ],
+      "rank": 68,
+      "estimated": true
+    },
+    {
+      "id": 169,
+      "q": 5,
+      "r": -4,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "secretservice.elix",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 16429.2381031,
+      "weeks": [
+        null,
+        null,
+        null,
+        16429.2381031
+      ],
+      "rank": 79,
+      "estimated": true
+    },
+    {
+      "id": 170,
+      "q": 6,
+      "r": 0,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "htbx.elix",
+      "price": null,
+      "earn7d": 419.71752969,
+      "worst": 6509.44468515,
+      "weeks": [
+        null,
+        null,
+        null,
+        6509.44468515
+      ],
+      "rank": 124,
+      "estimated": true
+    },
+    {
+      "id": 171,
+      "q": 3,
+      "r": -6,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "corona.elix",
+      "price": null,
+      "earn7d": 555.79106077,
+      "worst": 46578.63377303,
+      "weeks": [
+        null,
+        null,
+        null,
+        46578.63377303
+      ],
+      "rank": 93,
+      "estimated": true
+    },
+    {
+      "id": 172,
+      "q": 4,
+      "r": 3,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 21200,
+      "earn7d": 408.60229508,
+      "worst": 5548.65012904,
+      "weeks": [
+        null,
+        null,
+        null,
+        5548.65012904
+      ],
+      "rank": 131,
+      "estimated": true
+    },
+    {
+      "id": 173,
+      "q": 2,
+      "r": 7,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 3696.8212408,
+      "weeks": [
+        null,
+        null,
+        null,
+        3696.8212408
+      ],
+      "rank": 248,
+      "estimated": true
+    },
+    {
+      "id": 174,
+      "q": 4,
+      "r": 1,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "akh.elix",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 8105.67131775,
+      "weeks": [
+        null,
+        null,
+        null,
+        8105.67131775
+      ],
+      "rank": 80,
+      "estimated": true
+    },
+    {
+      "id": 175,
+      "q": -2,
+      "r": 3,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_115ec8cb64",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 14198.60627471,
+      "weeks": [
+        null,
+        null,
+        null,
+        14198.60627471
+      ],
+      "rank": 26,
+      "estimated": true
+    },
+    {
+      "id": 176,
+      "q": 3,
+      "r": 5,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 4539.05535077,
+      "weeks": [
+        null,
+        null,
+        null,
+        4539.05535077
+      ],
+      "rank": 178,
+      "estimated": true
+    },
+    {
+      "id": 177,
+      "q": 6,
+      "r": -7,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 15810.64175981,
+      "weeks": [
+        null,
+        null,
+        null,
+        15810.64175981
+      ],
+      "rank": 155,
+      "estimated": true
+    },
+    {
+      "id": 178,
+      "q": 9,
+      "r": -1,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_f505aa585a",
+      "price": null,
+      "earn7d": 209.17713608,
+      "worst": 4324.71696675,
+      "weeks": [
+        null,
+        null,
+        null,
+        4324.71696675
+      ],
+      "rank": 254,
+      "estimated": true
+    },
+    {
+      "id": 179,
+      "q": -3,
+      "r": 9,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 4090.47040198,
+      "weeks": [
+        null,
+        null,
+        null,
+        4090.47040198
+      ],
+      "rank": 228,
+      "estimated": true
+    },
+    {
+      "id": 180,
+      "q": 8,
+      "r": -6,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 8863.73788735,
+      "weeks": [
+        null,
+        null,
+        null,
+        8863.73788735
+      ],
+      "rank": 192,
+      "estimated": true
+    },
+    {
+      "id": 181,
+      "q": -1,
+      "r": 4,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "pepe.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 9524.76135215,
+      "weeks": [
+        null,
+        null,
+        null,
+        9524.76135215
+      ],
+      "rank": 50,
+      "estimated": true
+    },
+    {
+      "id": 182,
+      "q": -3,
+      "r": -5,
+      "ring": 2,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 76366.47650537,
+      "weeks": [
+        null,
+        null,
+        null,
+        76366.47650537
+      ],
+      "rank": 179,
+      "estimated": true
+    },
+    {
+      "id": 183,
+      "q": 1,
+      "r": 7,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 4101.52421048,
+      "weeks": [
+        null,
+        null,
+        null,
+        4101.52421048
+      ],
+      "rank": 204,
+      "estimated": true
+    },
+    {
+      "id": 184,
+      "q": 3,
+      "r": -4,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "lamar.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 35718.54021514,
+      "weeks": [
+        null,
+        null,
+        null,
+        35718.54021514
+      ],
+      "rank": 51,
+      "estimated": true
+    },
+    {
+      "id": 185,
+      "q": -8,
+      "r": -1,
+      "ring": 3,
+      "near": "names",
+      "state": "held",
+      "owner": "gravitythatbinds.elix",
+      "price": null,
+      "earn7d": 209.17713608,
+      "worst": 15745.08153133,
+      "weeks": [
+        null,
+        null,
+        null,
+        15745.08153133
+      ],
+      "rank": 255,
+      "estimated": true
+    },
+    {
+      "id": 186,
+      "q": -8,
+      "r": 1,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 14976.44892731,
+      "weeks": [
+        null,
+        null,
+        null,
+        14976.44892731
+      ],
+      "rank": 205,
+      "estimated": true
+    },
+    {
+      "id": 187,
+      "q": -4,
+      "r": -2,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "n_a92d01e848",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 76442.96176492,
+      "weeks": [
+        null,
+        null,
+        null,
+        76442.96176492
+      ],
+      "rank": 104,
+      "estimated": true
+    },
+    {
+      "id": 188,
+      "q": 6,
+      "r": -1,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "17.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 7700.56120475,
+      "weeks": [
+        null,
+        null,
+        null,
+        7700.56120475
+      ],
+      "rank": 115,
+      "estimated": true
+    },
+    {
+      "id": 189,
+      "q": 4,
+      "r": -3,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "ibuydomains.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 19126.21123617,
+      "weeks": [
+        null,
+        null,
+        null,
+        19126.21123617
+      ],
+      "rank": 52,
+      "estimated": true
+    },
+    {
+      "id": 190,
+      "q": 5,
+      "r": 1,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "eye.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 6657.29275971,
+      "weeks": [
+        null,
+        null,
+        null,
+        6657.29275971
+      ],
+      "rank": 116,
+      "estimated": true
+    },
+    {
+      "id": 191,
+      "q": -3,
+      "r": -6,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 46462.29836441,
+      "weeks": [
+        null,
+        null,
+        null,
+        46462.29836441
+      ],
+      "rank": 229,
+      "estimated": true
+    },
+    {
+      "id": 192,
+      "q": -5,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 5356.22259501,
+      "weeks": [
+        null,
+        null,
+        null,
+        5356.22259501
+      ],
+      "rank": 180,
+      "estimated": true
+    },
+    {
+      "id": 193,
+      "q": -1,
+      "r": 1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "vitzy.elix",
+      "price": null,
+      "earn7d": 8764.39657218,
+      "worst": 25915.4851584,
+      "weeks": [
+        null,
+        null,
+        null,
+        25915.4851584
+      ],
+      "rank": 5,
+      "estimated": true
+    },
+    {
+      "id": 194,
+      "q": 2,
+      "r": -7,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "olympusreserve.elix",
+      "price": null,
+      "earn7d": 388.04904925,
+      "worst": 60770.86793989,
+      "weeks": [
+        null,
+        null,
+        null,
+        60770.86793989
+      ],
+      "rank": 146,
+      "estimated": true
+    },
+    {
+      "id": 195,
+      "q": 5,
+      "r": 4,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 4073.73910474,
+      "weeks": [
+        null,
+        null,
+        null,
+        4073.73910474
+      ],
+      "rank": 216,
+      "estimated": true
+    },
+    {
+      "id": 196,
+      "q": -7,
+      "r": 7,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 6556.68475745,
+      "weeks": [
+        null,
+        null,
+        null,
+        6556.68475745
+      ],
+      "rank": 181,
+      "estimated": true
+    },
+    {
+      "id": 197,
+      "q": 1,
+      "r": -8,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 46472.54735872,
+      "weeks": [
+        null,
+        null,
+        null,
+        46472.54735872
+      ],
+      "rank": 206,
+      "estimated": true
+    },
+    {
+      "id": 198,
+      "q": -2,
+      "r": -1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "soles.elix",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 76932.40298553,
+      "weeks": [
+        null,
+        null,
+        null,
+        76932.40298553
+      ],
+      "rank": 27,
+      "estimated": true
+    },
+    {
+      "id": 199,
+      "q": 5,
+      "r": -3,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "hacking.elix",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 14037.77753805,
+      "weeks": [
+        null,
+        null,
+        null,
+        14037.77753805
+      ],
+      "rank": 69,
+      "estimated": true
+    },
+    {
+      "id": 200,
+      "q": 2,
+      "r": 1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "0bsidian.elix",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 12602.46776612,
+      "weeks": [
+        null,
+        null,
+        null,
+        12602.46776612
+      ],
+      "rank": 28,
+      "estimated": true
+    },
+    {
+      "id": 201,
+      "q": 2,
+      "r": 4,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_647b021a18",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 6248.73713792,
+      "weeks": [
+        null,
+        null,
+        null,
+        6248.73713792
+      ],
+      "rank": 105,
+      "estimated": true
+    },
+    {
+      "id": 202,
+      "q": -7,
+      "r": 0,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 20683.88637151,
+      "weeks": [
+        null,
+        null,
+        null,
+        20683.88637151
+      ],
+      "rank": 182,
+      "estimated": true
+    },
+    {
+      "id": 203,
+      "q": -3,
+      "r": 6,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "n_dcb83e4dbc",
+      "price": null,
+      "earn7d": 555.79106077,
+      "worst": 7174.45664212,
+      "weeks": [
+        null,
+        null,
+        null,
+        7174.45664212
+      ],
+      "rank": 94,
+      "estimated": true
+    },
+    {
+      "id": 204,
+      "q": 8,
+      "r": -5,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 8172.48121588,
+      "weeks": [
+        null,
+        null,
+        null,
+        8172.48121588
+      ],
+      "rank": 183,
+      "estimated": true
+    },
+    {
+      "id": 205,
+      "q": 7,
+      "r": -2,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 227900,
+      "earn7d": 388.04904925,
+      "worst": 7205.30976084,
+      "weeks": [
+        null,
+        null,
+        null,
+        7205.30976084
+      ],
+      "rank": 147,
+      "estimated": true
+    },
+    {
+      "id": 206,
+      "q": -2,
+      "r": -4,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "seedani.elix",
+      "price": null,
+      "earn7d": 536.46630723,
+      "worst": 336354.22459604,
+      "weeks": [
+        null,
+        null,
+        null,
+        336354.22459604
+      ],
+      "rank": 106,
+      "estimated": true
+    },
+    {
+      "id": 207,
+      "q": 9,
+      "r": -5,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 6565.21304804,
+      "weeks": [
+        null,
+        null,
+        null,
+        6565.21304804
+      ],
+      "rank": 217,
+      "estimated": true
+    },
+    {
+      "id": 208,
+      "q": 3,
+      "r": 6,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 3864.42072181,
+      "weeks": [
+        null,
+        null,
+        null,
+        3864.42072181
+      ],
+      "rank": 230,
+      "estimated": true
+    },
+    {
+      "id": 209,
+      "q": 6,
+      "r": 1,
+      "ring": 2,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 5541.86843348,
+      "weeks": [
+        null,
+        null,
+        null,
+        5541.86843348
+      ],
+      "rank": 156,
+      "estimated": true
+    },
+    {
+      "id": 210,
+      "q": 2,
+      "r": -1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "rosanante.elix",
+      "price": null,
+      "earn7d": 4102.99965471,
+      "worst": 22745.4466519,
+      "weeks": [
+        null,
+        null,
+        null,
+        22745.4466519
+      ],
+      "rank": 10,
+      "estimated": true
+    },
+    {
+      "id": 211,
+      "q": -4,
+      "r": -5,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 43094.39020704,
+      "weeks": [
+        null,
+        null,
+        null,
+        43094.39020704
+      ],
+      "rank": 218,
+      "estimated": true
+    },
+    {
+      "id": 212,
+      "q": -7,
+      "r": -1,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 21410.53012029,
+      "weeks": [
+        null,
+        null,
+        null,
+        21410.53012029
+      ],
+      "rank": 207,
+      "estimated": true
+    },
+    {
+      "id": 213,
+      "q": 7,
+      "r": -9,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 11980.17336617,
+      "weeks": [
+        null,
+        null,
+        null,
+        11980.17336617
+      ],
+      "rank": 249,
+      "estimated": true
+    },
+    {
+      "id": 214,
+      "q": -7,
+      "r": 4,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 21200,
+      "earn7d": 408.60229508,
+      "worst": 11357.21014825,
+      "weeks": [
+        null,
+        null,
+        null,
+        11357.21014825
+      ],
+      "rank": 132,
+      "estimated": true
+    },
+    {
+      "id": 215,
+      "q": 0,
+      "r": -4,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "gravity.elix",
+      "price": null,
+      "earn7d": 920.56142546,
+      "worst": 336487.10657264,
+      "weeks": [
+        null,
+        null,
+        null,
+        336487.10657264
+      ],
+      "rank": 59,
+      "estimated": true
+    },
+    {
+      "id": 216,
+      "q": 1,
+      "r": 3,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "lamar.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 9128.54642097,
+      "weeks": [
+        null,
+        null,
+        null,
+        9128.54642097
+      ],
+      "rank": 53,
+      "estimated": true
+    },
+    {
+      "id": 217,
+      "q": -5,
+      "r": -4,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 35396.18169834,
+      "weeks": [
+        null,
+        null,
+        null,
+        35396.18169834
+      ],
+      "rank": 219,
+      "estimated": true
+    },
+    {
+      "id": 218,
+      "q": -3,
+      "r": -4,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "akh.elix",
+      "price": null,
+      "earn7d": 408.60229508,
+      "worst": 124457.82896417,
+      "weeks": [
+        null,
+        null,
+        null,
+        124457.82896417
+      ],
+      "rank": 133,
+      "estimated": true
+    },
+    {
+      "id": 219,
+      "q": -5,
+      "r": 0,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "n_647b021a18",
+      "price": null,
+      "earn7d": 598.94186484,
+      "worst": 35514.43650556,
+      "weeks": [
+        null,
+        null,
+        null,
+        35514.43650556
+      ],
+      "rank": 88,
+      "estimated": true
+    },
+    {
+      "id": 220,
+      "q": 4,
+      "r": 0,
+      "ring": 1,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "0bsidian.elix",
+      "price": null,
+      "earn7d": 920.56142546,
+      "worst": 10008.1812839,
+      "weeks": [
+        null,
+        null,
+        null,
+        10008.1812839
+      ],
+      "rank": 60,
+      "estimated": true
+    },
+    {
+      "id": 221,
+      "q": -2,
+      "r": -2,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "owner.elix",
+      "price": null,
+      "earn7d": 1209.12928319,
+      "worst": 157787.95452388,
+      "weeks": [
+        null,
+        null,
+        null,
+        157787.95452388
+      ],
+      "rank": 41,
+      "estimated": true
+    },
+    {
+      "id": 222,
+      "q": 1,
+      "r": -7,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "n_a92d01e848",
+      "price": null,
+      "earn7d": 352.57870799,
+      "worst": 76383.33204567,
+      "weeks": [
+        null,
+        null,
+        null,
+        76383.33204567
+      ],
+      "rank": 157,
+      "estimated": true
+    },
+    {
+      "id": 223,
+      "q": -6,
+      "r": 7,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 6571.39061033,
+      "weeks": [
+        null,
+        null,
+        null,
+        6571.39061033
+      ],
+      "rank": 158,
+      "estimated": true
+    },
+    {
+      "id": 224,
+      "q": -3,
+      "r": 3,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "delta.elix",
+      "price": null,
+      "earn7d": 1580.77213929,
+      "worst": 15420.83356299,
+      "weeks": [
+        null,
+        null,
+        null,
+        15420.83356299
+      ],
+      "rank": 36,
+      "estimated": true
+    },
+    {
+      "id": 225,
+      "q": -1,
+      "r": 3,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "tomninja.elix",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 12570.79469943,
+      "weeks": [
+        null,
+        null,
+        null,
+        12570.79469943
+      ],
+      "rank": 29,
+      "estimated": true
+    },
+    {
+      "id": 226,
+      "q": -6,
+      "r": 9,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 4645.14809329,
+      "weeks": [
+        null,
+        null,
+        null,
+        4645.14809329
+      ],
+      "rank": 231,
+      "estimated": true
+    },
+    {
+      "id": 227,
+      "q": -1,
+      "r": -6,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "bossman800.elix",
+      "price": null,
+      "earn7d": 352.57870799,
+      "worst": 124439.67226678,
+      "weeks": [
+        null,
+        null,
+        null,
+        124439.67226678
+      ],
+      "rank": 159,
+      "estimated": true
+    },
+    {
+      "id": 228,
+      "q": -7,
+      "r": 9,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 11800,
+      "earn7d": 227.6991985,
+      "worst": 4711.44430239,
+      "weeks": [
+        null,
+        null,
+        null,
+        4711.44430239
+      ],
+      "rank": 250,
+      "estimated": true
+    },
+    {
+      "id": 229,
+      "q": 3,
+      "r": -5,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "universe.elix",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 43290.47311205,
+      "weeks": [
+        null,
+        null,
+        null,
+        43290.47311205
+      ],
+      "rank": 70,
+      "estimated": true
+    },
+    {
+      "id": 230,
+      "q": -5,
+      "r": 1,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "up.elix",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 27438.35561585,
+      "weeks": [
+        null,
+        null,
+        null,
+        27438.35561585
+      ],
+      "rank": 81,
+      "estimated": true
+    },
+    {
+      "id": 231,
+      "q": 9,
+      "r": -8,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "held",
+      "owner": "n_f505aa585a",
+      "price": null,
+      "earn7d": 209.17713608,
+      "worst": 7795.01942604,
+      "weeks": [
+        null,
+        null,
+        null,
+        7795.01942604
+      ],
+      "rank": 256,
+      "estimated": true
+    },
+    {
+      "id": 232,
+      "q": -4,
+      "r": 7,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 21200,
+      "earn7d": 408.60229508,
+      "worst": 6195.42712154,
+      "weeks": [
+        null,
+        null,
+        null,
+        6195.42712154
+      ],
+      "rank": 134,
+      "estimated": true
+    },
+    {
+      "id": 233,
+      "q": -8,
+      "r": 3,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 16100,
+      "earn7d": 310.06560786,
+      "worst": 11999.88907878,
+      "weeks": [
+        null,
+        null,
+        null,
+        11999.88907878
+      ],
+      "rank": 184,
+      "estimated": true
+    },
+    {
+      "id": 234,
+      "q": -4,
+      "r": -1,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "hacking.elix",
+      "price": null,
+      "earn7d": 709.03939659,
+      "worst": 60875.12364737,
+      "weeks": [
+        null,
+        null,
+        null,
+        60875.12364737
+      ],
+      "rank": 82,
+      "estimated": true
+    },
+    {
+      "id": 235,
+      "q": -2,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 4527.53958313,
+      "weeks": [
+        null,
+        null,
+        null,
+        4527.53958313
+      ],
+      "rank": 193,
+      "estimated": true
+    },
+    {
+      "id": 236,
+      "q": -4,
+      "r": -3,
+      "ring": 2,
+      "near": "names",
+      "state": "held",
+      "owner": "olympusreserve.elix",
+      "price": null,
+      "earn7d": 408.60229508,
+      "worst": 76399.67497008,
+      "weeks": [
+        null,
+        null,
+        null,
+        76399.67497008
+      ],
+      "rank": 135,
+      "estimated": true
+    },
+    {
+      "id": 237,
+      "q": 6,
+      "r": -9,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 12600,
+      "earn7d": 241.98386118,
+      "worst": 14975.06146843,
+      "weeks": [
+        null,
+        null,
+        null,
+        14975.06146843
+      ],
+      "rank": 232,
+      "estimated": true
+    },
+    {
+      "id": 238,
+      "q": 1,
+      "r": 0,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "scb.elix",
+      "price": null,
+      "earn7d": 8764.39657218,
+      "worst": 23538.06151078,
+      "weeks": [
+        null,
+        null,
+        null,
+        23538.06151078
+      ],
+      "rank": 6,
+      "estimated": true
+    },
+    {
+      "id": 239,
+      "q": -1,
+      "r": 2,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "ass.elix",
+      "price": null,
+      "earn7d": 4102.99965471,
+      "worst": 17484.19825465,
+      "weeks": [
+        null,
+        null,
+        null,
+        17484.19825465
+      ],
+      "rank": 11,
+      "estimated": true
+    },
+    {
+      "id": 240,
+      "q": -5,
+      "r": 7,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 20200,
+      "earn7d": 388.04904925,
+      "worst": 6446.22559306,
+      "weeks": [
+        null,
+        null,
+        null,
+        6446.22559306
+      ],
+      "rank": 148,
+      "estimated": true
+    },
+    {
+      "id": 241,
+      "q": 6,
+      "r": 2,
+      "ring": 3,
+      "near": "vitrine",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 4750.23159142,
+      "weeks": [
+        null,
+        null,
+        null,
+        4750.23159142
+      ],
+      "rank": 194,
+      "estimated": true
+    },
+    {
+      "id": 242,
+      "q": -1,
+      "r": 7,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 18300,
+      "earn7d": 352.57870799,
+      "worst": 4985.05867765,
+      "weeks": [
+        null,
+        null,
+        null,
+        4985.05867765
+      ],
+      "rank": 160,
+      "estimated": true
+    },
+    {
+      "id": 243,
+      "q": -1,
+      "r": -7,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 13900,
+      "earn7d": 267.12054306,
+      "worst": 60726.38650376,
+      "weeks": [
+        null,
+        null,
+        null,
+        60726.38650376
+      ],
+      "rank": 208,
+      "estimated": true
+    },
+    {
+      "id": 244,
+      "q": 1,
+      "r": 5,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "vienna.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 5877.51099113,
+      "weeks": [
+        null,
+        null,
+        null,
+        5877.51099113
+      ],
+      "rank": 117,
+      "estimated": true
+    },
+    {
+      "id": 245,
+      "q": -2,
+      "r": -6,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 76360.78465692,
+      "weeks": [
+        null,
+        null,
+        null,
+        76360.78465692
+      ],
+      "rank": 195,
+      "estimated": true
+    },
+    {
+      "id": 246,
+      "q": -1,
+      "r": 6,
+      "ring": 2,
+      "near": "exchange",
+      "state": "held",
+      "owner": "eye.elix",
+      "price": null,
+      "earn7d": 485.79318674,
+      "worst": 6043.96402657,
+      "weeks": [
+        null,
+        null,
+        null,
+        6043.96402657
+      ],
+      "rank": 118,
+      "estimated": true
+    },
+    {
+      "id": 247,
+      "q": 2,
+      "r": -4,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "delta.elix",
+      "price": null,
+      "earn7d": 1209.12928319,
+      "worst": 61058.63104219,
+      "weeks": [
+        null,
+        null,
+        null,
+        61058.63104219
+      ],
+      "rank": 42,
+      "estimated": true
+    },
+    {
+      "id": 248,
+      "q": -9,
+      "r": 5,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 13000,
+      "earn7d": 249.82008706,
+      "worst": 8109.66152369,
+      "weeks": [
+        null,
+        null,
+        null,
+        8109.66152369
+      ],
+      "rank": 220,
+      "estimated": true
+    },
+    {
+      "id": 249,
+      "q": -1,
+      "r": -2,
+      "ring": 0,
+      "near": "names",
+      "state": "held",
+      "owner": "theta.elix",
+      "price": null,
+      "earn7d": 1988.16572014,
+      "worst": 124992.09734692,
+      "weeks": [
+        null,
+        null,
+        null,
+        124992.09734692
+      ],
+      "rank": 30,
+      "estimated": true
+    },
+    {
+      "id": 250,
+      "q": -2,
+      "r": 1,
+      "ring": 0,
+      "near": "exchange",
+      "state": "held",
+      "owner": "vitzy.elix",
+      "price": null,
+      "earn7d": 4102.99965471,
+      "worst": 28577.77296303,
+      "weeks": [
+        null,
+        null,
+        null,
+        28577.77296303
+      ],
+      "rank": 12,
+      "estimated": true
+    },
+    {
+      "id": 251,
+      "q": -2,
+      "r": -3,
+      "ring": 1,
+      "near": "names",
+      "state": "held",
+      "owner": "unsealed.elix",
+      "price": null,
+      "earn7d": 780.8031018,
+      "worst": 336436.94536785,
+      "weeks": [
+        null,
+        null,
+        null,
+        336436.94536785
+      ],
+      "rank": 71,
+      "estimated": true
+    },
+    {
+      "id": 252,
+      "q": 3,
+      "r": -7,
+      "ring": 2,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 21200,
+      "earn7d": 408.60229508,
+      "worst": 43154.8400106,
+      "weeks": [
+        null,
+        null,
+        null,
+        43154.8400106
+      ],
+      "rank": 136,
+      "estimated": true
+    },
+    {
+      "id": 253,
+      "q": -4,
+      "r": 3,
+      "ring": 1,
+      "near": "exchange",
+      "state": "held",
+      "owner": "pepe.elix",
+      "price": null,
+      "earn7d": 1121.25924396,
+      "worst": 16054.00968928,
+      "weeks": [
+        null,
+        null,
+        null,
+        16054.00968928
+      ],
+      "rank": 54,
+      "estimated": true
+    },
+    {
+      "id": 254,
+      "q": 0,
+      "r": -8,
+      "ring": 3,
+      "near": "names",
+      "state": "release",
+      "owner": null,
+      "price": 12400,
+      "earn7d": 238.24727919,
+      "worst": 43091.60005803,
+      "weeks": [
+        null,
+        null,
+        null,
+        43091.60005803
+      ],
+      "rank": 238,
+      "estimated": true
+    },
+    {
+      "id": 255,
+      "q": -4,
+      "r": 8,
+      "ring": 2,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 16500,
+      "earn7d": 316.42456211,
+      "worst": 5135.94353916,
+      "weeks": [
+        null,
+        null,
+        null,
+        5135.94353916
+      ],
+      "rank": 166,
+      "estimated": true
+    },
+    {
+      "id": 256,
+      "q": -6,
+      "r": 8,
+      "ring": 3,
+      "near": "exchange",
+      "state": "release",
+      "owner": null,
+      "price": 15200,
+      "earn7d": 292.43498123,
+      "worst": 5493.3473979,
+      "weeks": [
+        null,
+        null,
+        null,
+        5493.3473979
+      ],
+      "rank": 196,
+      "estimated": true
+    }
+  ],
+  "counts": {
+    "release": 109,
+    "listed": 4
+  }
+}

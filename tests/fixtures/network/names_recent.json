@@ -1,0 +1,544 @@
+{
+  "events": [
+    {
+      "name": "report",
+      "display": "report.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:47:07.979Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "workshop",
+      "display": "workshop.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:39:10.448Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "standard",
+      "display": "standard.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:38:51.546Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "vehicle",
+      "display": "vehicle.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:36:55.936Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "yield",
+      "display": "yield.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:34:36.207Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "packs",
+      "display": "packs.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:34:03.940Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "options",
+      "display": "options.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:33:52.777Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "listings",
+      "display": "listings.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:33:39.068Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "inbox",
+      "display": "inbox.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:33:24.316Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "gaming",
+      "display": "gaming.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:33:11.355Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "flip",
+      "display": "flip.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:32:35.881Z",
+      "priceElix": 20000,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "bonus",
+      "display": "bonus.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:32:08.159Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "arena",
+      "display": "arena.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:31:58.204Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "olympusreserve",
+      "display": "olympusreserve.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:30:29.848Z",
+      "priceElix": 2500,
+      "actor": "olympusreserve.elix",
+      "counterparty": null
+    },
+    {
+      "name": "axis",
+      "display": "axis.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:28:16.267Z",
+      "priceElix": 20000,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "miketyson",
+      "display": "miketyson.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:27:51.001Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "escobar",
+      "display": "escobar.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:27:27.985Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "chapo",
+      "display": "chapo.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:27:13.200Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "hacked",
+      "display": "hacked.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:26:34.811Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "unknown",
+      "display": "unknown.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:25:49.442Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "redpill",
+      "display": "redpill.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:25:41.586Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "board",
+      "display": "board.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:25:41.206Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "matrix",
+      "display": "matrix.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:25:29.694Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "serialkiller",
+      "display": "serialkiller.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:24:44.457Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "murder",
+      "display": "murder.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:24:26.198Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "killer",
+      "display": "killer.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:24:01.454Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "machine",
+      "display": "machine.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:23:55.081Z",
+      "priceElix": 2500,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "kill",
+      "display": "kill.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:23:51.610Z",
+      "priceElix": 20000,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "mask",
+      "display": "mask.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:23:45.534Z",
+      "priceElix": 20000,
+      "actor": "ibuydomains.elix",
+      "counterparty": null
+    },
+    {
+      "name": "astronaut",
+      "display": "astronaut.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:22:54.276Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "astro",
+      "display": "astro.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:22:45.063Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "kimboslice",
+      "display": "kimboslice.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:22:15.338Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "england",
+      "display": "england.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:21:26.288Z",
+      "priceElix": 2500,
+      "actor": "secretservice.elix",
+      "counterparty": null
+    },
+    {
+      "name": "analysis",
+      "display": "analysis.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:21:09.589Z",
+      "priceElix": 2500,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "nyse",
+      "display": "nyse.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:20:39.516Z",
+      "priceElix": 20000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "we",
+      "display": "we.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:19:58.815Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "id",
+      "display": "id.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:19:41.329Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "pc",
+      "display": "pc.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:19:05.298Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "10",
+      "display": "10.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:17:31.846Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "ten",
+      "display": "ten.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:17:25.625Z",
+      "priceElix": 100000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "nine",
+      "display": "nine.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:17:19.085Z",
+      "priceElix": 20000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "eight",
+      "display": "eight.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:17:13.933Z",
+      "priceElix": 2500,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "seven",
+      "display": "seven.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:17:06.515Z",
+      "priceElix": 2500,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "six",
+      "display": "six.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:17:00.336Z",
+      "priceElix": 100000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "four",
+      "display": "four.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:16:48.979Z",
+      "priceElix": 20000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "three",
+      "display": "three.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:16:43.717Z",
+      "priceElix": 2500,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "two",
+      "display": "two.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:16:38.215Z",
+      "priceElix": 100000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "six-seven",
+      "display": "six-seven.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:16:27.473Z",
+      "priceElix": 2500,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "sixseven",
+      "display": "sixseven.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:16:21.091Z",
+      "priceElix": 2500,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "calendar",
+      "display": "calendar.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:16:11.476Z",
+      "priceElix": 2500,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "qqq",
+      "display": "qqq.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:15:26.415Z",
+      "priceElix": 100000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "jefferyepsteindidntkillhimself",
+      "display": "jefferyepsteindidntkillhimself.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:15:15.023Z",
+      "priceElix": 2500,
+      "actor": "htbx.elix",
+      "counterparty": null
+    },
+    {
+      "name": "fx",
+      "display": "fx.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:15:09.359Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "coinbase",
+      "display": "coinbase.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:14:54.642Z",
+      "priceElix": 2500,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "1b",
+      "display": "1b.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:14:26.549Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "samaltman",
+      "display": "samaltman.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:14:20.512Z",
+      "priceElix": 2500,
+      "actor": "htbx.elix",
+      "counterparty": null
+    },
+    {
+      "name": "1m",
+      "display": "1m.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:14:19.183Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "io",
+      "display": "io.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:14:04.415Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "tv",
+      "display": "tv.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:13:58.988Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    },
+    {
+      "name": "ok",
+      "display": "ok.elix",
+      "kind": "registered",
+      "at": "2026-12-18T00:13:52.675Z",
+      "priceElix": 500000,
+      "actor": "owner.elix",
+      "counterparty": null
+    }
+  ]
+}

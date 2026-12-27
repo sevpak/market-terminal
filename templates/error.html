@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ code }} · Terminal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'><rect width='72' height='72' rx='14' fill='hsl(200 18%25 3%25)'/><path d='M10 49.75 L26 49.75 L34 21.75 L42 60.25 L50 35.75 L58 35.75' fill='none' stroke='hsl(137 61%25 54%25)' stroke-linecap='round' stroke-linejoin='round' stroke-width='4'/><circle cx='58' cy='35.75' r='4' fill='hsl(137 61%25 54%25)'/></svg>">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0d11;color:#f2ece0;font-family:system-ui,sans-serif;}
+  .panel{max-width:420px;text-align:center;padding:32px;}
+  .code{font-size:64px;font-weight:600;color:#e8823d;}
+  .message{color:#8b8f98;margin-top:8px;}
+  a{color:#e8823d;text-decoration:none;font-size:14px;display:inline-block;margin-top:20px;}
+  a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="code">{{ code }}</div>
+    <div class="message">{{ message }}</div>
+    <a href="/">← Live Dashboard</a>
+  </div>
+</body>
+</html>
