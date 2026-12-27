@@ -1,12 +1,11 @@
-# Operations and data-model notes — full history and rationale
+# Operations and data-model notes: full history and rationale
 
-This is the detailed "why" behind how the app is deployed and run. Read this when a task actually
-touches deployment, auth, or the data model.
+This is the detailed "why" behind how the app is deployed and run.
 
 ## Backups and disk headroom (2026-11-06)
 
 `VACUUM INTO` (the only snapshot method that completes against the live
-scheduler — see `scripts/backup_db.py`) writes an uncompressed copy, so a
+scheduler - see `scripts/backup_db.py`) writes an uncompressed copy, so a
 backup's peak footprint is ~DB size + gz size. On 2026-10-31 that exceeded
 free space on the shared 38 GB root disk, the failed run left its 12.8 GB raw
 snapshot behind, and the app was down until 2026-11-06. The script now
@@ -31,7 +30,7 @@ poller lives in-process; multiple worker processes would each run their
 own scheduler and double/triple-poll. Threads are fine for serving
 concurrent dashboard requests; workers are not. This now has a second,
 independent reason beyond the poller: `auth.py`'s in-memory rate limiter
-(`_rate_limit_log`) is only safe because there's a single process —
+(`_rate_limit_log`) is only safe because there's a single process -
 multiple workers would each keep their own copy of that dict, silently
 multiplying the effective per-IP login-attempt cap. A third dependent as
 of the admin TOTP bypass: `_admin_rate_limit_log` is the same
@@ -39,31 +38,31 @@ in-memory-dict pattern, same constraint.
 
 ## Two owner-session paths
 
-There are two, independent ways to reach an owner-flagged session — the
-game's buy-in login, and a TOTP admin bypass — and the first one can never
+There are two, independent ways to reach an owner-flagged session - the
+game's buy-in login, and a TOTP admin bypass - and the first one can never
 work for the owner's own account. The dev app ("Data Analysis") registered
 on the game's developer portal is under `owner`'s own game account, and the game's approval UI
 explicitly refuses to let a player approve a transfer request that pays
 into an account they already control (confirmed via a real screenshot of
-that exact block). Registering the dev app under a separate account — the
-obvious fix — isn't available: operating two accounts in this game is
+that exact block). Registering the dev app under a separate account - the
+obvious fix - isn't available: operating two accounts in this game is
 against its ToS, and new dev-app key registration is currently suspended
 upstream (existing keys still work). So `OWNER_PLAYFAB_ID`-based
 recognition via the game's flow is a *permanent* dead end for `owner`
-specifically, not a bug to chase — it still works fine for any other
+specifically, not a bug to chase - it still works fine for any other
 player who isn't the dev-app owner.
 the internal design notes documents
-the fix: `auth.admin_login()` validates a TOTP code (RFC 6238 — the same
+the fix: `auth.admin_login()` validates a TOTP code (RFC 6238 - the same
 primitive as any authenticator-app 2FA code; the owner uses Apple
 Passwords) against a single shared secret (`config.ADMIN_TOTP_SECRET`, set
 once via `scripts/generate_admin_totp_secret.py`, a local-only script
 never imported by the deployed app) and creates a session directly,
 skipping `partner_api` entirely. Sessions created this way store the
 sentinel `"__admin__"` in `auth_sessions.playfab_id` (the column is `NOT
-NULL` and there's no real game identity for this path) —
+NULL` and there's no real game identity for this path) -
 `account-menu.tsx` renders that sentinel as "Admin session" rather than a
 real player ID. Don't suggest "log in through the game and copy the
-playFabId" as the owner's path to signing in — the "Admin sign-in" toggle
+playFabId" as the owner's path to signing in - the "Admin sign-in" toggle
 in the login modal is the real one. This is a UI convenience gate, same as
 the transfer-based login: see the watchlist confidentiality note below on why
 neither path is a confidentiality boundary.
@@ -73,7 +72,7 @@ neither path is a confidentiality boundary.
 `/api/watchlist/*`'s owner-gating (`auth.require_owner`) is a UI-scoping
 choice, not a confidentiality boundary. Equivalent data remains fully
 public via `/api/player/<username>/full`, `/api/token/<ticker>/full`, and
-`/api/market/heatmap` — only "which usernames are on the watchlist" is
+`/api/market/heatmap` - only "which usernames are on the watchlist" is
 actually hidden behind the login. A future session reusing
 `@auth.require_owner` elsewhere shouldn't assume it protects genuinely
 sensitive data unless that's a fresh, explicit decision.
@@ -82,17 +81,17 @@ sensitive data unless that's a fresh, explicit decision.
 
 Every table uses `INSERT OR IGNORE` on a natural key, not auto-increment
 IDs. The upstream feeds are rolling windows (~50 items) that overlap
-between polls — dedup on `(at, trader, ticker, ...)` is what makes
+between polls - dedup on `(at, trader, ticker, ...)` is what makes
 repeated polling safe rather than accumulating duplicates.
 
 `login_events` and `player_display_names` (added for the owner-only login
 log + self-service display-name feature) deliberately break two of this
 convention's own stated rules, on purpose. `login_events` uses a plain
 `INTEGER PRIMARY KEY AUTOINCREMENT` surrogate key, not a natural-key
-`PRIMARY KEY` — two logins by the same player in the same millisecond are
+`PRIMARY KEY` - two logins by the same player in the same millisecond are
 still two distinct events, and a natural key on `(playfab_id,
 created_at)` would silently dedupe them. Neither table is in
-`EXPORTABLE_TABLES` — that CSV route (`/api/export/<table>.csv`) is open to
+`EXPORTABLE_TABLES` - that CSV route (`/api/export/<table>.csv`) is open to
 any Pro account (it was fully unauthenticated when this was written), and
 dumping every logged-in `playfab_id` and self-reported display name to them
 would defeat the point of making the login log
@@ -102,7 +101,7 @@ for the full design.
 
 ## Overview payload gotcha
 
-The overview payload has sections that are easy to silently drop —
+The overview payload has sections that are easy to silently drop -
 `elixTiers` and `liquiditySecurity` were missing from storage for a while
 before being caught. If the upstream payload shape changes, check the full
 JSON against `db.py`'s `store_overview`, don't assume the original field
@@ -111,14 +110,14 @@ list was exhaustive.
 ## Watchlist API layer
 
 Watchlist (`WATCHED_PLAYERS`/`WATCHED_TOKENS`) uses the free public
-per-entity endpoints, not the partner API — no dev keys needed for this
+per-entity endpoints, not the partner API - no dev keys needed for this
 part. The partner-API price sweep is a separate, optional layer on top
 (`PARTNER_APP_KEY`/`PARTNER_APP_SECRET`), for tickers beyond what's watched.
 
 ## CSV exports
 
 CSV export endpoints (`/api/export/<table>.csv`) exist because the
-live-feed endpoints cap at 200 rows — fine for the dashboard, useless for
+live-feed endpoints cap at 200 rows - fine for the dashboard, useless for
 real analysis over weeks. Any new table added to `db.py` should probably
 get added to `EXPORTABLE_TABLES` in `app.py` too.
 
@@ -127,18 +126,18 @@ get added to `EXPORTABLE_TABLES` in `app.py` too.
 `store_player()` skips re-inserting `player_holdings` rows that are
 identical to that player's last stored holdings. A watched player's
 portfolio is unchanged on most 30s polls, and `player_holdings` grows by
-`(poll count × ticker count)` unlike every other table — this dedup is
+`(poll count × ticker count)` unlike every other table - this dedup is
 keyed on value equality (ticker/balance/price/value), not natural-key
 `INSERT OR IGNORE`, since the row set as a whole is what's compared.
 `player_snapshots` (balance/portfolio, one row per poll) is deliberately
-*not* deduped this way by default — it's cheap regardless of ticker count,
+*not* deduped this way by default - it's cheap regardless of ticker count,
 and losing a poll's timestamp there would make gaps in the price history
 harder to reason about. `latest_player_holdings()` still returns correct
 current state either way (it queries by `MAX(fetched_at)`).
 
 This is still true for the `WATCHED_PLAYERS`-driven `poll_watchlist()` path
 (`store_player`'s `dedup_snapshot` parameter defaults to `False` there) but
-not unconditionally — `sweep_player_details()` opts into value-equality
+not unconditionally - `sweep_player_details()` opts into value-equality
 dedup of `player_snapshots` too, by calling `store_player(...,
 dedup_snapshot=True)`, for the same reason `player_holdings` is already
 deduped: most of the full known-player population isn't individually
@@ -150,15 +149,15 @@ be wasteful.
 Watchlist storage cost is small; the real ceiling is poll-cycle time, not
 disk. Measured empirically (synthetic rows against the real schema, not
 estimated): `player_snapshots` ~142 bytes/row, `token_detail` ~177
-bytes/row — both grow unconditionally every poll regardless of whether
+bytes/row - both grow unconditionally every poll regardless of whether
 anything changed. At the default `POLL_SECONDS=30` that's roughly
 150-180MB/year *per watched entity*, so even 100 watched players+tokens for
-a year is only ~30GB — well inside a typical Oracle/GCP free-tier disk.
+a year is only ~30GB - well inside a typical Oracle/GCP free-tier disk.
 What actually limits watchlist size: `poll_watchlist()` in `poller.py`
 fetches every watched player/token *serially*, one HTTP request each,
 inside the same `POLL_SECONDS` window. Push watchlist size high enough
 (rough rule of thumb: dozens to ~50-100 combined) and the cycle can start
-taking longer than the interval itself — APScheduler's default
+taking longer than the interval itself - APScheduler's default
 `max_instances=1` means it just skips/delays the next tick rather than
 overlapping or corrupting anything, but the *effective* poll cadence
 quietly degrades below what `POLL_SECONDS` claims. If someone's planning
@@ -167,11 +166,11 @@ worrying about storage.
 
 ## Two-cadence sweep growth (token_detail and player_snapshots)
 
-`token_detail` growth is no longer purely "per watched entity" — the
+`token_detail` growth is no longer purely "per watched entity" - the
 market-heatmap branch added `poller.sweep_token_details()`, which writes a
 `token_detail` row for *every* known ticker (`db.known_tickers()`,
 currently 45+ and growing) on its own `TOKEN_SWEEP_SECONDS` cadence
-(default 60s as of 2026-08-02, previously 300s — measured live at 96
+(default 60s as of 2026-08-02, previously 300s - measured live at 96
 known tickers: ~10.8s/cycle, ~18% of the 60s budget, plenty of headroom),
 independent of `WATCHED_TOKENS`. So `token_detail` now has two growth
 sources at two different cadences: watchlist-scoped rows every
@@ -191,7 +190,7 @@ full-universe rows every `PLAYER_SWEEP_SECONDS` (default 300s, via
 The difference from `token_detail`: the sweep path stores with
 `dedup_snapshot=True`, so `player_snapshots` rows from
 `sweep_player_details()` are NOT one-per-cycle the way `token_detail` rows
-are — a gap in a swept player's timeline means "nothing changed," not "the
+are - a gap in a swept player's timeline means "nothing changed," not "the
 sweep missed a cycle."
 
 ## Chart-history downsampling and gap smoothing (2026-08-04)
@@ -200,7 +199,7 @@ Two related, confirmed-live issues on Token/Player Detail's price/portfolio
 charts, both traced by investigating production data directly (SSH into
 the VM, querying `data.db` for the specific player reported):
 
-**Downsampling aliased against a filtered entity's rows** — `db.py`'s
+**Downsampling aliased against a filtered entity's rows** - `db.py`'s
 `_downsampled()` (used by `_history_with_downsampled_tail()`, which backs
 `player_history()`/`token_price_history()`/`top_tokens_history()`) used to
 stride by the shared table's raw `rowid` for *every* caller, filtered or
@@ -211,7 +210,7 @@ per-entity caller: a watched player's rows land at a near-constant offset
 in the *global* rowid stream (`poll_watchlist()` writes one row per
 watched player, same order every cycle), so a stride that aliases against
 that fixed offset can miss ALL of that player's real rows for an extended
-stretch — not sample them unevenly, drop them entirely. Confirmed against
+stretch - not sample them unevenly, drop them entirely. Confirmed against
 production data for `owner`: 7,636 real rows existed in the exact window
 the chart showed as a smooth multi-day climb; the query fix (row-number
 the *filtered* subset itself via `ROW_NUMBER() OVER (ORDER BY time_col)`
@@ -222,10 +221,10 @@ small) row count, so this doesn't reintroduce the whole-table
 window-function slowdown issue #172 originally fixed by switching to
 rowid-striding in the first place.
 
-**Real inactivity still reads as a fabricated curve/choppy hover** — even
+**Real inactivity still reads as a fabricated curve/choppy hover** - even
 with the aliasing fix above, a *genuine* gap between two real points (most
 commonly: `sweep_player_details()`'s `dedup_snapshot=True` skipping every
-poll where the value hasn't changed — see the dedup section above) still
+poll where the value hasn't changed - see the dedup section above) still
 leaves only two data points spanning that whole stretch. `curveMonotoneX`
 (the default on every `Area`, see `frontend/src/charts/area.tsx`) then
 draws a smooth interpolated curve between them regardless of how far apart
@@ -233,7 +232,7 @@ in time they are, which reads as a fabricated trend, and hovering across
 that stretch has nothing to snap to in between. Fixed on the frontend,
 not by changing the curve: `frontend/src/lib/timeframe.ts`'s
 `densifyFlatGaps()` inserts synthetic points holding the earlier point's
-exact value at regular intervals across any real gap over 15 minutes —
+exact value at regular intervals across any real gap over 15 minutes -
 not a guess, since the dedup semantics above mean a surviving gap
 *is* the value being genuinely constant that whole time. Applied inside
 `PriceGlowChart` right after `filterByTimeframe`, so it only touches the
@@ -249,7 +248,7 @@ backfill-bucket + ongoing-rows pattern) initially double-counted recent
 data: it scanned all of `gem_price_history` with no time bound and summed
 those buckets alongside `gem_prices`-derived ongoing rows. The stock
 precedent is safe to copy verbatim only because `stock_price_history` is
-written exclusively by the one-time backfill script — `sweep_stock_prices()`
+written exclusively by the one-time backfill script - `sweep_stock_prices()`
 never touches it. `gem_price_history` is different: `sweep_gem_prices()`
 (`gem_poller.py`) writes every live sweep into *both* `gem_prices` and
 `gem_price_history`, so any bucket-scan reconstruction over the full table
@@ -263,7 +262,7 @@ than one code path before assuming the source table's invariants
 ## token_creation_events
 
 New-coin creation events (`token_creation_events`) piggyback on the same
-sweep loop, on purpose — no separate migration or job.
+sweep loop, on purpose - no separate migration or job.
 `poller.sweep_token_details()` already fetches every known ticker's detail
 payload (including upstream's own `createdAt` timestamp) every
 `TOKEN_SWEEP_SECONDS`. Right after storing `token_detail`, it also calls
@@ -273,18 +272,18 @@ backfills every already-known ticker the first time it runs post-deploy
 and keeps catching genuinely new tickers going forward, since a ticker only
 starts getting swept once it's already in `known_tickers()`. The call is
 skipped entirely when upstream's payload has no `createdAt` for that
-ticker, rather than recording a `NULL` — `INSERT OR IGNORE` can never
+ticker, rather than recording a `NULL` - `INSERT OR IGNORE` can never
 overwrite a bad value later, so a skipped call is what lets a *later* sweep
 still succeed once upstream reports a real timestamp. Surfaced via
 `/api/feed/creations` and folded into `/api/feed`'s existing dex/elix UNION
-(as a `kind: 'creation'` row with no `trader`/`side` — a `trader=` filter
+(as a `kind: 'creation'` row with no `trader`/`side` - a `trader=` filter
 on that endpoint always excludes these rows, by design, not as an
 oversight).
 
 ## Display name single entry point
 
 `auth.set_display_name()` is the single entry point for claiming or
-changing a display name — there is no second, bypassing code path. It owns
+changing a display name - there is no second, bypassing code path. It owns
 validation, the 7-day cooldown cutoff computation, and translating
 `db.claim_display_name()`'s four outcomes into the right exception for
 `app.py` to map to an HTTP status. If a future feature needs to set a
@@ -299,14 +298,14 @@ Checked directly against live data instead: `stock_trade_feed.trader_type`
 already distinguishes them exactly. Every AI trading persona's
 `trader_type` (`noise`, `dayTrader`, `meanReversion`, `fundamentalist`,
 `market_maker`, `apexCapital`, etc.) maps to exactly one fixed
-`trader_name` — confirmed via `SELECT trader_type, COUNT(DISTINCT
-trader_name) ...` — while `trader_type IN ('player', 'short_open',
+`trader_name` - confirmed via `SELECT trader_type, COUNT(DISTINCT
+trader_name) ...` - while `trader_type IN ('player', 'short_open',
 'short_close')` each map to many distinct real usernames (a player's own
 buys/sells, and their short opens/closes specifically). `db.py`'s
 `PLAYER_TRADER_TYPES` constant is that exact set; `stock_trade_feed_page()`
 takes an optional `trader_class` ("player"/"ai") that filters on it, and
 `GET /api/admin/stocks/trades` exposes it as `traderClass`. Don't add a
-frequency-based classifier here — this signal already exists and is exact.
+frequency-based classifier here - this signal already exists and is exact.
 
 ## Pro tier
 
@@ -318,12 +317,12 @@ always treated as Pro.
 **Why ELIX, not Stripe.** This is a single-VM, single-writer, SQLite app with
 no external-facing async infrastructure. Real-money billing would mean a
 Stripe account, a webhook receiver, signature verification, retry/replay
-handling, and reconciliation state — a whole subsystem for a personal tool.
+handling, and reconciliation state - a whole subsystem for a personal tool.
 The in-game partner API already does exactly one thing we need: request a
 fixed transfer and poll it to settlement. The login buy-in already uses that
 mechanism, so Pro checkout is a second instance of a proven, sanctioned flow
 (`partner_api.create_transfer_request`), not new surface area. The only
-difference from the login buy-in is that Pro payment is **kept** — there is no
+difference from the login buy-in is that Pro payment is **kept** - there is no
 refund path.
 
 **Why an expiry timestamp, not recurring billing.** Recurring charge implies
@@ -344,7 +343,7 @@ from a still-active row adds onto the existing future date. Owner
 add/remove-time adjustments (`/api/admin/users/<id>/pro/adjust`) use the same
 `extend`/`reduce` functions; reducing past `now` deletes the row (revoke).
 Owner-granted time produces a `pro_subscriptions` row with no matching
-`pro_purchases` row, which is fine — a subscription is just an expiry
+`pro_purchases` row, which is fine - a subscription is just an expiry
 regardless of origin.
 
 **Rollout impact.** The moment this ships, every logged-in account that is
@@ -355,17 +354,17 @@ that mode as comps (`has_stock_access` / `has_gem_access` are
 `has_pro OR the legacy per-mode grant`). Owner and admins are unaffected.
 There is no data migration; the three new tables start empty.
 
-## Auth session TTL (issue #229) — confirmed 30 days, not permanent
+## Auth session TTL (issue #229): confirmed 30 days, not permanent
 
 Investigated whether logins effectively never expire (a security question,
 not a reported bug). They don't: `auth.SESSION_TTL_SECONDS` is a fixed 30
 days, used identically for both the game's buy-in login and the admin TOTP
 bypass. The session cookie's `max_age` matches it, but expiry isn't just
-client-side — `auth.current_session()` checks the DB row's `expires_at` on
+client-side - `auth.current_session()` checks the DB row's `expires_at` on
 every authenticated request and rejects it if past. Expired rows are
 actively deleted hourly by `auth.prune_old_records` (scheduled in
 `app.py`), which calls `db.prune_expired_sessions()`. There's no sliding-
-window renewal anywhere — a session's `expires_at` is fixed at creation and
+window renewal anywhere - a session's `expires_at` is fixed at creation and
 never extended by later activity, so it can't silently live forever through
 continued use either. If this ever needs to change, adjust
 `SESSION_TTL_SECONDS` directly; there's no separate bug to chase.
@@ -383,9 +382,9 @@ integration. Writing to the ledger from inside it would couple that pure
 transport to `db.py`'s schema. `payments.py` is the same one-file-one-concern
 shape the codebase already uses (`playfab_auth.py`, `token_owner.py`,
 `stats.py`): it owns "move money + record it," and keeps `partner_api.py`
-untouched. The risk this doesn't fully close on its own — a future call site
+untouched. The risk this doesn't fully close on its own - a future call site
 bypassing `payments.py` and hitting `partner_api` directly, silently skipping
-the ledger — is contained by making `payments.py` the sole importer of
+the ledger - is contained by making `payments.py` the sole importer of
 `partner_api` (`app.py` calls `payments.configured()`, not
 `partner_api.configured()`); this is a one-line `grep` to verify by hand, and
 `tests/test_payments.py` encodes it as an assertion so a regression fails CI
@@ -393,7 +392,7 @@ rather than going unnoticed.
 
 **One row per attempt, not net-zero by row sum.** A successful login writes
 one `in` row (`login_buyin`) plus one `out` row per refund attempt
-(`login_refund` — `pay_out` is called once inline and again on each retry, so
+(`login_refund` - `pay_out` is called once inline and again on each retry, so
 a retried refund is two or more rows sharing one `external_ref`). Summing all
 rows' `amount` therefore does not net to zero even when a login fully
 succeeds and refunds. The correct net position, if ever surfaced, is:
@@ -408,8 +407,8 @@ SUM(amount) WHERE direction = 'out' AND status = 'paid'
 `partner_api.create_payout` returns `None` on *any* exception, including a
 read timeout that fires after the game already processed the payout on its side.
 The app cannot truthfully claim the money didn't move in that case, so
-`payments.pay_out` records `status='error'` — "no success response, outcome
-indeterminate" — never `'failed'`. The `out` status domain is therefore only
+`payments.pay_out` records `status='error'` - "no success response, outcome
+indeterminate" - never `'failed'`. The `out` status domain is therefore only
 `paid | error`. `retry_pending_refunds` will produce a later `'paid'` row if
 the retried transfer succeeds; a stray `'error'` row does not imply the
 original transfer is recoverable or lost, just unconfirmed.
@@ -417,8 +416,8 @@ original transfer is recoverable or lost, just unconfirmed.
 **The settle-time `purpose='unknown'` recovery row.**
 `db.settle_payment_transaction` normally does a guarded
 `UPDATE ... WHERE transfer_request_id = ? AND status = 'created'`. If that update
-matches zero rows — the create-time insert was itself lost to a swallowed
-ledger-write failure, or the row never existed for some other reason — a
+matches zero rows - the create-time insert was itself lost to a swallowed
+ledger-write failure, or the row never existed for some other reason - a
 poll reporting a terminal status would otherwise vanish with nothing to show
 for it. Instead, `settle_payment_transaction` falls back to inserting a
 `purpose='unknown'` row carrying whatever the poll reported (amount `0`,
@@ -432,20 +431,20 @@ reconciles a `purpose='unknown'` row against `login_requests` /
 `pro_purchases` so it isn't blank on first deploy. `pro_purchases` is never
 pruned, so that side is complete. `login_requests` is pruned at 30 days, so
 the backfilled login-buy-in/refund history only ever covers whatever
-`login_requests` still holds at the moment `init_db()` runs — this is
+`login_requests` still holds at the moment `init_db()` runs - this is
 expected, not a bug to chase. Every `INSERT ... SELECT` in the backfill
 carries its own `WHERE NOT EXISTS` against `payment_transactions`, so re-running
 it on every boot is a no-op once a row exists, and a process killed
 mid-backfill self-heals on the next boot (the remaining `WHERE NOT EXISTS`
-rows just get inserted next time) — no emptiness flag or transaction
+rows just get inserted next time) - no emptiness flag or transaction
 atomicity is relied on for correctness.
 
 **Live-DB safety.** The schema change is additive only (`CREATE TABLE IF NOT
 EXISTS` / `CREATE INDEX IF NOT EXISTS`, including the partial unique index on
-`in` rows) — no `ALTER`, no existing table touched. The backfill is read-only
+`in` rows) - no `ALTER`, no existing table touched. The backfill is read-only
 against `login_requests`/`pro_purchases` and only ever inserts into the new
 table. It runs inside `init_db()`, before the scheduler and pollers start,
-under `--workers 1` — so there is no concurrent writer while it runs. The
+under `--workers 1` - so there is no concurrent writer while it runs. The
 VM's `data.db` is excluded from deploy sync, same as every other table, so
 shipping this feature cannot overwrite live data; it just adds the table on
 the next service restart.

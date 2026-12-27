@@ -1,4 +1,4 @@
-# Obsidian Explorer Stock Economy — Pattern Analysis
+# Obsidian Explorer Stock Economy: Pattern Analysis
 
 **Date:** 2026-09-08 · **Snapshot:** 2026-09-08 08:07 UTC
 
@@ -19,7 +19,7 @@ as precise estimates.
 
 ---
 
-## ⚠️ Correction to a stated premise — trade direction
+##  Correction to a stated premise: trade direction
 
 A separate analysis (and `db.py` itself) assumed *"canonical trader direction =
 `sign(price_after − price)`; ignore the `side` column."* **That is backwards for
@@ -79,25 +79,25 @@ Merged daily closes (backfill + live tail), 139 trading days 2026-03-01 →
 
 - **gem_mining** was the 5-month engine (+1058–1203% on the four majors; VNTR the
   penny outlier) but the worst 30-day tape (AMBR −22.9%, DMND −20.2% raw 30d
-  return) — it single-handedly caused the index's −6.5%.
+  return) - it single-handedly caused the index's −6.5%.
 - **tech_exchange** is bifurcated: CRPT/SOCA/GEMX +700–1080%, OBSD/NEWZ
   flat-to-modest, SYNX −54%.
 - **luxury_retail** is fully bifurcated: DBAY/AUCT up hundreds of %, PAWN/SHFT
-  down 80%+, **GLSS dead flat** (R² = 0.001 over 139 days — the cleanest
+  down 80%+, **GLSS dead flat** (R² = 0.001 over 139 days - the cleanest
   range-bound name in the market).
 - **precious_metals** is the only uniformly negative sector: GOLD −74%, SLVR
   −72%, WNST −51%, all in the bottom 7% of their five-month range.
 - **Two volatility classes.** The 16 "dollar" stocks cluster at 74–116%
   annualized. The 5 sub-$0.15 "penny" names (DUST, VNTR, PAWN, SHFT, SYNX) run
-  313–1225% — genuine 3–6× higher realized volatility, not a quantization
+  313–1225% - genuine 3–6× higher realized volatility, not a quantization
   artifact (4dp prices give <0.5% quantization even on PAWN at 0.107).
 - **Trending vs range-bound.** Highest log-trend R²: WNST 0.85 (straight-line
   decliner), SOCA 0.74, MUZO 0.72, CRPT 0.70. Lowest: GLSS 0.001, SYNX 0.02,
-  DUST 0.03, PAWN 0.12, OBSD 0.15, DBAY 0.19 — random-walk / range names.
+  DUST 0.03, PAWN 0.12, OBSD 0.15, DBAY 0.19 - random-walk / range names.
 
 ---
 
-## 2. Market microstructure — how price actually moves
+## 2. Market microstructure: how price actually moves
 
 ### The core mechanic
 
@@ -107,18 +107,24 @@ Two quantities are conflated by the column names:
    uniformly distributed on ±[0.250%, 0.291%], independent of quantity, persona
    and symbol. Its sign is the *inverse* of the trader's direction. This is a
    spread/fill figure, not impact.
-2. **True mid impact** — the chained `price_after` series. Stdev ≈ 0.089% per
+2. **True mid impact** - the chained `price_after` series. Stdev ≈ 0.089% per
    trade (AMBR, 14,517 trades). This is what scales with size.
 
 ### The impact law
 
-`mid move % ≈ 1.0 × (quantity / outstanding_shares) × 100` — roughly linear,
+`mid move % ≈ 1.0 × (quantity / outstanding_shares) × 100` - roughly linear,
 mildly concave above ~1% participation. **No persona premium**: a small bot and
 a large institution pay the same slope; participation rate is the only input.
 Holds across 10 symbols, 3 orders of price magnitude and 10 personas (high
 confidence). The only systematic deviation is at tiny sizes (<0.03% of shares),
-where `noise`/`dayTrader` get 2–3× more move per share than the law predicts —
+where `noise`/`dayTrader` get 2–3× more move per share than the law predicts -
 a small floor.
+
+> **Update, 2026-12-27:** this no longer holds at 1.0. In the 20 largest trades
+> of the current window, all but one moved the price 1.6 to 2.6 times their share
+> of the float (the exception, a GOLD short, moved it 0.4 times), and the health
+> page's `impact.law_slope` check is in breach. Everything below describes the
+> September data.
 
 **Corollary:** any single-trade mid move above ~0.3% is a player or short event,
 never AI. An order under ~0.02% of float is essentially free.
@@ -131,7 +137,7 @@ symbol). Direction is near-coin-flip and stable for five weeks: `noise`
 gross price impact** (Sep 1–8). Because their imbalance is tiny and their
 per-trade impact is ~0.05–0.07%, they produce the random-walk texture (hourly
 stdev 0.9–1.6% for dollar stocks) but very little drift. Each fill stamps a
-near-constant ±0.27% slip regardless of size — a random walk with a pull toward
+near-constant ±0.27% slip regardless of size - a random walk with a pull toward
 a level the game maintains independently of the order book. A 0.5–1% player
 displacement is washed out in ~2 minutes; the apparent "overshoot" afterwards is
 drift, not a punitive response.
@@ -149,19 +155,19 @@ Hourly lag-1 return autocorrelation over 746 hourly bars:
 Same result from a z-score of price vs its trailing-24h mean predicting the next
 6h return (negative for 17/21). Directly confirmed in the bot flow: AMBR's daily
 `side=buy` fraction alternates almost mechanically between ~46% and ~54% day over
-day — a ~54% buy-day follows a down day, a ~46% sell-day follows an up day. The
+day - a ~54% buy-day follows a down day, a ~46% sell-day follows an up day. The
 `meanReversion` and `fundamentalist` personas visibly raise their buy-share into
 weakness.
 
 ### Spread, liquidity, token reserve
 
 Across **all 969,687 sweeps: zero liquidity warnings, zero liquidity criticals,
-zero token-reserve warnings, zero token-reserve criticals — for every one of the
+zero token-reserve warnings, zero token-reserve criticals - for every one of the
 21 names.** These flags have never fired. 19 of 21 report `liquidity_percent` and
 `token_reserve_percent` pinned at exactly 100.0 and `spread` at exactly 0.2,
 every sweep, no variance.
 
-Two are structurally different — and **quote-broken**:
+Two are structurally different - and **quote-broken**:
 
 | | liquidity_percent | spread (min/avg/max) | current quote |
 |---|---|---|---|
@@ -186,7 +192,7 @@ Cadence and net bias, full feed 2026-08-10 → 2026-09-08 (7.44M rows).
 | **fundamentalist** | ~9,000 | **66–97** (drifts) | 15,000 (tight) | 0.10% | buy-tilted, negligible size |
 | **apexCapital** | ~4,300 | 44–55 | 260k | 3.1% | two-sided, largest genuine directional bot |
 | **market_maker** | ~4,800 | 43–78 (unstable) | **exactly 500** | 0.05% | token presence, no real impact |
-| **ashfordPartners** | ~2,000 | **0.0 — sells only, always** | ~215k | 1.3% | **the market's structural seller** |
+| **ashfordPartners** | ~2,000 | **0.0 - sells only, always** | ~215k | 1.3% | **the market's structural seller** |
 | **selaPartners** | ~1,800 | 45–57 | 471k (largest AI clip) | 1.8% | two-sided, biggest AI size |
 | **clarityCapital** | ~700 | **96–100 buy** | ~80k | 0.05% | structural buyer, tiny |
 | **earnings** | ~700 (bursty) | 12–75 | ~35k | 0.13% | fires around 16:00 UTC releases |
@@ -210,22 +216,22 @@ liquidation       +20.3
 ```
 
 **`ashfordPartners` is the market's persistent net seller and by far the largest
-single directional force.** 0.0% buy in every weekly bucket — 39,900+ consecutive
+single directional force.** 0.0% buy in every weekly bucket - 39,900+ consecutive
 sell orders averaging 215k shares, no exceptions. It is roughly what holds the
 aggregate down against `noise` + `meanReversion` + `selaPartners` buying.
 
 **Drift Aug → Sep.** The oscillator pair is perfectly stable (noise 50.75 →
 50.58 → 49.88 → 50.25 → 50.36 → 50.99% buy). Real drift is in the stabilisers:
 `meanReversion` buy-share swung 67 → 66 → 75 → **86** → 63 → 76%, `fundamentalist`
-76 → 71 → 82 → **94** → 66 → **97%** — they buy harder the more depressed the
+76 → 71 → 82 → **94** → 66 → **97%** - they buy harder the more depressed the
 market is. `market_maker` flipped from 74–78% buy in August to 42–43% in
 September. `ashfordPartners` and `clarityCapital` never drift.
 
-**Diurnal.** The market runs flat 24/7 — hourly trade count varies only ±3%. Two
+**Diurnal.** The market runs flat 24/7 - hourly trade count varies only ±3%. Two
 effects: (1) an **earnings burst at exactly 16:00 UTC** (`earnings`-type trades
 jump to 1,606 at hour 16 vs ~200–400 elsewhere; all 130 reports release at
 16:00); (2) a weak overnight buy tilt (market-wide `side=buy` ~53% at 00–06 UTC
-vs ~52% at 15–23 UTC — statistically overwhelming at n≈153k/hour, economically
+vs ~52% at 15–23 UTC - statistically overwhelming at n≈153k/hour, economically
 ~0.02%/hour). `meanReversion` is the one persona with a real diurnal shape
 (~13–14k trades/hour at 02:00–09:00 UTC vs ~10.5–11.6k at 15:00–20:00).
 
@@ -249,12 +255,12 @@ vs ~52% at 15–23 UTC — statistically overwhelming at n≈153k/hour, economic
 - Strongest positives are all gem-complex: AMBR–SAFR **+0.49**, AMBR–GEMX +0.43,
   AMBR–MUZO +0.32, GEMX–SAFR +0.30, DBAY–MUZO +0.31. AUCT–WNST +0.30 is the only
   strong cross-sector pair.
-- **GOLD is the market's contrarian asset** — negative against 16 of 20 peers
+- **GOLD is the market's contrarian asset** - negative against 16 of 20 peers
   (GOLD–NEWZ −0.25, GOLD–MUZO −0.21, GOLD–AMBR −0.19), while GOLD–SOCA is +0.29.
   The closest thing to a hedge here.
 
 **Lead–lag: none.** Of 420 directed hourly pairs at lag 1, exactly one exceeded
-|0.15| (CRPT → SAFR −0.186) — consistent with chance. No exploitable lead–lag
+|0.15| (CRPT → SAFR −0.186) - consistent with chance. No exploitable lead–lag
 structure at hourly resolution.
 
 ---
@@ -286,7 +292,7 @@ Hourly-return stdev in five consecutive 7-day blocks (Aug 06 → Sep 08), %/hour
 separate 3.1–6.0%/hr regime. Using `db.py`'s `VOLATILITY_TURBULENT_RATIO = 1.5`
 on recent-24h vs 30-day baseline, no name classifies turbulent right now.
 
-**Anomalies and their causes — overwhelmingly earnings and player/short whales,
+**Anomalies and their causes - overwhelmingly earnings and player/short whales,
 never AI persona activity** (the four institutional personas never produced a
 move above ~0.6%):
 
@@ -298,7 +304,7 @@ move above ~0.6%):
 | SYNX, 2026-08-20 | +14.7% pre, **−27.4%** at +72h | −49.2% surprise; cleanest sustained post-earnings drift |
 | DUST, 2026-08-27 | **+26.6% in 1 hour** at release | best 1-hour earnings reaction observed |
 | AMBR, 2026-09-06 23:47 | −2.41% instant | single `player` sell (one large account), 1,637,000 shares (1.64% of float), $1.37bn |
-| SAFR, 2026-08-11 14:01 | **−14.24% instant** | `short_open` by one player, 4,962,900 shares (4.96% of float), $1.68bn — largest single price impact in the entire feed |
+| SAFR, 2026-08-11 14:01 | **−14.24% instant** | `short_open` by one player, 4,962,900 shares (4.96% of float), $1.68bn - largest single price impact in the entire feed |
 
 ---
 
@@ -323,7 +329,7 @@ negative prior EPS and are excluded from surprise stats).
   misses produced a negative first hour: OBSD (−66.7% surprise) −7.27%, SYNX
   (−49.2%) −7.38%, GLSS (−46.4%) −6.13%, GEMX (−19.6%) −4.19%, VNTR (−22.6%)
   −4.31%, DBAY (−40.5%) −1.05%. Good news barely moves (+0.15% average).
-- **By +24h the signal is gone and partly reverses** — the mean 24h return for
+- **By +24h the signal is gone and partly reverses** - the mean 24h return for
   *negative* surprises is +0.78%. The −2.63% first-hour drop is largely
   round-tripped within a day. Only SYNX showed genuine persistent drift (−13.4%
   at +24h, −27.4% at +72h).
@@ -336,23 +342,23 @@ negative prior EPS and are excluded from surprise stats).
 
 ---
 
-## 7. Market situation & sentiment report — 2026-09-08 08:07 UTC
+## 7. Market situation & sentiment report: 2026-09-08 08:07 UTC
 
 > **Verdict: Mildly bearish, mid-cycle consolidation after a parabolic run.**
 > Volatility normal-to-cooling in large caps. Liquidity is perfect and has never
 > been stressed. Short interest is light, flat and fully hedged. Breadth is split
 > down the middle and market cap is down 6.5% in a month. Not a top, not a crash
-> — a market digesting a five-month melt-up, with the AI's structural seller
+> - a market digesting a five-month melt-up, with the AI's structural seller
 > currently outweighing its structural buyers.
 
 **Direction & breadth (30 days).** Total market cap **$841bn → $787bn, −6.5%**.
 Advancers vs decliners 30d: **12 up, 9 down**. Above their 30-day mean: **12 of
-21 (57%)**. 7-day: 12 up, 9 down — no acceleration. Leaders (vs 30d mean): SHFT
+21 (57%)**. 7-day: 12 up, 9 down - no acceleration. Leaders (vs 30d mean): SHFT
 +41.8%, GEMX +17.1%, DBAY +16.9%, VNTR +11.4%, SAFR +10.9%. Laggards: PAWN
 −33.9%, AUCT −19.5%, AMBR −15.1%, SYNX −14.2%, HOUS −7.1%, DMND −6.9%. The cap
 decline is concentrated in the two heaviest names (DMND −20.2%/30d at $185bn cap,
 AMBR −22.9% at $85bn); GEMX (+6.7%, $177bn) partly offsets. **The three largest
-names are 57% of total market cap — the index is effectively a gem-complex bet.**
+names are 57% of total market cap - the index is effectively a gem-complex bet.**
 
 **Momentum: divergent, no market-wide momentum.** 11 of 21 names show a clean
 log-linear 5-month trend (R² > 0.5) pointing both ways: MUZO/CRPT/SOCA/AMBR/SAFR/
@@ -364,12 +370,12 @@ DMND up +1.4 to +2.2%/day; WNST (R² 0.85)/GOLD/SLVR/SHFT/VNTR down −0.6 to
 are all cooling (AMBR 1.170 → 0.927, GEMX 1.296 → 0.997, DMND 1.462 → 1.004).
 Heating: SOCA, AUCT, OBSD, GOLD. Penny cohort permanently 3.1–3.6%/hr.
 
-**Liquidity health: PERFECT — 0 of 21 in warning or critical, ever** (969,687
+**Liquidity health: PERFECT - 0 of 21 in warning or critical, ever** (969,687
 sweeps). Only exceptions GLSS and NEWZ, and they are *over*-liquid, not stressed
-— but quote 125% / 61% effective spreads and are **effectively untradeable at
+- but quote 125% / 61% effective spreads and are **effectively untradeable at
 quote for a taker**. That is invisible in the health flags.
 
-**Short-interest posture: LIGHT, FLAT, BALANCED — no directional signal.** 1,247
+**Short-interest posture: LIGHT, FLAT, BALANCED - no directional signal.** 1,247
 opens vs 1,177 closes over 29 days, ~43 vs ~41/day, closes tracking opens. 24
 liquidations in 29 days (11 on 2026-08-12, only 5 in September). Net posture
 neutral: players are net long by trade count in all 21 names while running a
@@ -378,7 +384,7 @@ flat, fully-covered short book. No crowded short to squeeze.
 **Valuation snapshot.** Total market cap **$787bn**, −6.5%/30d, 74% in the top
 five names (DMND $185.4bn, GEMX $176.9bn, AMBR $84.8bn, HOUS $71.5bn, DBAY
 $67.5bn). Bottom five under $0.3bn combined. Dividends: 3 payers at a static 0.18
-(DBAY, WNST, GEMX), 18 at zero, no dividend action ever recorded — **yield is not
+(DBAY, WNST, GEMX), 18 at zero, no dividend action ever recorded - **yield is not
 a live lever.**
 
 ### Bull / bear by sector
@@ -395,13 +401,13 @@ a live lever.**
 
 1. **Gem-complex concentration.** DMND + GEMX + AMBR = 57% of total market cap,
    moving independently (AMBR–DMND daily corr +0.06). A single-name drawdown is
-   an index event with no diversification offset — and no factor structure to
+   an index event with no diversification offset - and no factor structure to
    absorb it (avg pairwise hourly corr +0.009).
 2. **GLSS and NEWZ are quote-broken.** 61% and 125% effective spreads against 0.2
    everywhere else. Any strategy that assumes executable quotes is destroyed on
    these two. The liquidity health flags say nothing.
-3. **One concentrated player operator.** Four sequentially-active accounts totalling $69.6bn —
-   27% of all player notional — with a demonstrated ability to move a large cap
+3. **One concentrated player operator.** Four sequentially-active accounts totalling $69.6bn -
+   27% of all player notional - with a demonstrated ability to move a large cap
    2.4% in one clip and to open 2%+ float shorts. Their entries and exits are the
    single largest exogenous risk to any player position.
 4. **`ashfordPartners`' one-way sell program.** 39,900+ consecutive sells, zero
@@ -413,7 +419,7 @@ a live lever.**
    MUZO (86% of 5-mo range), SOCA (89%), NEWZ (91%), GEMX (80%) sit near highs
    with no cushion.
 6. **Penny-cohort volatility.** DUST/VNTR/PAWN/SHFT/SYNX run 313–1225% annualized
-   and are the only names with positive autocorrelation — they trend hard in both
+   and are the only names with positive autocorrelation - they trend hard in both
    directions. PAWN is −82%/5-mo and −47.7%/30d with no floor.
 7. **Earnings first-hour gap risk.** Predictable timing (16:00 UTC daily
    rotation) but a −2.63% average one-hour drop on a bad print (up to −7.4%), up
@@ -431,7 +437,7 @@ a live lever.**
   per-day counts are stable (~260k) but completeness is not guaranteed. All
   feed-derived shares are approximate.
 - `stock_price_history` (Mar 1 – Aug 6) is ~daily and coarse; `stock_prices`
-  (Aug 6 onward) is ~60s. Merged daily-close series mix the two tiers — pre-Aug-06
+  (Aug 6 onward) is ~60s. Merged daily-close series mix the two tiers - pre-Aug-06
   daily volatility is understated by an unknown factor. Section 5's weekly
   volatility uses only the uniform live tier.
 - Everything from the trade feed covers **29 days only** (2026-08-10 onward):

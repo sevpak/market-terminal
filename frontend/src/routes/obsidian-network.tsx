@@ -155,7 +155,7 @@ function ClosedNote({ closed }: { closed: boolean }) {
   if (!closed) return null;
   return (
     <p className="mb-4 rounded-[10px] border px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground" style={HAIRLINE}>
-      Closed upstream — showing last good data
+      Closed upstream, showing last good data
     </p>
   );
 }
@@ -229,7 +229,7 @@ function RelaysBoard({ d }: { d: NetworkRelays }) {
         >
           {!day ? (
             <p className="py-6 text-center text-muted-foreground">
-              {d.collecting_since ? `Collecting since ${dayLabel(d.collecting_since, { year: 'numeric' })}` : 'Collecting — first payout not seen yet'}
+              {d.collecting_since ? `Collecting since ${dayLabel(d.collecting_since, { year: 'numeric' })}` : 'Collecting, first payout not seen yet'}
             </p>
           ) : (
             <div className="mt-5 flex flex-col gap-6">

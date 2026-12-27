@@ -1,7 +1,7 @@
 # Analysis ideas backlog
 
 Derived-stat ideas surfaced 2026-08-05 that aren't implemented yet. Not
-specs — just enough context to pick one back up later. Check here before
+specs - just enough context to pick one back up later. Check here before
 brainstorming a new analysis feature so this doesn't get re-derived from
 scratch.
 
@@ -15,7 +15,7 @@ already supports it: `player_holdings` (full-universe sweep, has
 every known token, not just ELIX. Group by `ticker`, reuse the existing
 Gini/top10% code. Flags tokens where one wallet holds a dangerous share
 before a rug. Scoping question (offline script vs. live API/frontend
-feature vs. both) was raised but not resolved — pick that up when this is
+feature vs. both) was raised but not resolved - pick that up when this is
 next in scope.
 
 ## 2. Token survival / mortality curve
@@ -39,7 +39,7 @@ still catches the event.
 `elix_feed` (`side`, `cash`) is real-money-to-ELIX and back, basically
 unused outside trade-size stats. Net cash-in vs. cash-out over time
 (hourly/daily bucket) is a macro health signal independent of any single
-token's price — persistent net outflow means players are cashing out
+token's price - persistent net outflow means players are cashing out
 faster than new money enters.
 
 ## 5. Per-trader profiles at full-universe scale
@@ -74,16 +74,16 @@ aggregated. % of a token's volume flagged buyback = artificial price
 support from the team's own treasury; % anonymous = share of volume with
 no attributable trader at all. Could feed into #3 as a leading indicator.
 
-## CLOAK deanonymization (in progress — see conversation, not written up
+## CLOAK deanonymization (in progress: see conversation, not written up
 here yet)
 
 Inferring anonymous CLOAK trader identity from `player_snapshots
 .elix_balance` deltas. Confirmed: `trader` is genuinely `NULL` upstream
 for anonymous trades (not just hidden by this app), and `player_snapshots`
 already dedups to real balance-change events at `PLAYER_SWEEP_SECONDS`
-granularity — the right primitive. Real risks: confounding balance
+granularity - the right primitive. Real risks: confounding balance
 changes from the same player's other trades/ELIX swaps, unknown
-non-trade balance movers (rewards/staking — unconfirmed), the
+non-trade balance movers (rewards/staking - unconfirmed), the
 `known_players()` blind spot for CLOAK-only traders, and match ambiguity
-under concurrent trading volume. Being actively worked — see current
+under concurrent trading volume. Being actively worked - see current
 session/spec once one exists.
