@@ -509,7 +509,7 @@ function CheckPairForm() {
             <div className="text-muted-foreground">
               <span className="text-foreground">{match?.text}</span>
               {match?.detail && ` (${match.detail})`}
-              {result.inserted ? ' — added to Awaiting review.' : ' — not added.'}
+              {result.inserted ? ': added to Awaiting review.' : ': not added.'}
             </div>
           )}
           <Evidence verdict={result.id_verdict} text={result.id_evidence} />

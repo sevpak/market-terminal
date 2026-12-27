@@ -1,7 +1,6 @@
-# Frontend design notes — full history and rationale
+# Frontend design notes: full history and rationale
 
 This is the detailed "why" behind the frontend: confirmed-live bugs, mockup decisions, rejected alternatives.
-Read this when a task actually touches the area in question.
 
 ## Bklit vendoring
 
@@ -13,52 +12,52 @@ where the CLI hard-crashes. The workaround (and the reason
 `frontend/src/charts/` looks hand-populated rather than
 `node_modules`-sourced): fetch each component's registry JSON directly from
 `https://ui.bklit.com/r/<name>.json`, resolve its `registryDependencies`
-recursively, and write out the `files[].content` entries — that's what's
+recursively, and write out the `files[].content` entries - that's what's
 under `frontend/src/charts/`. If Node is upgraded to ≥20 later, the real
 CLI (`npx shadcn add @bklit/<name>`, with `"registries": {"@bklit":
 "https://ui.bklit.com/r/{name}.json"}` already in `components.json`) works
 normally for adding more components.
 
 Bklit's charts are built on `@visx` (d3-based SVG primitives) + `motion`
-(Framer Motion), not Recharts — don't assume the Recharts API when reading
+(Framer Motion), not Recharts - don't assume the Recharts API when reading
 `frontend/src/charts/*`.
 
 Only 5 Bklit components are vendored: `area-chart`, `line-chart`,
 `live-line-chart`, `ring-chart`, `gauge-chart` (plus their shared internals
-— grid, axes, tooltip, etc.). Chart types were picked to fit data that
-actually exists (see `frontend/src/components/charts/`) — don't reach for
+- grid, axes, tooltip, etc.). Chart types were picked to fit data that
+actually exists (see `frontend/src/components/charts/`) - don't reach for
 the other 12 Bklit types without also vendoring them the same way.
 
 ## MUI exception
 
-MUI is a second, real npm dependency — a confirmed, scoped exception to
+MUI is a second, real npm dependency - a confirmed, scoped exception to
 "Bklit is vendored, not installed," not a contradiction of it.
 `frontend/src/components/panels/date-range-filter.tsx` (the Feed page's
 timeframe filter) uses `@mui/material`'s `Popper`/`ClickAwayListener`
 (layout primitives only) and `@mui/x-date-pickers`'s free `DateCalendar`,
 themed via `frontend/src/lib/mui-theme.ts` to match the base palette rather than
 left at MUI's defaults. This exists because `DateCalendar` is the only
-practical way to get an arbitrary from/to date range in MUI's free tier —
+practical way to get an arbitrary from/to date range in MUI's free tier -
 the real range-picker component (`DateRangeCalendar`/`DateRangePicker`) is
 `@mui/x-date-pickers-pro`, a paid/commercially-licensed package,
 deliberately avoided given this project's free-tier ethos. Range selection
 (click one day, then a second for a range) is hand-built on top of the free
-`DateCalendar`'s day-cell slot — on purpose, not `any`-cast or
+`DateCalendar`'s day-cell slot - on purpose, not `any`-cast or
 lint-suppressed: custom day-cell data flows through a React Context
 (`RangeSelectionContext`) rather than through MUI's `slotProps.day` (which
 would need an `any` cast to carry fields `PickerDayProps` doesn't declare),
 and the popover's local selection state resets by mounting only while open
 (MUI's `Popper` already unmounts children on close by default) rather than
 a `useEffect` with a suppressed `exhaustive-deps` warning. Don't "simplify"
-this component by reaching for either shortcut — both were deliberately
+this component by reaching for either shortcut - both were deliberately
 avoided in favor of the more idiomatic pattern. Don't add
 `@mui/x-date-pickers-pro` or any other paid MUI package without raising the
 licensing question again explicitly. Clicking days only ever updates local
-`rangeStart`/`rangeEnd` state now — nothing calls `onChange` (i.e. refetches
+`rangeStart`/`rangeEnd` state now - nothing calls `onChange` (i.e. refetches
 the Feed) until the user clicks the Apply button, added after the original
 auto-commit-per-click behavior turned out to refetch on the very first
 click, before a range was even finished. This did add real bundle-size
-weight — the frontend's single JS bundle (no route-level code splitting
+weight - the frontend's single JS bundle (no route-level code splitting
 anywhere in this app) is ~845KB minified / ~275KB gzipped with MUI included;
 not addressed on purpose (lazy-loading would be a new pattern, out of scope
 unless asked for).
@@ -68,19 +67,19 @@ unless asked for).
 The visual direction is an Apple/Apple TV lineage, chosen
 after reviewing three throwaway HTML mockups (Apple-glass, VS-Code-terminal,
 Netflix-editorial) as Artifacts and picking this one. The signature is the momentum color system (`frontend/src/lib/theme.ts`'s `momentumGlow()`): true glass panels
-(`.glass` utility in `frontend/src/index.css` — translucent fill +
+(`.glass` utility in `frontend/src/index.css` - translucent fill +
 backdrop-blur + an inset highlight edge, applied via `Panel`, `StatLedger`,
 and the header's pill nav) floating over an ambient glow behind everything
 (`.instrument-field`, rendered once in `Layout`). The redesign rebuilt both: `.glass`
 is now a three-layer slab (specular sheen, accent bleed, fill) and
-`.instrument-field` is a static five-radial field plus a masked 72px grid —
+`.instrument-field` is a static five-radial field plus a masked 72px grid -
 the old single-accent breathe animation is gone, since a field carrying all
 five mode accents at once has nothing to breathe toward. Color
-and intensity come from real % change, not fixed — resting lime when
+and intensity come from real % change, not fixed - resting lime when
 flat, cool haze-slate on a selloff, gold on a rally. Don't hardcode a chart
 or glow color where `momentumGlow(pctChange).color` should drive it instead.
 The earlier "Seam" crack-divider element (a different signature from an
-earlier pass) was retired in favor of this — if you see it referenced
+earlier pass) was retired in favor of this - if you see it referenced
 anywhere, it's stale.
 
 ## Palette
@@ -89,21 +88,21 @@ The base palette is navy/haze/forest/lime, read off a
 reference photo of flowers at night, picked over the original warm
 ember/magma palette after a second round of mockups. No red anywhere, on
 purpose: "down"/sell is cool `haze` (a slate blue-grey), "up"/buy shares the
-signature `palette` lime — that double-duty (one color carrying both the
+signature `palette` lime - that double-duty (one color carrying both the
 brand accent and the buy semantic) was a deliberate call confirmed against
 the mockup, not an oversight. Tokens are named `palette`/`forest`/`haze`
 rather than the more obvious `lime`/`green`/`slate` specifically to avoid
-colliding with Tailwind's own default `lime` and `slate` color scales —
+colliding with Tailwind's own default `lime` and `slate` color scales -
 don't rename them back.
 
-`palette` is currently hue 137, s65%/l55% (`hsl(137 65% 55%)`) — it has moved
+`palette` is currently hue 137, s65%/l55% (`hsl(137 65% 55%)`) - it has moved
 twice now. First from the original 69 (yellow-green/chartreuse) to 104 (a
 true green), after the Dashboard price chart's split-line green (added
 separately, same s/l, hue 104) read as clearly nicer than the original
 brand lime once seen side by side; the user promoted the chart's green to
 be the one site-wide lime rather than pull the chart color back toward the
 old one. Then from 104 to the current 137, color-picked from a
-user-supplied swatch screenshot — and this is the one to remember if it
+user-supplied swatch screenshot - and this is the one to remember if it
 moves a third time: a naive PIL `getpixel()` read of a macOS screenshot
 gets the wrong color. macOS screenshots carry an embedded Display P3 ICC
 profile; CSS `hsl()`/`rgb()` is always interpreted as sRGB by the browser,
@@ -111,7 +110,7 @@ so raw P3 channel values read as if they were sRGB come out visibly
 washed-out and hue-shifted (confirmed live: a first pass this way produced
 `hsl(123 43% 57%)`, rejected by the user as "not quite the right green,"
 before the profile-aware re-read gave the `hsl(137 65% 55%)` actually in
-use — see git history on `frontend/src/lib/theme.ts` for the full
+use - see git history on `frontend/src/lib/theme.ts` for the full
 before/after). The fix is `PIL.ImageCms.profileToProfile()` through the
 image's own embedded profile into sRGB *before* sampling, not a plain
 `getpixel()` call. `GOLD` (the rally color in `momentumGlow`) moves with
@@ -121,22 +120,22 @@ family rather than drifting into an off-palette amber. Every hardcoded
 literal copy of `--palette-500` (Framer Motion/MUI color props can't animate
 a CSS `var()`, so `trade-feed.tsx`, `feed.tsx`, `date-range-filter.tsx`, and
 `mui-theme.ts` each keep one) was updated alongside `index.css` and
-`theme.ts` — grep for `137 65% 55%` to find them all if this moves again.
+`theme.ts` - grep for `137 65% 55%` to find them all if this moves again.
 
 Two deliberate exceptions to the no-red *palette* (`palette`/`forest`/`haze`
 still never gets renamed back to `lime`/`green`/`slate`): the market
 heatmap (`frontend/src/components/charts/market-heatmap.tsx`) uses its own
 literal red/green (`RED.h=4`/`GREEN.h=140`, tuned dark/muted for tile
 backgrounds), matching the classic stock-heatmap convention, confirmed as
-an explicit product decision. And every momentum-color surface —
+an explicit product decision. And every momentum-color surface -
 Dashboard's ELIX hero delta text + `PriceGlowChart`, and (as of issue #198)
 Token Detail's and Player Detail's own hero/`PriceGlowChart`/timeframe-pill
-colors too — uses a *different* red/green pair via
+colors too - uses a *different* red/green pair via
 `HEAT_GREEN`/`HEAT_RED`/`heatmapGlow()` in `theme.ts`: green is literally
 `PALETTE` (the app's one signature lime, not a separate "chart green"), red
 is pinned to the same hue the heatmap uses (`h=4`) but matched to
 `PALETTE`'s own saturation/lightness rather than the heatmap's darker
-tile-fill s/l — same vividness, only hue differs, at the user's explicit
+tile-fill s/l - same vividness, only hue differs, at the user's explicit
 request for a "color-theory matching" pair (note this is deliberately
 *not* true complementary color theory: `PALETTE`'s actual complement is
 ~284°, a violet/magenta, not a red). `PriceGlowChart`'s `colorMode="heatmap"`
@@ -146,46 +145,46 @@ also renders the line as two colors in one path, not a single flat color:
 vertical SVG gradient, hard-split at the pixel y-position of the visible
 window's *open* price (its first point) on the chart's own y-scale, so the
 portion of the line above open renders `HEATMAP_LINE_ABOVE` and the portion
-below renders `HEATMAP_LINE_BELOW` regardless of x — a chart that dips
+below renders `HEATMAP_LINE_BELOW` regardless of x - a chart that dips
 below open and recovers shows both colors in the same line, not whichever
 color the net change happens to be. `PriceGlowChart` still defaults to
 `colorMode="momentum"` (`momentumGlow`'s flat haze/lime/gold, no split) as a
 fallback for any future caller that wants the no-red read, but as of #198
 every current caller (Dashboard, Token Detail, Player Detail) passes
-`colorMode="heatmap"` explicitly — don't "fix" any of them back to
+`colorMode="heatmap"` explicitly - don't "fix" any of them back to
 haze/lime/gold, that would undo the user's explicit request.
 
 ## Typography
 
 Three-typeface system, each scoped by content type, no serif anywhere
 (Fraunces was dropped along with the earlier design pass). All three faces
-are **self-hosted woff2 in `frontend/src/assets/fonts/`** — never a CDN, so
+are **self-hosted woff2 in `frontend/src/assets/fonts/`** - never a CDN, so
 the app has no third-party font dependency and no FOUT from a cold external
 host.
 
-- `font-display` — **Archivo** (variable, `archivo-latin-var.woff2`), for
+- `font-display` - **Archivo** (variable, `archivo-latin-var.woff2`), for
   headings/titles: `.h-section`, `.h-panel`, market-heatmap ticker names,
   the 404 numeral, and the logo wordmark. The hero price digits used this
   face for one stretch of the redesign (see below) but no longer do.
-- `font-mono` — **IBM Plex Mono** (static 400/500/600/700), for numeric and
+- `font-mono` - **IBM Plex Mono** (static 400/500/600/700), for numeric and
   data content: stats, timestamps, eyebrows, badges, table cells, and the
   Feed page's MUI date calendar (deliberately kept mono via `mui-theme.ts`
   even though the rest of MUI's typography would default to sans, since a
   calendar is almost entirely digits).
-- `font-sans` — **Manrope** (variable, `manrope-latin-var.woff2`), for body
+- `font-sans` - **Manrope** (variable, `manrope-latin-var.woff2`), for body
   text and nav.
 
 The Tailwind families are declared in `tailwind.config.js`; `--font-display`
 / `--font-sans` / `--font-mono` in `index.css` mirror the same stacks for
-CSS that can't use a Tailwind class. Inter is fully retired — if a grep
+CSS that can't use a Tailwind class. Inter is fully retired - if a grep
 turns one up, it's a leftover, not a live face.
 
-**The hero typeface has now reversed twice — see "The 2026-08-24 redesign pass, continued" below for the full, current story.** For the whole pre-redesign
+**The hero typeface has now reversed twice - see "The 2026-08-24 redesign pass, continued" below for the full, current story.** For the whole pre-redesign
 era, `InstrumentHero`'s price digits were `font-sans font-extrabold`
 (Inter), because `font-display` was then a *system* stack that read poorly
 at ~100px. The redesign's first pass moved them to `font-display` (Archivo) at
 weight 900 with a gradient fill, on the theory that self-hosted Archivo
-removed the original problem. It did — but a second, unrelated problem
+removed the original problem. It did - but a second, unrelated problem
 (the gradient fill's `background-clip: text`, not the display face itself)
 kept recurring, and further owner iteration after the redesign shipped moved the
 digits again, this time to `font-mono` (IBM Plex Mono) with a flat color.
@@ -195,10 +194,10 @@ historically, this one) that says otherwise without checking its date.
 
 What has *not* changed across any of this: `tabular-nums` (not the font
 being monospace) is what keeps every digit the same fixed width, which
-`GradientDigitRoll`'s per-character roll animation depends on — see that
+`GradientDigitRoll`'s per-character roll animation depends on - see that
 component's own comment before assuming a font swap here is purely
 cosmetic. And no version of this reversal was ever license to move other
-numeric content off `font-mono` generally — the hero is a special case
+numeric content off `font-mono` generally - the hero is a special case
 either way, not a signal that numbers belong on display type.
 
 ## Design tokens
@@ -207,7 +206,7 @@ Design tokens (obsidian/palette/forest/haze/parchment palette, plus the
 Bklit-required `--chart-*` CSS variables) live in `frontend/src/index.css`
 and `frontend/tailwind.config.js`. The Bklit primitives read `--chart-*`
 vars directly as complete CSS colors (not run through Tailwind's
-`<alpha-value>` pipeline) — if a var is missing, a chart silently renders
+`<alpha-value>` pipeline) - if a var is missing, a chart silently renders
 with a broken/transparent color rather than erroring, so a new Bklit
 component pulled in later may need new vars added there (grep the vendored
 file for `var(--chart-` and bare `text-chart-`/`bg-chart-` Tailwind classes
@@ -217,11 +216,11 @@ to find what it expects).
 
 Composition follows the mockup's pacing, not a dense uniform grid. The
 header nav is centered and dominant (brand/status are small muted corner
-readouts, not competing elements — see `Header`). Every `InstrumentHero` is
+readouts, not competing elements - see `Header`). Every `InstrumentHero` is
 centered, not left-aligned. On the dashboard (`routes/dashboard.tsx`),
 panels are grouped into logical pairs (Market, Economy Health, Watchlist)
 each separated by generous `mb-16`/`sm:mb-20` spacing, rather than one
-continuous 2-column grid — that gap is load-bearing for the "one moment at
+continuous 2-column grid - that gap is load-bearing for the "one moment at
 a time" feel the mockup had. A new dashboard section should join an
 existing group or start a new one with the same spacing, not get appended
 into whichever grid is nearest.
@@ -231,31 +230,31 @@ into whichever grid is nearest.
 `HeroStatsRow` (`frontend/src/components/panels/hero-stats-row.tsx`) is the
 "7D HIGH 21.49 | 7D LOW 11.97 | 24H VOL 117.68M"-style row under
 `InstrumentHero`'s delta pill on Dashboard and Token Detail (Player Detail
-skips it — no reliable per-player HIGH/LOW/VOL data). HIGH/LOW dynamically
+skips it - no reliable per-player HIGH/LOW/VOL data). HIGH/LOW dynamically
 track and relabel to whichever timeframe tab is selected in that page's own
 `PriceGlowChart` below, via the same `filterByTimeframe()`/`TimeframeKey`
 machinery (`frontend/src/lib/timeframe.ts`) the chart uses internally for
-itself — the route wires `PriceGlowChart`'s `onWindowChange` into local
+itself - the route wires `PriceGlowChart`'s `onWindowChange` into local
 state and re-derives HIGH/LOW from that same window, rather than
 recomputing its own fixed slice. VOL stays hardcoded to "24H VOL"
 regardless of the selected timeframe, since neither page's data has a
 volume figure for anything other than a fixed 24h window. `PriceGlowChart`
 takes a `showRangeFooter` prop (default `true`) to suppress its own
 internal low/high/last footer when a caller's `HeroStatsRow` would just
-repeat it — Dashboard and Token Detail pass `false`, Player Detail (no
+repeat it - Dashboard and Token Detail pass `false`, Player Detail (no
 `HeroStatsRow`) leaves it at the default so that data isn't lost. The
 hero's own delta pill follows the same timeframe on all three pages too
 (`InstrumentHero`'s `meta` prop, via `timeframeLabel()` in
-`frontend/src/lib/timeframe.ts` — "over 7D", "over all time", etc.), not
+`frontend/src/lib/timeframe.ts` - "over 7D", "over all time", etc.), not
 just the HIGH/LOW stats beside it. Player Detail's `data.live` case (an
 unwatched player, no portfolio history, no chart at all) is the one
 exception: it keeps a fixed "live snapshot" `meta` message instead, since
 there's no timeframe to report on there. That message used to end "— not
-on the watchlist" — dropped at the user's request, since "watchlist" is an
+on the watchlist" - dropped at the user's request, since "watchlist" is an
 internal/admin term (`WATCHED_PLAYERS`) a visitor to the site has no reason
 to know. Below `sm`, the row uses a smaller font, tighter tracking, and
 smaller gaps (all `sm:`-overridden back to the desktop values) specifically
-so all three stats fit on one line instead of wrapping to two — confirmed
+so all three stats fit on one line instead of wrapping to two - confirmed
 live that the desktop sizing genuinely doesn't fit at real phone widths,
 not just a preemptive tweak.
 
@@ -267,14 +266,14 @@ twice: an unmemoized `chartData` array gets a fresh reference every render;
 `PriceGlowChart`'s own `visible` memo depends on that reference, so its
 `onWindowChange` effect fires every render, calling the caller's
 `setChartWindow`, which re-renders the caller, which creates a new
-`chartData` reference — an infinite loop tight enough to peg the JS thread
+`chartData` reference - an infinite loop tight enough to peg the JS thread
 and make the whole page (including header nav clicks) stop responding, not
 just misbehave visually. Dashboard's `chartData` was memoized from the
 start for this exact reason (see its own code comment); Token Detail's
 wasn't when `onWindowChange` was added to it, and shipped broken for one
 round before being caught and fixed. All three current callers
 (`dashboard.tsx`, `token-detail.tsx`, `player-detail.tsx`) memoize theirs
-now — keep that going if a fourth page ever wires up `onWindowChange`.
+now - keep that going if a fourth page ever wires up `onWindowChange`.
 
 ## Entity search
 
@@ -282,31 +281,31 @@ The header's search pill (`frontend/src/components/layout/
 entity-search.tsx`) can only find a coin/player that's actually been
 observed trading at least once. It's backed by `/api/search`, which filters
 `db.known_players()` (new, mirrors `known_tickers()`) and `known_tickers()`
-itself — both built from trade-feed/snapshot tables, not a real directory,
+itself - both built from trade-feed/snapshot tables, not a real directory,
 for the same reason `known_tickers()` already wasn't: there's no upstream
 endpoint to enumerate every coin or player that exists in the game
 (confirmed). `known_players()` excludes anonymous dex trades' trader names
 on purpose, matching the rest of the app already hiding that identity
 behind "anonymous" elsewhere (see `trader_totals` in `app.py`'s
-`/api/token/<ticker>/full`) — don't surface it here either if this ever
+`/api/token/<ticker>/full`) - don't surface it here either if this ever
 gets refactored.
 
-(The positioning details below predate Task 21 — see the AccountMenu
+(The positioning details below predate Task 21 - see the AccountMenu
 section for the current trailing-column layout. The squish/crossfade
 *mechanism* itself, and the reasoning behind it, are unchanged and still
 apply.)
 
 Opening search "squishes" the switcher (`nav`) into the background at
-opacity 0, and the search pill grows to fill the space — at every screen
+opacity 0, and the search pill grows to fill the space - at every screen
 size now, not just mobile. `nav` itself always renders, never unmounts;
 only its opacity toggles. (Originally this also squished `AccountMenu` into
-a small arrow button that crossfaded with it; Task 21 retired that —
+a small arrow button that crossfaded with it; Task 21 retired that -
 `AccountMenu` now sits in flow in the trailing column and doesn't need to
 move or crossfade when search opens, since the pill grows from its own
 `absolute right-0` anchor instead of hanging off nav's edge.)
 Originally a narrow-viewport-only necessity (nav and the expanded search
 pill would otherwise collide/overflow), later extended to every width for
-one consistent search interaction across the whole site — the mechanism
+one consistent search interaction across the whole site - the mechanism
 itself never depended on viewport width to begin with, so extending it was
 a one-line change (dropping an `isMobile &&` check in header.tsx). This is
 the settled design after several broken attempts that all shared one root
@@ -328,7 +327,7 @@ height never changes), and position *both* the account/arrow button and
 the search pill with plain `absolute` offsets against that one stable,
 never-moving, never-resizing container, never `fixed`. An `absolute`
 element is free to be wider than its own containing block without being
-clipped or resized by it — which is what made the `fixed` escape hatch
+clipped or resized by it - which is what made the `fixed` escape hatch
 unnecessary in the first place; nothing needed to measure or match anything
 else's width. Squished, the search pill centers via `left-1/2
 -translate-x-1/2` on `nav`'s own midpoint (`nav` is still there, just
@@ -337,15 +336,15 @@ button hanging off `nav`'s left edge lands in the exact same spot whichever
 one is currently visible.
 
 The search pill's open/close motion is a crossfade, not a width-grow
-animation, at every screen size — and getting there needed two separate,
+animation, at every screen size - and getting there needed two separate,
 non-obvious workarounds. Once the expanded pill and `nav` read as the same
 size in the same place (previous paragraph), animating a width grow out of
-the collapsed 36px circle stopped making sense — instead, `EntitySearch`'s
+the collapsed 36px circle stopped making sense - instead, `EntitySearch`'s
 pill now jumps straight to its new width and position and fades in there,
 everywhere (an earlier version kept desktop on the old
 animated-`width`-transition behavior; once the squish itself went universal
 there was no reason left for the two to differ). Two things this took: (1)
-Framer's `animate` prop writes its own inline `transform` — on the results
+Framer's `animate` prop writes its own inline `transform` - on the results
 dropdown, that completely replaced a `-translate-x-1/2` *class* trying to
 center it (inline style always wins over a class for the same CSS property;
 they don't merge), so the dropdown's centering silently did nothing and it
@@ -355,9 +354,9 @@ Fixed with a fixed negative `margin-left` instead, which doesn't touch
 vertical centering earlier (`-mt-[18px]` margin instead of
 `-translate-y-1/2`) for the identical reason. Rule of thumb: don't reach
 for a `-translate-x/y-1/2` *class* on any element that also has a Framer
-`animate`/`initial`/`exit` prop — use a fixed margin instead. (2) Both the
+`animate`/`initial`/`exit` prop - use a fixed margin instead. (2) Both the
 pill's "closed" and "open" resting states read `opacity: 1`, so a plain CSS
-transition has no value change to animate between — a fade-in on demand
+transition has no value change to animate between - a fade-in on demand
 needs a `@keyframes` animation triggered by a *class name change*, and
 re-applying the same class name doesn't replay it. The fix (`index.css`'s
 `.search-pill-fade-in`/`.search-pill-fade-in-alt`, `entity-search.tsx`) is
@@ -374,12 +373,12 @@ entire page on focus for any input under 16px; 16px is the documented
 threshold that suppresses it. The only way to make the text visually
 smaller without lowering the real font-size is `transform: scale(0.75)`
 (`transformOrigin: 'left center'`, so it shrinks toward the icon it sits
-next to rather than drifting from its own center) — a deliberate, flagged
+next to rather than drifting from its own center) - a deliberate, flagged
 experiment, not a fully-endorsed pattern: the native caret/selection UI is
 laid out at the real 16px and only visually scaled down with everything
 else, so tapping to place the cursor mid-string can land slightly off from
 the scaled glyph underneath it. If that ends up mattering more than the
-size mismatch it fixes, the fallback is letting it read at 16px unscaled —
+size mismatch it fixes, the fallback is letting it read at 16px unscaled -
 don't drop the font-size itself to "fix" this.
 
 ## Tailwind arbitrary-value silent failure
@@ -388,7 +387,7 @@ A Tailwind arbitrary-value class can silently generate no CSS at all, with
 only a console warning (not a build failure) to notice by. `duration-
 [400ms]` on the search pill's width transition was flagged by Tailwind's
 own build as "ambiguous" and produced *no* `transition-duration` rule
-whatsoever — confirmed by grepping the built CSS for the literal value and
+whatsoever - confirmed by grepping the built CSS for the literal value and
 finding nothing, not caught by `npm run build` succeeding (it does succeed;
 the warning is easy to scroll past). Moved to an inline `style`
 (`transitionDuration: '400ms'`) instead, which has no such parsing step to
@@ -402,10 +401,10 @@ is wrong.
 `relative z-10`, or anything that pops out of it (like the search dropdown
 above) can render *behind* page content despite its own z-index. This is
 the same underlying CSS mechanism as the `.instrument-field` stacking note
-— z-index only resolves within a shared stacking context, and an
+- z-index only resolves within a shared stacking context, and an
 unpositioned `<header>` doesn't establish one of its own. Every
 `Reveal`/`motion.div` panel in `<main>` applies a `transform` for its enter
-animation, which *does* establish a stacking context per panel — one that,
+animation, which *does* establish a stacking context per panel - one that,
 in normal DOM order, paints after (visually on top of) an unpositioned
 header regardless of any z-index set on something nested inside it.
 Confirmed live: the search dropdown rendered behind the hero price and
@@ -416,7 +415,7 @@ there.
 
 ## AccountMenu
 
-(Superseded below by Task 21 — kept as history since the reasoning behind
+(Superseded below by Task 21 - kept as history since the reasoning behind
 the icon's own treatment still holds.) `AccountMenu`
 (`frontend/src/components/layout/account-menu.tsx`) originally sat
 `absolute right-full mr-2 -translate-y-1/2`, a deliberate structural mirror
@@ -428,21 +427,21 @@ nav on opposite sides.
 header's trailing `1fr` grid column (`header.tsx`'s own comment above that
 column has the full account: a 38px circle on one flank against a pill up
 to 260px on the other read as lopsided, and nothing needs to be positioned
-*against* nav any more — grid does that job). `AccountMenu`'s button itself
+*against* nav any more - grid does that job). `AccountMenu`'s button itself
 lost its `.glass` circle background too (bare `flex h-9 w-9 shrink-0
-items-center justify-center`, no `background`/`boxShadow`) — one fewer
+items-center justify-center`, no `background`/`boxShadow`) - one fewer
 visual "chip" competing with Settings' own plain icon button, both now read
 as the same weight in that corner. Its dropdown anchors `absolute right-0`
 (not `left-0`), since the button now sits at the header's own right edge
 rather than mid-row.
 
 What's unchanged from the original design: the icon still gets a subtle
-`palette` tint when signed in (owner or not — identical treatment either way,
-no dot, no glow — both were tried and explicitly rejected) and stays fully
+`palette` tint when signed in (owner or not - identical treatment either way,
+no dot, no glow - both were tried and explicitly rejected) and stays fully
 neutral when logged out; which kind of signed-in you are is revealed only
-inside the dropdown (`Signed in — Owner` vs. plain `Signed in`, never "not
+inside the dropdown (`Signed in - Owner` vs. plain `Signed in`, never "not
 owner" language), never on the icon itself. The standalone Settings
-`<Link>` that used to sit beside `AccountMenu` in the header is gone too —
+`<Link>` that used to sit beside `AccountMenu` in the header is gone too -
 Settings now lives only inside `AccountMenu`'s own dropdown, so there's one
 account-shaped control in that corner instead of two differently-styled
 ones.
@@ -450,15 +449,15 @@ ones.
 ## glass-popover
 
 `.glass-popover` is meant to be composed with `.glass`
-(`className="glass glass-popover ..."`), not used alone — it only defines
+(`className="glass glass-popover ..."`), not used alone - it only defines
 `background-color`/`box-shadow`; the actual blur/dither comes from
 `.glass`. `date-range-filter.tsx`'s calendar popover already does this
 correctly; `LoginModal`'s card briefly used `glass-popover` alone during
 its restyle and silently lost all backdrop blur as a result (page content
-was visibly readable straight through the card) — caught by live testing,
+was visibly readable straight through the card) - caught by live testing,
 not code review, since nothing about a missing `backdrop-filter` fails to
 compile. `AccountMenu`'s own "Signed in" dropdown made the identical
-mistake independently later — both are now fixed and paired correctly, but
+mistake independently later - both are now fixed and paired correctly, but
 it's evidently an easy trap to fall into more than once, not a one-off.
 Both also override `.glass-popover`'s own 0.35-alpha fill up to
 `hsl(var(--obsidian-800) / 0.96)` inline (matching `EntitySearch`'s results
@@ -470,11 +469,11 @@ with `.glass` too, and reconsider the fill alpha if it's larger than a
 small dropdown or sits over bright page content.
 
 `LoginModal`'s "Open in the game" deep link is a real filled pill button now,
-not a plain text link — `.glass` fill (so the accent glow behind it, via a
+not a plain text link - `.glass` fill (so the accent glow behind it, via a
 `filter: drop-shadow`, shows through rather than being fully hidden),
 accent-colored text/border, brightens on hover. Deliberately *not* the
 site's other filled-pill convention (`bg-primary` solid fill, used by the
-Feed page's "Apply" button) — this one reads as an extension of the QR
+Feed page's "Apply" button) - this one reads as an extension of the QR
 code's own glow immediately above it rather than a generic site button.
 
 ## LoginModal portal and containing-block gotcha
@@ -482,12 +481,12 @@ code's own glow immediately above it rather than a generic site button.
 `LoginModal` renders via a React `createPortal` to `document.body`, not
 inline where it's mounted. It's rendered from inside `AccountMenu`, which
 sits inside a header wrapper with a CSS `transform` (`-translate-y-1/2`,
-for vertical centering) — and *any* ancestor with a `transform` (or
+for vertical centering) - and *any* ancestor with a `transform` (or
 `filter`/`perspective`/`will-change: transform`/`contain`) creates a new
 containing block for `position: fixed` descendants. Before the portal, the
 modal's `fixed inset-0` backdrop sized itself against that 36px-wide
 transformed wrapper instead of the viewport, rendering as a tiny misplaced
-box instead of a full-screen overlay — confirmed live
+box instead of a full-screen overlay - confirmed live
 (`getBoundingClientRect()` returned `{width: 36, height: 36}`, matching the
 icon bubble exactly), not something static review could see. The portal
 lives inside `LoginModal` itself (not in `AccountMenu`, its one current
@@ -500,10 +499,10 @@ descendants too, not just `fixed`/`sticky` ones (the original note above
 under-scoped this). `AccountMenu`'s own "Signed in" dropdown (`position:
 absolute`, not portaled) went off screen at *every* viewport width for
 exactly this reason once the account/arrow crossfade wrapper briefly
-included a Framer `scale` animation — `scale` writes an inline `transform`,
+included a Framer `scale` animation - `scale` writes an inline `transform`,
 which retargeted the dropdown's containing block to that small, animating
 wrapper instead of letting it resolve further out. Fixed by dropping
-`scale` from that crossfade (opacity-only now), not by portaling — but the
+`scale` from that crossfade (opacity-only now), not by portaling - but the
 general lesson is: before adding *any* `transform` (including one that
 arrives via a Framer `animate`/`initial`/`exit` prop, not just a literal
 `transform` CSS property) to an element that has `position: absolute` or
@@ -518,7 +517,7 @@ the old plain logo link and header mode-toggle in one redesign
 originally as a press-and-hold gesture: a quick tap navigated to the active
 mode's dashboard, holding past 180ms opened a small glass drawer below the
 logo listing the other visible mode(s), release-over-a-row switched. Task 15
-retired that gesture wholesale — mode switching now lives in the header's
+retired that gesture wholesale - mode switching now lives in the header's
 click-driven `.modes` pill row (`header.tsx`), one link per visible mode.
 `LogoSwitcher` itself is back to being just the wordmark link: a click
 navigates to the active mode's dashboard, same as a quick tap always did.
@@ -532,18 +531,18 @@ feed page), **Admin** (`/admin/*`, violet purple, admin-only), **Secret
 Access** (`/secret`, gated independently via `requiresSecretAccess`, not
 `adminOnly`). Admin's `dashboardPath` is a plain `/admin` prefix for
 `getActiveMode`'s matching purposes, but its actual link target depends on
-owner vs. delegated-admin (`/admin/logins` vs `/admin/tracking`) — that's
+owner vs. delegated-admin (`/admin/logins` vs `/admin/tracking`) - that's
 what `ModeDef.resolveDashboardPath` / `getDashboardPath()` exist for; every
 other mode just uses its plain `dashboardPath`.
 
 The bare `/` route redirects to `/obsidian` (`App.tsx`'s index route) rather
-than being an unprefixed alias for it — issue #225, matching how Stocks
+than being an unprefixed alias for it - issue #225, matching how Stocks
 already lived under its own prefix. Every internal link that used to point
 at `/token/:ticker`, `/player/:username`, or `/feed` now needs the
 `/obsidian` prefix; `header.tsx`'s own Dashboard/Feed nav-pill links
 deliberately exclude the Admin mode from their `getActiveMode` computation
 (`browsingModes` filters it out) since Admin isn't a Dashboard/Feed browsing
-mode — it has its own `AdminTabs` nav inside the page — so that nav pill
+mode - it has its own `AdminTabs` nav inside the page - so that nav pill
 falls back to Obsidian while on any `/admin/*` route, same as it always has
 for `/about`.
 
@@ -556,7 +555,7 @@ border-and-glow tint applied by hand to each page's `Panel`s, plus an
 `.instrument-field--stock` / `--admin` / `--gems` / `--secret` modifier
 toggled in `layout.tsx`. Adding a mode meant writing two more near-identical
 rules and then remembering to sprinkle the panel class across every route
-that belonged to that mode — a grep at redesign time found **21** files doing
+that belonged to that mode - a grep at redesign time found **21** files doing
 so, and several out-of-scope pages had drifted into missing it entirely.
 
 All eight of those classes are **deleted**. Tinting is now one variable:
@@ -568,7 +567,7 @@ All eight of those classes are **deleted**. Tinting is now one variable:
   of `<main className="room">`, so a room-scoped declaration left every CSS
   `--mode-accent` consumer in the header (search-pill hover glow, wordmark
   dot, header `.glass` accent bleed) resolving to the `:root` Obsidian
-  fallback in every mode — while `header.tsx`/`account-menu.tsx`, which read
+  fallback in every mode - while `header.tsx`/`account-menu.tsx`, which read
   `accentVar` in JS, were correctly tinted. That split is the bug; keep the
   declaration above the header.
 - `.room-field` is the ambient tint: two radials in
@@ -576,16 +575,16 @@ All eight of those classes are **deleted**. Tinting is now one variable:
   `inset: -120px -40% 40%` so it bleeds past the room's edges at the top but
   stays bounded rather than painting a page-tall layer.
 - `.room-inner` holds the content at `z-index: 1` above the field.
-- `.glass` — the single panel material — reads `--mode-accent` directly for
+- `.glass` - the single panel material - reads `--mode-accent` directly for
   its top-right accent bleed. A panel is therefore already the right color
   for whatever room it is in, with no per-page class at all.
 - `:root` declares a `--mode-accent` fallback of `--accent-obsidian`, which
-  is what anything rendered outside the shell wrapper resolves to — in
+  is what anything rendered outside the shell wrapper resolves to - in
   practice just the loading intro, which sets its own anyway.
 
 The accent tokens themselves still exist per mode (`--accent-obsidian`,
 ember, violet, azure, pearl) and still follow the original "matched
-vividness" idea — same s/l, hue varies — except Secret Access's pearl, which
+vividness" idea - same s/l, hue varies - except Secret Access's pearl, which
 is deliberately a quiet near-white rather than a saturated hue, matching
 that mode's tucked-away register. `AdminTabs`' active pill still uses the
 mode accent rather than the neutral `bg-foreground` other nav items use.
@@ -594,17 +593,17 @@ Consequence worth remembering: **a new mode needs an accent token and a
 `ModeDef`, and nothing else.** If you find yourself writing a `.panel-<hue>`
 rule, you are re-adding the system the redesign removed.
 
-About (issue #232) moved out of the nav pill entirely — it's now a small
+About (issue #232) moved out of the nav pill entirely - it's now a small
 underlined link in `Footer`, next to the "data collected since" line, at
 the same quiet register. While actually on `/about`, `header.tsx` swaps the
 whole Dashboard/Feed `nav` pill for a single circular glass back button
 (`navigate(-1)`) instead, so the page reads as a separate, tucked-away
 destination rather than a peer of Dashboard/Feed.
 
-**Mobile drag gotcha (historical — the gesture it describes is gone as of
+**Mobile drag gotcha (historical - the gesture it describes is gone as of
 Task 15's click-pill nav, kept for the general lesson):** the drawer that
 used to open during LogoSwitcher's hold-drag gesture was a sibling of the
-logo `<Link>`, not a descendant — the no-select/no-touch-callout styling
+logo `<Link>`, not a descendant - the no-select/no-touch-callout styling
 originally lived only on the `Link` itself, so dragging down onto a drawer
 row (e.g. "Stocks") let mobile browsers start a native text selection on
 that row's label, since nothing there had ever told them not to. Fixed at
@@ -612,18 +611,18 @@ the time by moving `userSelect`/`WebkitUserSelect`/`touchAction`/
 `WebkitTouchCallout` up to the wrapper div that contained both the link and
 the drawer. The durable lesson: add the `-webkit-` prefixed
 `WebkitUserSelect` alongside the standard `userSelect` on anything doing
-this kind of gesture-suppression — some mobile Safari versions only honor
+this kind of gesture-suppression - some mobile Safari versions only honor
 the prefixed form.
 
 ## PriceGlowChart's tight Y-domain
 
 The vendored `AreaChart`/`time-series-chart-shell.tsx`'s Y-axis always
-floored at 0 whenever the data was non-negative — fine for a stacked
+floored at 0 whenever the data was non-negative - fine for a stacked
 composition chart, but it flattened a price that only moves within a small
 band relative to its absolute value (e.g. 14-17 against a 0-20 floor) into
 a nearly-flat line, hiding real movement (issue #223). Added an opt-in
 `tightYDomain` boolean, threaded through `AreaChart` →
-`time-series-chart-shell.tsx`'s `resolveTimeSeriesYDomain` — when set (and
+`time-series-chart-shell.tsx`'s `resolveTimeSeriesYDomain` - when set (and
 the data's min is non-negative), it pads 5% around the data's own min/max
 instead of flooring at 0, clamped to never go below 0 itself (prices can't
 be negative). `PriceGlowChart` passes it on unconditionally; the other two
@@ -640,7 +639,7 @@ the internal design notes.
 
 A single approved HTML mockup defines the system (kept outside the repo).
 
-Where the mockup and a written value disagree, the mockup wins — its numbers
+Where the mockup and a written value disagree, the mockup wins - its numbers
 (the `blur(26px) saturate(165%)` on `.glass`, the 24px panel radius, the
 72px grid, the type sizes) are exact, not approximations, and should not be
 "tuned" without a fresh round of mockup comparison. Note the mockup is a
@@ -659,20 +658,20 @@ for good.
 
 ### Hover convention: lift only
 
-Panels, tiles, nav items and tabs animate `translateY` on hover — no
+Panels, tiles, nav items and tabs animate `translateY` on hover - no
 rotation, no scale, anywhere. There is exactly **one** exception, and it is
 deliberate: the logo mark in `logo-switcher.tsx` does
 `group-hover:rotate-90 group-hover:scale-[1.07]`. It is a mark, not a
 surface, and the rotation is what signals the logo is interactive. Don't
 generalize it.
 
-### `background-clip: text` on the hero gradient (SUPERSEDED — technique retired)
+### `background-clip: text` on the hero gradient (SUPERSEDED: technique retired)
 
 **This entire section is historical.** The hero price no longer uses
-`background-clip: text` at all — it's a flat `color` now (see "The 2026-08-24 redesign pass, continued" below). Despite everything below having been
+`background-clip: text` at all - it's a flat `color` now (see "The 2026-08-24 redesign pass, continued" below). Despite everything below having been
 genuinely verified at the time, the exact class of bug this section
 documents fighting off (a repaint failure that renders a digit invisible)
-recurred anyway during the later follow-on round — reproducible in the
+recurred anyway during the later follow-on round - reproducible in the
 owner's own browser, not reproducible in a fresh headless-Chromium check,
 root cause never pinned down. Two confirmed recurrences of the same failure
 mode across two different implementations is the actual lesson: **treat
@@ -685,7 +684,7 @@ was tried and verified, in case anyone is ever tempted to try it a third
 time.
 
 The hero price used a real `background-clip: text` gradient (not a solid
-fill) for one stretch of the redesign, and it survived live verification — including a genuine settled-value
+fill) for one stretch of the redesign, and it survived live verification - including a genuine settled-value
 digit roll, which is the case the known repaint bug actually manifests in.
 No fallback was needed. Three things were fixed along the way and all matter
 (the first two are genuinely separate bugs, despite both showing up as
@@ -693,27 +692,27 @@ No fallback was needed. Three things were fixed along the way and all matter
 
 - **Glyph shearing (clipped right edge).** A clipped background only paints
   inside its own padding box, and the hero's `letter-spacing: -0.085em`
-  makes each character's box *narrower* than the glyph drawn in it — so the
+  makes each character's box *narrower* than the glyph drawn in it - so the
   right edge of every digit got sheared off (confirmed live in Chrome at
   70px type: 43.8px of ink against a 40.7px box, ~3px missing per digit).
   The fix is `CLIP_BLEED` in `gradient-digit-roll.tsx`: `paddingInline`
   widens the paint box and a matching negative `marginInline` hands the
   width straight back, so tracking, advance width and centering are
-  unchanged. Horizontal only — the gradient is vertical, so inline padding
+  unchanged. Horizontal only - the gradient is vertical, so inline padding
   can't shift it, whereas block padding would. This is a letter-spacing
   problem, not a gradient-angle one; the component's own comment is the
   authority.
 - **Per-character gradient angle.** Separately: the gradient is applied
   per-character (each digit span carries its own
   `background`/`background-clip`), which is what makes the roll animation
-  safe. That only composes correctly at a `180deg` gradient angle — a
+  safe. That only composes correctly at a `180deg` gradient angle - a
   tilted angle (an earlier `178deg`/`176deg` pass) makes each character's
   paint box sample a slightly different slice, so adjacent digits no longer
   share one continuous ramp. Keep it at 180deg.
 - **Stray ancestor transforms.** `background-clip: text` will not reliably
   repaint through an *active* ancestor transform. `dashboard.tsx` therefore
   scopes `layoutId` to only the one mount that is genuinely taking a hand-off
-  from the loading intro — passing it on every mount left Framer Motion with
+  from the loading intro - passing it on every mount left Framer Motion with
   a prior hero position to animate from on ordinary navigation, and that
   transform alone was enough to blank a digit. Before adding any transform
   (Framer `layout`/`layoutId` included) around the hero, assume it can break
@@ -723,7 +722,7 @@ No fallback was needed. Three things were fixed along the way and all matter
 original incident this defends against was recorded specifically against
 WebKit/mobile Safari, and WebKit verification was blocked in the sandbox the
 redesign ran in (no screen-recording permission). A manual spot-check of the
-hero — cold load *and* a live price tick — in real Safari and on iOS is
+hero - cold load *and* a live price tick - in real Safari and on iOS is
 still outstanding.
 
 ### Overflow audit and portalled tooltips
@@ -751,7 +750,7 @@ in the ramp is mockup-exact.
 
 ### Sticky table headers on a translucent slab
 
-A sticky `<th>` has to be opaque — it occludes rows scrolling under it.
+A sticky `<th>` has to be opaque - it occludes rows scrolling under it.
 `SortableTh` used `bg-card` for that, which was invisible pre-redesign because
 the panel behind it was the same flat `--card`. The redesign's panels are the
 translucent `.glass` slab, several stops lighter at the top where the header
